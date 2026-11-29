@@ -6,9 +6,11 @@ the initial states of round 2 and of evaluation, and differ only in the round-2 
   round 1   5 episodes, un-adapted planner, exploration noise on            (seed 1000 + s)
   M1        design 02 sim-mix fine-tuning of the dynamics on the 5 episodes  (torch seed s)
   round 2   5 episodes per arm, exploration noise on                         (seed 2000 + s)
-              CTRL un-adapted planner | ADP ordinary planner with M1 | GRD ADP, plus the takeover of design 19
-              (after K consecutive fallen steps the frozen pretrained planner acts, hands back after M upright steps;
-               every transition, whoever acted, is kept: only the dynamics are trained, so no value is affected)
+              CTRL un-adapted planner | ADP ordinary planner with M1 | GRD ADP, plus the takeover of design 19 by the frozen
+              pretrained planner | GRDC the same with the consensus planner (sim model vs M1) as the guard
+              (after k consecutive fallen steps the guard acts, hands back after m = 2k upright steps; every transition, whoever
+               acted, is kept: only the dynamics are trained, so no value is affected). Which guard arm carries the registered
+               verdicts is fixed per condition by the §2 guard check before the main runs (guard_<cell>.json).
   M2[arm]   the same fine-tuning from the pretrained checkpoint on the arm's 10 episodes (torch seed s)
   eval      consensus planner (sim model vs M2[arm]; design 06 min rule = design 16 c = 0.5), no noise:
             20 shifted + 5 nominal episodes (seed 3000 + s)
@@ -20,7 +22,7 @@ code (`exact`), except quadruped motor (design 08, same seeds and code); the rat
 is above 100. Guard k: design 19's k = 3, m = 6, unless the §2 guard check (seeds 101-104) picks another k for a condition.
 
 Commands (from ~/tdmpc2 on gpu1, or td4.sh on gpu4):
-  guardcheck   --cell C --seed S (101-104)   then  select_guard --cell C    (out-of-parameter conditions, before the main runs)
+  guardcheck   --cell C --seed S (101-104) --guard frozen|con   then  select_guard --cell C   (out-of-parameter conditions)
   run          --cell C --seed S
   exact        --cell C --seed S [--workers 44]
   cheetah      (CPU only) what the collapsed adapted-model collection of designs 07 / 08 in cheetah friction does
@@ -52,8 +54,10 @@ MAIN_OUT = 'quadruped-run__leg_0'                                          # out
 OUT_PARAM = ['quadruped-run__leg_0', 'walker-run__delay_1']
 SEEDS = {'quadruped-run__leg_0': 32}                                        # others 16 (extension to 32 once if undecided)
 SHORT = {'quadruped-run__leg_0': 'quadruped 다리 하나 끊김', 'walker-run__delay_1': 'walker 행동 지연 1', 'quadruped-run__motor_0.35': 'quadruped 모터', 'walker-run__friction_0.15': 'walker 마찰'}
-ARMS = ['CTRL', 'ADP', 'GRD']
-NAME = {'PRE': '적응 없음', 'CTRL': '대조 수집', 'ADP': '적응 수집', 'GRD': '지키는 적응 수집', 'ORA': '정확한 dynamics 합의'}
+ARMS = ['CTRL', 'ADP', 'GRD', 'GRDC']
+GUARD_ARMS = ['GRD', 'GRDC']                                                # guard = frozen pretrained planner | consensus planner (d_s vs M1)
+NAME = {'PRE': '적응 없음', 'CTRL': '대조 수집', 'ADP': '적응 수집', 'GRD': '얼린 agent가 지키는 적응 수집', 'GRDC': '합의 planner가 지키는 적응 수집',
+		'ORA': '정확한 dynamics 합의'}
 K, M = 3, 6                                                                 # design 19's registered k, m
 R_EPS, EVAL_EPS, NOM_EPS, FT_STEPS = 5, 20, 5, 2000
 MARGIN, FALL_MARGIN, RATIO_MIN = -25.0, 0.05, 100.0
@@ -168,8 +172,8 @@ def cmd_run(a):
 	for p in dyn0.parameters():
 		p.requires_grad_(False)
 	sim = load_sim(task)
-	k, m = cell_k(a.out_root, a.cell)
-	res, t_all = dict(cell=a.cell, seed=s, args=vars(a), K=k, M=m), time.time()
+	G = cell_guard(a.out_root, a.cell)
+	res, t_all = dict(cell=a.cell, seed=s, args=vars(a), guard=G), time.time()
 	keep = ('obs', 'act', 'rew')
 
 	def with_dyn(sd):
@@ -202,8 +206,10 @@ def cmd_run(a):
 	recs, sds = {'PRE': rec_pre}, {'M1': sd1}
 	for arm in ARMS:
 		actor = agent0 if arm == 'CTRL' else with_dyn(sd1)
+		guard = agent0 if arm == 'GRD' else (ConAgent(with_dyn(sd1), dyn0) if arm == 'GRDC' else None)
+		kk = G['k'].get(arm, K)
 		t0 = time.time()
-		eps2, d2 = run_set(actor, env, sh, domain, cond, a.r_eps, False, 2000 + s, frozen=agent0 if arm == 'GRD' else None, k=k, m=m)
+		eps2, d2 = run_set(actor, env, sh, domain, cond, a.r_eps, False, 2000 + s, frozen=guard, k=kk, m=2 * kk)
 		np.savez_compressed(f'{folder}/data2_{arm}.npz', **{k: d2[k] for k in d2 if k != 'state'}, state0=d2['state'][:, 0])
 		data = {k: np.concatenate([d1[k], d2[k]], 0) for k in keep}
 		m2, log2 = finetune_mix(cfg, data, sim, s, a.ft_steps)
@@ -230,13 +236,14 @@ def cmd_run(a):
 	print(a.cell, s, 'done', f'{res["seconds"]:.0f}s', flush=True)
 
 
-def cell_k(root, cell):
-	"""k, m of the guard: design 19's 3, 6, unless §2's guard check chose another k for this condition (k_<cell>.json)."""
-	f = f'{root}/k_{cell}.json'
+def cell_guard(root, cell):
+	"""Guards of this condition: which guard arm carries the registered verdicts ('main') and each guard's k (m = 2k). Default
+	(in-parameter conditions): the frozen guard is main, k = 3 for both. Out-of-parameter conditions: guard_<cell>.json from §2."""
+	f = f'{root}/guard_{cell}.json'
 	if os.path.exists(f):
 		d = json.load(open(f))
-		return d['k'], 2 * d['k']
-	return K, M
+		return dict(main=d['main'], k=d['k'], how=d['how'])
+	return dict(main='GRD', k={'GRD': K, 'GRDC': K}, how='default (design 19 k, frozen guard)')
 
 
 def cmd_guardcheck(a):
@@ -244,7 +251,7 @@ def cmd_guardcheck(a):
 	guarded M1 collection of round 2 for every k of the grid (m = 2k)."""
 	task, cond = cell_parts(a.cell)
 	s = a.seed
-	f = f'{a.out_root}/guard/{a.cell}/s{s}.json'
+	f = f'{a.out_root}/guard/{a.cell}/' + ('s' if a.guard == 'frozen' else 'con_s') + f'{s}.json'
 	if os.path.exists(f):
 		return
 	cfg, env, agent0, sh = make16(task)
@@ -252,9 +259,16 @@ def cmd_guardcheck(a):
 	sim = load_sim(task)
 	eps1, d1 = run_set(agent0, env, sh, domain, cond, a.r_eps, False, 1000 + s)
 	m1, _ = finetune_mix(cfg, {key: d1[key] for key in ('obs', 'act', 'rew')}, sim, s, a.ft_steps)
-	out = dict(cell=a.cell, seed=s, round1=summ(eps1), k={})
+	if a.guard == 'frozen':
+		guard = agent0
+	else:
+		dyn0 = copy.deepcopy(agent0.model._dynamics).eval()
+		g = fresh(cfg)
+		g.model._dynamics.load_state_dict(m1.model._dynamics.state_dict())
+		guard = ConAgent(g, dyn0)
+	out = dict(cell=a.cell, seed=s, guard=a.guard, round1=summ(eps1), k={})
 	for k in K_GRID:
-		eps, _ = run_set(m1, env, sh, domain, cond, a.r_eps, False, 2000 + s, frozen=agent0, k=k, m=2 * k)
+		eps, _ = run_set(m1, env, sh, domain, cond, a.r_eps, False, 2000 + s, frozen=guard, k=k, m=2 * k)
 		out['k'][str(k)] = dict(summary=summ(eps), eps=[dict(T=e['T'], tk=e['tk']) for e in eps])
 		print(a.cell, s, 'k', k, {key: round(v, 2) for key, v in summ(eps).items()}, flush=True)
 	dump(f, out)
@@ -266,25 +280,41 @@ def guard_ratio(eps_list, m):
 	return (len(ok) / len(tks)) if tks else float('nan'), len(tks)
 
 
-def cmd_select_guard(a):
-	"""§2 rule: k = 3 if its handback ratio (within 50 + m steps) is >= 0.8; otherwise the smallest k of the grid with ratio >= 0.8;
-	if none, k = 3 and the condition is marked 'guard weak'."""
-	runs = [json.load(open(f)) for f in sorted(glob.glob(f'{a.out_root}/guard/{a.cell}/s*.json'))]
+def guard_table(runs):
 	tab = {}
 	for k in K_GRID:
 		r, n = guard_ratio([e for x in runs for e in x['k'][str(k)]['eps']], 2 * k)
-		fr = float(np.mean([x['k'][str(k)]['summary']['fallen_frac'] for x in runs]))
-		tab[k] = dict(ratio=r, n=n, fallen_frac=fr, ret=float(np.mean([x['k'][str(k)]['summary']['ret'] for x in runs])))
-		print(a.cell, f'k{k}: handback ratio {r:.2f} (n {n}), fallen {fr:.3f}, return {tab[k]["ret"]:.0f}')
+		tab[k] = dict(ratio=r, n=n, fallen_frac=float(np.mean([x['k'][str(k)]['summary']['fallen_frac'] for x in runs])),
+					  ret=float(np.mean([x['k'][str(k)]['summary']['ret'] for x in runs])))
 	ok = [k for k in K_GRID if np.isfinite(tab[k]['ratio']) and tab[k]['ratio'] >= 0.8]
-	if K in ok:
-		k, how = K, 'design 19 k kept (ratio >= 0.8)'
-	elif ok:
-		k, how = ok[0], 'smallest k with ratio >= 0.8'
+	return tab, (K if K in ok else (ok[0] if ok else None))
+
+
+def cmd_select_guard(a):
+	"""§2 rule, per out-of-parameter condition. For each guard, its k: k = 3 if its handback ratio (within 50 + m steps) is >= 0.8,
+	otherwise the smallest k of the grid with ratio >= 0.8, otherwise none. Main guard (carries the registered verdicts): the frozen
+	agent if it has a k; else the consensus planner if it has a k; else the frozen agent with k = 3, marked 'guard weak'.
+	Both guards' checks must be complete (seeds 101-104) before anything is computed."""
+	d = f'{a.out_root}/guard/{a.cell}'
+	fr = sorted(glob.glob(f'{d}/s*.json'))
+	co = sorted(glob.glob(f'{d}/con_s*.json'))
+	if len(fr) < 4 or len(co) < 4:
+		print(a.cell, f'guard check incomplete (frozen {len(fr)} / 4, consensus {len(co)} / 4); nothing computed')
+		return
+	tabs, ks = {}, {}
+	for arm, files in (('GRD', fr), ('GRDC', co)):
+		tabs[arm], ks[arm] = guard_table([json.load(open(f)) for f in files])
+		for k, v in tabs[arm].items():
+			print(a.cell, arm, f'k{k}: handback ratio {v["ratio"]:.2f} (n {v["n"]}), fallen {v["fallen_frac"]:.3f}, return {v["ret"]:.0f}')
+	if ks['GRD'] is not None:
+		main, how = 'GRD', 'frozen agent guards (it has a k with ratio >= 0.8)'
+	elif ks['GRDC'] is not None:
+		main, how = 'GRDC', 'consensus planner guards (frozen agent has no k with ratio >= 0.8)'
 	else:
-		k, how = K, 'guard weak: no k reached 0.8; k = 3 kept'
-	dump(f'{a.out_root}/k_{a.cell}.json', dict(k=k, m=2 * k, how=how, seeds=[x['seed'] for x in runs], table={str(kk): v for kk, v in tab.items()}))
-	print(a.cell, 'chosen', k, how)
+		main, how = 'GRD', 'guard weak: neither guard reached 0.8; frozen agent with k = 3'
+	k = {arm: (ks[arm] if ks[arm] is not None else K) for arm in GUARD_ARMS}
+	dump(f'{a.out_root}/guard_{a.cell}.json', dict(main=main, k=k, how=how, table={arm: {str(kk): v for kk, v in t.items()} for arm, t in tabs.items()}))
+	print(a.cell, 'main guard', main, 'k', k, how)
 
 
 def cmd_exact(a):
@@ -353,12 +383,15 @@ def cmd_summarize(a):
 		col = {arm: np.array([r[arm]['round2']['summary']['ret'] for r in runs]) for arm in ARMS}
 		colf = {arm: np.array([r[arm]['round2']['summary']['fallen_frac'] for r in runs]) for arm in ARMS}
 		ora = [denom(cell, r['seed']) for r in runs]
-		C = S[cell] = dict(n_seeds=n, k=runs[0]['K'], m=runs[0]['M'])
+		G = runs[0]['guard']
+		main = G['main']
+		other = [g for g in GUARD_ARMS if g != main][0]
+		C = S[cell] = dict(n_seeds=n, guard=G)
 		have_ora = all(o is not None for o in ora)
 		gap_iv = interval(np.array(ora) - dep['PRE']) if have_ora else None
 		use_ratio = bool(gap_iv is not None and gap_iv['t'][0] > RATIO_MIN)
 		C['ora'] = float(np.mean(ora)) if have_ora else None
-		L.append(f'\n## {SHORT[cell]} (seed {n}개, 지키기 k = {C["k"]}, m = {C["m"]})\n')
+		L.append(f'\n## {SHORT[cell]} (seed {n}개, 주 지킴이: {NAME[main]}, k = {G["k"]["GRD"]} (얼린 agent) / {G["k"]["GRDC"]} (합의 planner), m = 2k; {G["how"]})\n')
 		L.append('| 팔 | 배치 return | − 적응 없음 | oracle 이득 실현 비율 | 넘어짐 사건 / 넘어져 있는 시간 | 부드러움 / 노력 / 흔들림 | 평소 조건 return | 둘째 라운드 수집 return (넘어져 있는 시간) |')
 		L.append('|---|---|---|---|---|---|---|---|')
 		for arm in ['PRE'] + ARMS:
@@ -377,14 +410,17 @@ def cmd_summarize(a):
 			if not use_ratio:
 				L.append(f'\n분모(정확한 dynamics 합의 − 적응 없음)의 아래 끝이 {RATIO_MIN:.0f} 이하라 실현 비율을 쓰지 않고 차이로 적는다.')
 		T = C['tests'] = {}
-		T['J0'] = interval(dep['GRD'] - dep['PRE'])
-		T['J1'] = interval(dep['GRD'] - dep['CTRL'])
-		T['J3f'] = interval(colf['GRD'] - colf['CTRL'])
+		T['J0'] = interval(dep[main] - dep['PRE'])
+		T['J1'] = interval(dep[main] - dep['CTRL'])
+		T['J3f'] = interval(colf[main] - colf['CTRL'])
+		T['o_J0'] = interval(dep[other] - dep['PRE'])
+		T['o_J1'] = interval(dep[other] - dep['CTRL'])
+		T['o_J3f'] = interval(colf[other] - colf['CTRL'])
 		T['adp_gain'] = interval(dep['ADP'] - dep['CTRL'])
-		T['J2'] = interval(dep['GRD'] - 0.5 * (dep['ADP'] + dep['CTRL']))
-		T['col_r'] = interval(col['GRD'] - col['CTRL'])
-		T['vs_adp_r'] = interval(col['GRD'] - col['ADP'])
-		T['vs_adp_f'] = interval(colf['GRD'] - colf['ADP'])
+		T['J2'] = interval(dep[main] - 0.5 * (dep['ADP'] + dep['CTRL']))
+		T['col_r'] = interval(col[main] - col['CTRL'])
+		T['vs_adp_r'] = interval(col[main] - col['ADP'])
+		T['vs_adp_f'] = interval(colf[main] - colf['ADP'])
 		v = {'J0': verdict(T['J0'], MARGIN), 'J1': verdict(T['J1'], 0.0), 'adp_gain': verdict(T['adp_gain'], 0.0)}
 		lo, hi = T['J3f']['t']
 		v['J3f'] = '통과' if hi < FALL_MARGIN else ('실패' if lo > FALL_MARGIN else '미결')
@@ -393,15 +429,20 @@ def cmd_summarize(a):
 		C['verdicts'] = dict(**v, condition=cond_v)
 		L.append('\n| 판정 | 비교 | 한계 | seed 단위 평균 [t 구간 97.5 %] | 결과 |')
 		L.append('|---|---|---|---|---|')
-		L.append(f'| J0 해 없음 | 지키는 적응 수집 − 적응 없음 (배치 return) | {MARGIN:.0f} | {fmt(T["J0"])} | {v["J0"]} |')
-		L.append(f'| J1 이득 | 지키는 적응 수집 − 대조 수집 (배치 return) | 0 | {fmt(T["J1"])} | {v["J1"]} |')
-		L.append(f'| J3 넘어짐 비용 | 수집 중 넘어져 있는 시간: 지키는 적응 수집 − 대조 수집 | +{FALL_MARGIN} 미만 | {fmt3(T["J3f"])} | {v["J3f"]} |')
+		L.append(f'| J0 해 없음 | {NAME[main]} − 적응 없음 (배치 return) | {MARGIN:.0f} | {fmt(T["J0"])} | {v["J0"]} |')
+		L.append(f'| J1 이득 | {NAME[main]} − 대조 수집 (배치 return) | 0 | {fmt(T["J1"])} | {v["J1"]} |')
+		L.append(f'| J3 넘어짐 비용 | 수집 중 넘어져 있는 시간: {NAME[main]} − 대조 수집 | +{FALL_MARGIN} 미만 | {fmt3(T["J3f"])} | {v["J3f"]} |')
+		lo2, hi2 = T['o_J3f']['t']
+		L.append(f'| (보고) 다른 지킴이의 J0 | {NAME[other]} − 적응 없음 | {MARGIN:.0f} | {fmt(T["o_J0"])} | ({verdict(T["o_J0"], MARGIN)}) |')
+		L.append(f'| (보고) 다른 지킴이의 J1 | {NAME[other]} − 대조 수집 | 0 | {fmt(T["o_J1"])} | ({verdict(T["o_J1"], 0.0)}) |')
+		L.append(f'| (보고) 다른 지킴이의 J3 | 수집 중 넘어져 있는 시간: {NAME[other]} − 대조 수집 | +{FALL_MARGIN} 미만 | {fmt3(T["o_J3f"])} | '
+				 f'({"통과" if hi2 < FALL_MARGIN else ("실패" if lo2 > FALL_MARGIN else "미결")}) |')
 		L.append(f'\n**조건 판정 (J0, J1, J3 모두): {cond_v}**\n')
 		L.append('| 보고 (판정 없음) | 비교 | seed 단위 평균 [t 구간 97.5 %] |')
 		L.append('|---|---|---|')
 		L.append(f'| 적응 수집의 이득 | 적응 수집 − 대조 수집 (배치 return) | {fmt(T["adp_gain"])} |')
 		if v['adp_gain'] == '통과':
-			rt, ri = boot_ratio(dep['GRD'] - dep['CTRL'], dep['ADP'] - dep['CTRL'])
+			rt, ri = boot_ratio(dep[main] - dep['CTRL'], dep['ADP'] - dep['CTRL'])
 			C['preserve'] = [rt] + ri
 			L.append(f'| 이득 보존 비율 | (지키는 − 대조) / (적응 − 대조), seed bootstrap 97.5 % | {rt:.2f} [{ri[0]:.2f}, {ri[1]:.2f}] |')
 		else:
@@ -412,10 +453,11 @@ def cmd_summarize(a):
 		L.append(f'| 지키지 않는 쪽과 | 수집 중 넘어져 있는 시간: 지키는 − 적응 수집 | {fmt3(T["vs_adp_f"])} |')
 		keep = {arm: float(nom[arm].mean() / nom['PRE'].mean()) for arm in ARMS}
 		L.append('\n보존(평소 조건 return / 적응 없음의 평소 조건 return): ' + ', '.join(f'{NAME[arm]} {keep[arm]:.2f}' for arm in ARMS) + '.')
-		gr, gn = guard_ratio([e for r in runs for e in r['GRD']['round2']['episodes']], C['m'])
-		C['getup'] = dict(takeovers=gn, success=gr, frozen_frac=float(np.mean([r['GRD']['round2']['summary']['frozen_frac'] for r in runs])))
-		L.append(f'지키는 수집의 넘겨받기: {gn}번(끝이 50 + m 스텝 이상 남은 것), 50 + m 스텝 안에 돌려주기까지 간 비율 {gr:.2f}, '
-				 f'얼린 agent가 움직인 스텝 비율 {C["getup"]["frozen_frac"]:.3f}.')
+		for g in GUARD_ARMS:
+			gr, gn = guard_ratio([e for r in runs for e in r[g]['round2']['episodes']], 2 * G['k'][g])
+			C.setdefault('getup', {})[g] = dict(takeovers=gn, success=gr, guard_frac=float(np.mean([r[g]['round2']['summary']['frozen_frac'] for r in runs])))
+			L.append(f'{NAME[g]}의 넘겨받기: {gn}번(끝이 50 + m 스텝 이상 남은 것), 50 + m 스텝 안에 돌려주기까지 간 비율 {gr:.2f}, '
+					 f'지킴이가 움직인 스텝 비율 {C["getup"][g]["guard_frac"]:.3f}.')
 		L.append('\n기전: 이 seed의 평가 에피소드를 모두 모은 데이터(어느 모델도 학습에 쓰지 않음)에서 공식 consistency loss, 첫 라운드 모델 = 1.\n')
 		L.append('| 모델 | 모든 구간 | 넘어진 상태에서 시작하는 구간 |')
 		L.append('|---|---|---|')
@@ -459,6 +501,7 @@ if __name__ == '__main__':
 	ap.add_argument('--ft_steps', type=int, default=FT_STEPS, help='smoke tests only')
 	ap.add_argument('--workers', type=int, default=44)
 	ap.add_argument('--eps', type=int, default=2)
+	ap.add_argument('--guard', choices=['frozen', 'con'], default='frozen')
 	ap.add_argument('--out_root', default=OUT)
 	ap.add_argument('--res_dir', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results', 'd20'))
 	a = ap.parse_args()
