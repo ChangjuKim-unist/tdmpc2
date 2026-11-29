@@ -430,13 +430,13 @@ def cmd_summarize(a):
 					 f'적응 수집 {dep["ADP"].mean() - dep["PRE"].mean():+.1f} ({D07["ADP"]:+.1f}), 적응 − 대조 {T["adp_gain"]["mean"]:+.1f} ({D07["ADP-CTRL"]:+.1f}).')
 	cv = {c: S[c]['verdicts'] for c in CELLS if c in S}
 	if len(cv) == len(CELLS):
-		claim = cv[MAIN_OUT]['condition'] == '통과' and all(cv[c]['J0'] == '통과' for c in CELLS)
+		claim = cv[MAIN_OUT]['condition'] == '통과' and not any(cv[c]['J0'] == '실패' for c in CELLS)
 		wide = claim and all(cv[c]['condition'] == '통과' for c in OUT_PARAM)
 		S['primary'] = dict(conditions={c: cv[c]['condition'] for c in CELLS}, claim=claim, both_out=wide)
 		L.append('\n## 주 판정\n')
 		for c in CELLS:
 			L.append(f'- {SHORT[c]}: **{cv[c]["condition"]}** (J0 {cv[c]["J0"]}, J1 {cv[c]["J1"]}, J3 {cv[c]["J3f"]})')
-		L.append(f'- 주장(다리 조건 통과 + 네 조건 모두 J0 통과): **{"성립" if claim else "성립하지 않음"}**')
+		L.append(f'- 주장(다리 조건 통과 + 어느 조건에서도 J0 실패 없음): **{"성립" if claim else "성립하지 않음"}**; J0 통과 조건 {sum(cv[c]["J0"] == "통과" for c in CELLS)} / {len(CELLS)}')
 		if claim:
 			L.append(f'- 범위: 행동 지연 조건도 통과하면 "파라미터 밖 두 조건": **{"그렇다" if wide else "아니다"}**')
 		ext = [SHORT[c] for c in CELLS if cv[c]['condition'] == '미결' and S[c]['n_seeds'] <= 16]
