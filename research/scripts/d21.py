@@ -50,7 +50,7 @@ ARMS = CLASSES + ['SEL']
 NAME = {'PRE': '적응 없음', 'BASE': '지금 방법 (latent dynamics 적응)', 'A': '행동 통로 모듈만', 'AB': '행동 통로 모듈 + latent dynamics 적응', 'SEL': '떼어 둔 데이터로 고른 것'}
 R_EPS, EVAL_EPS, NOM_EPS, FT_STEPS = 5, 20, 5, 2000
 ADP_LR = 1e-2
-MARGIN = -25.0
+MARGIN, V0_RATIO = -25.0, 0.9
 
 
 # ----------------------------------------------------------------------------- model classes
@@ -340,12 +340,14 @@ def cmd_summarize(a):
 			L.append(f'| 정확한 dynamics 합의 (설계 20의 측정, seed당 2 에피소드) | {np.mean(ora):.0f} | {fmt(interval(np.array(ora) - dep["PRE"]))} | – | – | – |')
 		k0, k1 = interval(dep['SEL'] - dep['PRE']), interval(dep['SEL'] - dep['BASE'])
 		v0, v1 = verdict(k0, MARGIN), verdict(k1, 0.0)
-		verd[cell] = (v0, v1, n)
-		C.update(K0=k0, K1=k1, K0_verdict=v0, K1_verdict=v1)
+		keep_ratio = float(nom['SEL'].mean() / nom['PRE'].mean())
+		verd[cell] = (v0, v1, n, keep_ratio)
+		C.update(K0=k0, K1=k1, K0_verdict=v0, K1_verdict=v1, V0_ratio=keep_ratio, V0=bool(keep_ratio >= V0_RATIO))
 		L.append('\n| 판정 | 비교 (배치 return) | 한계 | seed 단위 평균 [t 구간 97.5 %] | 결과 |')
 		L.append('|---|---|---|---|---|')
 		L.append(f'| K0 해 없음 | {NAME["SEL"]} − {NAME["PRE"]} | {MARGIN:g} | {fmt(k0)} | {v0} |')
 		L.append(f'| K1 이득 | {NAME["SEL"]} − {NAME["BASE"]} | 0 | {fmt(k1)} | {v1} |')
+		L.append(f'| V0 보존 | {NAME["SEL"]}의 평소 조건 return / {NAME["PRE"]}의 평소 조건 return | {V0_RATIO:g} 이상 | {keep_ratio:.2f} | {"만족" if keep_ratio >= V0_RATIO else "불만족"} |')
 		L.append('\n| 보고 (판정 없음) | seed 단위 평균 [t 구간 97.5 %] |')
 		L.append('|---|---|')
 		for x, y in (('A', 'BASE'), ('AB', 'BASE'), ('AB', 'A'), ('A', 'PRE'), ('AB', 'PRE'), ('BASE', 'PRE')):
@@ -371,13 +373,14 @@ def cmd_summarize(a):
 			C[f'error_{c}'] = dict(all=ra, fallen=rf)
 	if verd:
 		L.append('\n## 주 판정\n')
-		for cell, (v0, v1, n) in verd.items():
-			L.append(f'- {SHORT[cell]}: K0 {v0}, K1 {v1} (seed {n}개)')
-		main_ok = verd.get(MAIN, ('', '', 0))[1] == '통과'
-		no_harm = all(v0 != '실패' for v0, _, _ in verd.values())
-		S['claim'] = bool(main_ok and no_harm and len(verd) == len(CELLS))
-		L.append(f'- 주장(다리 조건 K1 통과 + 어느 조건에서도 K0 실패 없음): **{"성립" if S["claim"] else "성립하지 않음"}**')
-		ext = [SHORT[c] for c, (v0, v1, n) in verd.items() if n == 16 and '미결' in (v0, v1)]
+		for cell, (v0, v1, n, kr) in verd.items():
+			L.append(f'- {SHORT[cell]}: K0 {v0}, K1 {v1}, V0 {"만족" if kr >= V0_RATIO else "불만족"} ({kr:.2f}) (seed {n}개)')
+		main_ok = verd.get(MAIN, ('', '', 0, 0))[1] == '통과'
+		no_harm = all(v[0] != '실패' for v in verd.values())
+		kept = all(v[3] >= V0_RATIO for v in verd.values())
+		S['claim'] = bool(main_ok and no_harm and kept and len(verd) == len(CELLS))
+		L.append(f'- 주장(다리 조건 K1 통과 + 어느 조건에서도 K0 실패 없음 + 네 조건 모두 V0): **{"성립" if S["claim"] else "성립하지 않음"}**')
+		ext = [SHORT[c] for c, (v0, v1, n, kr) in verd.items() if n == 16 and '미결' in (v0, v1)]
 		if ext:
 			L.append(f'- 연장 규칙(§8): {", ".join(ext)}에 seed 17–32를 한 번 추가한다.')
 	os.makedirs(a.res_dir, exist_ok=True)
