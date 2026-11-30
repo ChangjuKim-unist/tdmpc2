@@ -39,12 +39,23 @@ from d02 import N_SIM, load_sim
 from d06 import ConAgent, consensus, plan_value
 from d07 import finetune_mix, fresh, interval, verdict
 from d16 import make16
-from d20 import SHORT, denom, run_set, summ
+from d20 import SHORT as SHORT20, denom as denom20, run_set, summ
 
 OUT = '/mnt/newssd/cjkim/td/d21'
-CELLS = ['quadruped-run__leg_0', 'walker-run__delay_1', 'quadruped-run__motor_0.35', 'walker-run__friction_0.15']
+CELLS = ['quadruped-run__leg_0', 'walker-run__delay_1', 'quadruped-run__motor_0.35', 'walker-run__friction_0.15',
+		 'walker-run__mass_1.5']                                         # mass: added before any main-run result (§2.1), outside the adapter's family
+SHORT = dict(SHORT20, **{'walker-run__mass_1.5': 'walker 몸통 질량 1.5배'})
 MAIN = 'quadruped-run__leg_0'
-IN_FAMILY = {'quadruped-run__leg_0': True, 'walker-run__delay_1': True, 'quadruped-run__motor_0.35': True, 'walker-run__friction_0.15': False}
+IN_FAMILY = {'quadruped-run__leg_0': True, 'walker-run__delay_1': True, 'quadruped-run__motor_0.35': True, 'walker-run__friction_0.15': False,
+			 'walker-run__mass_1.5': False}
+ALT = {'REAL2k': (False, 2000), 'MIX10k': (True, 10_000), 'REAL10k': (False, 10_000)}   # §4.1: alternative explanations of design 20
+
+
+def denom(cell, s):
+	try:
+		return denom20(cell, s)
+	except KeyError:
+		return None
 CLASSES = ['BASE', 'A', 'AB']
 ARMS = CLASSES + ['SEL']
 NAME = {'PRE': '적응 없음', 'BASE': '지금 방법 (latent dynamics 적응)', 'A': '행동 통로 모듈만', 'AB': '행동 통로 모듈 + latent dynamics 적응', 'SEL': '떼어 둔 데이터로 고른 것'}
@@ -147,6 +158,24 @@ def fit_residual(cfg, data, sim, adp, seed, steps, eps=None):
 		if step % 100 == 0:
 			log.append(dict(step=step, consistency=float(loss), sim=float(loss_s)))
 	return agent, log
+
+
+def fit_real(cfg, data, seed, steps):
+	"""BASE without the simulation half (real data only), from the pretrained checkpoint; §4.1 alternative explanation."""
+	agent = fresh(cfg)
+	torch.manual_seed(seed)
+	win = Windows(data)
+	m = agent.model
+	params = list(m._dynamics.parameters())
+	opt = torch.optim.Adam(params, lr=cfg.lr)
+	for step in range(1, steps + 1):
+		obs, act, prev = win.sample(cfg.batch_size, cfg.horizon)
+		loss = rollout_loss(m, m._dynamics, None, obs, act, prev, cfg)
+		loss.backward()
+		torch.nn.utils.clip_grad_norm_(params, cfg.grad_clip_norm)
+		opt.step()
+		opt.zero_grad(set_to_none=True)
+	return agent
 
 
 @torch.no_grad()
@@ -308,6 +337,36 @@ def cmd_run(a):
 	print(a.cell, s, 'done', f'{res["seconds"]:.0f}s', flush=True)
 
 
+def cmd_alt(a):
+	"""§4.1 (registered before any main-run result): is design 20's flat model error a property of the fitting procedure? The BASE fit
+	is redone on the same 10 episodes (data.npz) without the simulation half and/or with 10,000 updates; errors on this seed's pooled
+	evaluation episodes (rec_*.npz, held out for every model), all windows and fallen-start windows. No rollouts."""
+	task, cond = cell_parts(a.cell)
+	s = a.seed
+	folder = f'{a.out_root}/{a.cell}/s{s:02d}'
+	if not os.path.exists(f'{folder}/done.json') or os.path.exists(f'{folder}/alt.json'):
+		print('skip', folder, flush=True)
+		return
+	cfg, env, agent0, sh = make16(task)
+	sim = load_sim(task)
+	d = np.load(f'{folder}/data.npz')
+	data = {k: d[k] for k in ('obs', 'act', 'rew')}
+	recs = [np.load(f'{folder}/rec_{k}.npz') for k in ['PRE'] + CLASSES]
+	obs = np.concatenate([r['obs'] for r in recs], 0)
+	act = np.concatenate([r['act'] for r in recs], 0)
+	fl = np.concatenate([r['fallen'] for r in recs], 0)
+	start = np.concatenate([np.zeros_like(fl[:, :1]), fl[:, :-1]], 1)
+	out = dict(data_fallen=float(d['fallen'].mean()))
+	base = fresh(cfg)
+	base.model._dynamics.load_state_dict(torch.load(f'{folder}/models.pt', map_location='cuda')['BASE'])
+	out['BASE'] = window_error(base.model, base.model._dynamics, None, cfg, obs, act, start)
+	for name, (mix, steps) in ALT.items():
+		ag = finetune_mix(cfg, data, sim, s, steps)[0] if mix else fit_real(cfg, data, s, steps)
+		out[name] = window_error(ag.model, ag.model._dynamics, None, cfg, obs, act, start)
+		print(a.cell, s, name, {k: round(v, 5) for k, v in out[name].items() if k != 'n_fallen'}, flush=True)
+	dump(f'{folder}/alt.json', out)
+
+
 # ----------------------------------------------------------------------------- summary (registered analysis, design 21 §5)
 
 def cmd_summarize(a):
@@ -371,6 +430,16 @@ def cmd_summarize(a):
 			rf = float(np.nanmean([r['error'][c]['fallen'] / r['error']['BASE']['fallen'] for r in runs]))
 			L.append(f'| {NAME[c]} | {ra:.2f} | {rf:.2f} |')
 			C[f'error_{c}'] = dict(all=ra, fallen=rf)
+		alts = [json.load(open(f)) for f in sorted(glob.glob(f'{a.out_root}/{cell}/s*/alt.json'))]
+		if alts:
+			L.append(f'\n§4.1 적응 절차의 다른 설명 (seed {len(alts)}개, 같은 10 에피소드로 다시 맞춘 지금 방법, 평가 에피소드 오차, 지금 방법(sim 반 섞기, 2,000 update) = 1). 수집 데이터의 넘어진 시간 비율 {np.mean([x["data_fallen"] for x in alts]):.2f}.\n')
+			L.append('| 맞추는 방법 | 모든 구간 | 넘어진 상태에서 시작하는 구간 |')
+			L.append('|---|---|---|')
+			for name, lab in (('REAL2k', '실데이터만, 2,000 update'), ('MIX10k', 'sim 반 섞기, 10,000 update'), ('REAL10k', '실데이터만, 10,000 update')):
+				ra = float(np.mean([x[name]['all'] / x['BASE']['all'] for x in alts]))
+				rf = float(np.nanmean([x[name]['fallen'] / x['BASE']['fallen'] for x in alts]))
+				L.append(f'| {lab} | {ra:.2f} | {rf:.2f} |')
+				C[f'alt_{name}'] = dict(all=ra, fallen=rf)
 	if verd:
 		L.append('\n## 주 판정\n')
 		for cell, (v0, v1, n, kr) in verd.items():
@@ -379,7 +448,7 @@ def cmd_summarize(a):
 		no_harm = all(v[0] != '실패' for v in verd.values())
 		kept = all(v[3] >= V0_RATIO for v in verd.values())
 		S['claim'] = bool(main_ok and no_harm and kept and len(verd) == len(CELLS))
-		L.append(f'- 주장(다리 조건 K1 통과 + 어느 조건에서도 K0 실패 없음 + 네 조건 모두 V0): **{"성립" if S["claim"] else "성립하지 않음"}**')
+		L.append(f'- 주장(다리 조건 K1 통과 + 어느 조건에서도 K0 실패 없음 + 모든 조건 V0): **{"성립" if S["claim"] else "성립하지 않음"}**')
 		ext = [SHORT[c] for c, (v0, v1, n, kr) in verd.items() if n == 16 and '미결' in (v0, v1)]
 		if ext:
 			L.append(f'- 연장 규칙(§8): {", ".join(ext)}에 seed 17–32를 한 번 추가한다.')
@@ -391,7 +460,7 @@ def cmd_summarize(a):
 
 if __name__ == '__main__':
 	ap = argparse.ArgumentParser()
-	ap.add_argument('cmd', choices=['run', 'summarize'])
+	ap.add_argument('cmd', choices=['run', 'alt', 'summarize'])
 	ap.add_argument('--cell')
 	ap.add_argument('--seed', type=int, default=1)
 	ap.add_argument('--r_eps', type=int, default=R_EPS, help='smoke tests only')
@@ -403,4 +472,4 @@ if __name__ == '__main__':
 	a = ap.parse_args()
 	if a.res_dir is None:
 		a.res_dir = f'{a.out_root}/res'
-	dict(run=cmd_run, summarize=cmd_summarize)[a.cmd](a)
+	dict(run=cmd_run, alt=cmd_alt, summarize=cmd_summarize)[a.cmd](a)
