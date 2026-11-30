@@ -97,7 +97,7 @@ def cmd_run(a):
 	print(a.cell, s, 'generated', res['gen'], flush=True)
 
 	fits = {'NOM10k': (nominal, a.long_steps), 'AUG2k': (aug, a.ft_steps), 'AUG10k': (aug, a.long_steps)}
-	recs = {}
+	recs, models = {}, {}
 	for arm in ARMS:
 		simd, steps = fits[arm]
 		t0 = time.time()
@@ -113,7 +113,7 @@ def cmd_run(a):
 			print(a.cell, s, arm, c, {k: round(v, 2) for k, v in out[c]['summary'].items()}, flush=True)
 		res[arm] = dict(eval=out, fit=log[-1] if log else None, seconds=time.time() - t0)
 		dump(f'{folder}/partial.json', res)
-		res[arm]['_model'] = m
+		models[arm] = m
 
 	obs = np.concatenate([recs[k]['obs'] for k in ARMS], 0)
 	act = np.concatenate([recs[k]['act'] for k in ARMS], 0)
@@ -121,7 +121,7 @@ def cmd_run(a):
 	start = np.concatenate([np.zeros_like(fl[:, :1]), fl[:, :-1]], 1)
 	res['error'] = {}
 	for arm in ARMS:
-		m = res[arm].pop('_model')
+		m = models[arm]
 		res['error'][arm] = window_error(m.model, m.model._dynamics, None, cfg, obs, act, start)
 	base = fresh(cfg)
 	base.model._dynamics.load_state_dict(torch.load(f'{a.d21_root}/{a.cell}/s{s:02d}/models.pt', map_location='cuda')['BASE'])
