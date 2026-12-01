@@ -1,0 +1,17 @@
+PRE mean 202.6 sd across seeds 5.1
+BASE mean 248.2 sd across seeds 9.9
+AB mean 535.0 sd across seeds 14.2
+GATE mean 502.8 sd across seeds 17.7
+ORA mean 733.1 sd across seeds 14.9
+U  12.2 [0.6, 23.8]
+ORA-BASE 484.8 [471.9, 497.7]
+GATE-BASE 254.6 [243.8, 265.4]
+closed (ratio of seed means) GATE 0.525  AB 0.591
+closed bootstrap 97.5% [0.505, 0.548]
+PRE within-seed episode sd 20.5 (n=20) -> se of seed mean 4.6
+BASE within-seed episode sd 25.1 (n=20) -> se of seed mean 5.6
+AB within-seed episode sd 37.1 (n=20) -> se of seed mean 8.3
+GATE within-seed episode sd 37.6 (n=20) -> se of seed mean 8.4
+ORA within-seed episode sd 12.8 (n=2) -> se of seed mean 9.1
+sd of u across seeds 18.6
+ORA falls 0.375
