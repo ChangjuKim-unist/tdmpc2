@@ -120,7 +120,7 @@ def cmd_run(a):
 	models = load_models(cfg, agent0, src)
 	r21 = json.load(open(f'{src}/done.json'))
 	rec = np.load(f'{src}/rec_PRE.npz')
-	nom = np.load(f'{a.out_root}/nominal_{task}.npz')
+	nom = np.load(f'{OUT}/nominal_{task}.npz')                            # generated once by gen (also for smoke tests)
 	res = dict(cell=a.cell, seed=s, ret={c: float(np.mean([e['ret'] for e in r21[c]['shift']['episodes']])) for c in CAND},
 			   selected_d21=r21['selected'], shift={}, nominal={})
 	fl = rec['fallen']
