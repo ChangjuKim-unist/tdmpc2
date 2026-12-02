@@ -448,4 +448,5 @@ if __name__ == '__main__':
 	if a.smoke_sub:
 		assert a.out_root != OUT
 		SUB.append(a.seed)
+		SEEDS.append(a.seed)
 	globals()['cmd_' + a.cmd](a)

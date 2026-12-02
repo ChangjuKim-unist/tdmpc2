@@ -1,0 +1,1 @@
+{"mass": 3.0, "screen": {"nominal_return": 964.21, "ratios": [[1.5, 0.947], [2.0, 0.824], [3.0, 0.683]], "rule": "weakest level with shift / nominal return <= 0.75, else 3.0", "note": "stage 0, un-adapted planner, env seeds 5001-5002 x 5 episodes, not used for any verdict"}}
