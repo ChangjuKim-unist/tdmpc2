@@ -8,6 +8,8 @@ where it is active; c_i = kappa_i * c_ref_i, one kappa_i per actuator. Everythin
 
   calib                                 stage 0: reference forces (nominal runs), ladder of kappa for the un-adapted planner,
                                         choice of the test level, code check of the transform at that level (no verdict)
+  physics                               stage 0: code check of the command rewrite in the simulator (two variants, --tf_mode T / E)
+  refit    --cell C --seed S            the identification and admission test again with another --tf_mode on the stored data
   adapt    --cell C --seed S            10 real episodes, current method (BASE), kappa fit, admission test, PRE / BASE evaluated
   retrain  --cell C --seed S            retraining in the simulator with the fitted kappa (only if admitted), evaluated alone
   simcheck --cell C --seed S            the retrained and the pretrained agent in the identified simulator (kept only if better)
@@ -22,6 +24,7 @@ import argparse
 import copy
 import json
 import os
+import shutil
 import time
 
 import numpy as np
@@ -51,6 +54,8 @@ STEPS, SEED_STEPS, EVAL_FREQ, CURVE_EPS = 100_000, 5_000, 20_000, 5
 NAME = {'PRE': '적응 없음', 'BASE': '지금 방법 (latent dynamics 적응 + 합의)', 'M': '방법 (입장 + 재학습 + 자기 시뮬레이터 검사 + 게이트)',
 		'M0': '방법, 자기 시뮬레이터 검사 없이', 'RKF': '식별 재학습 (단독)', 'K1': 'k = 1 대조 (단독, 설계 29)', 'DR': '강성 무작위화 (단독, 설계 30, 10만 스텝)'}
 CAL = {}
+MODE = 'T'                                                                  # torque-limit command rewrite, see TorqueTransform.e
+DT, ALPHA = 0.04, 1 - 0.95 ** 8                                             # control step; fraction of the filter step response in one control step (tau 0.1, 8 substeps of 0.005)
 
 
 def cal():
@@ -116,15 +121,22 @@ class TorqueTransform(torch.nn.Module):
 		return torch.cat([o[..., :2 * NQ], act, o[..., 2 * NQ + NU:]], -1)
 
 	def s(self, o):
-		"""[act - l, l + tau_e * dl/dt] in command units (not normalised)."""
+		"""[act - l, l, dl/dt] in command units (not normalised)."""
 		length, d = self._d(o)
-		return torch.cat([d, length + self.tau * (o[..., NQ:2 * NQ] @ self.M.T)], -1)
+		return torch.cat([d, length, o[..., NQ:2 * NQ] @ self.M.T], -1)
 
 	def e(self, a, s):
 		c = self.c()
-		d, base = s[..., :NU], s[..., NU:]
+		d, length, vel = s[..., :NU], s[..., NU:2 * NU], s[..., 2 * NU:]
 		ctrl = self.mid + self.half * a
-		e = torch.where(d.abs() < c, ctrl, base + torch.sign(d) * c)
+		if MODE == 'T':                                                      # clip state of the start of the control step
+			e = torch.where(d.abs() < c, ctrl, length + torch.sign(d) * c + self.tau * vel)
+		else:                                                                # 'E': the command that takes the rewritten filter state to its value at the end of the step
+			clip = lambda x: torch.maximum(torch.minimum(x, c), -c)
+			act1 = length + d + ALPHA * (ctrl - length - d)                  # real filter state after the step (exact)
+			len1 = length + DT * vel                                         # actuator length after the step (first order)
+			a0, a1 = length + clip(d), len1 + clip(act1 - len1)
+			e = a0 + (a1 - a0) / ALPHA
 		return ((e - self.mid) / self.half).clamp(-1, 1)
 
 
@@ -219,6 +231,82 @@ def cmd_calib(a):
 	dump(f'{a.out_root}/calib.json', out)
 
 
+def cmd_physics(a):
+	"""Code check in the simulator (no verdict, no learned model in the replay): does the nominal servo with the rewritten filter state
+	and command reproduce the torque-limited servo? Replays recorded 3-step windows (as d26.cmd_physics) for both command rewrites,
+	then the latent error ratio of each rewrite with the true kappa and with a fit, on the same runs (not the registered seeds)."""
+	global MODE
+	tau, kap = json.load(open(PHYS))['tau'], cal()['kappa']
+	cond, c = f'tlim_{kap:g}', kap * np.asarray(cal()['cref'])
+	cfg, env, agent0, sh = make31(TASK)
+	p, lay, dyn0 = phys_of(env), quad_layout(env), frozen(agent0)
+	eps, d = run_set(agent0, env, sh, domain_of(TASK), cond, a.phys_eps, True, 6001)
+	state, act = d['state'], d['act']
+	nq = p.model.nq
+
+	def lva(s):
+		with p.reset_context():
+			p.set_state(s)
+		return p.data.actuator_length.copy(), p.data.actuator_velocity.copy(), p.data.act.copy()
+
+	def command(mode, s_real, u):
+		ctrl = lay['mid'] + lay['half'] * u
+		if mode == 'raw':
+			return ctrl
+		length, vel, ar = lva(s_real)
+		dd = ar - length
+		if mode == 'T':
+			e = np.where(np.abs(dd) < c, ctrl, length + np.sign(dd) * c + tau * vel)
+		else:
+			act1, len1 = ar + ALPHA * (ctrl - ar), length + DT * vel
+			a0, a1 = length + np.clip(dd, -c, c), len1 + np.clip(act1 - len1, -c, c)
+			e = a0 + (a1 - a0) / ALPHA
+		return np.clip(e, lay['lo'], lay['hi'])
+
+	def roll(states, acts, mode):
+		cmds = [command(mode, states[h], acts[h]) for h in range(len(acts))]
+		length, _, ar = lva(states[0])
+		with p.reset_context():                                              # reset_context resets the simulator, so the state is set inside it
+			p.set_state(states[0])
+			if mode != 'raw':
+				p.data.act[:] = length + np.clip(ar - length, -c, c)
+		out = []
+		for u in cmds:
+			for _ in range(8):
+				p.set_control(u)
+				p.step(1)
+			out.append(p.get_state().copy())
+		return np.stack(out)
+
+	variants = {'SELF': (cond, 'raw'), 'NOM': ('nominal', 'raw'), 'T': ('nominal', 'T'), 'E': ('nominal', 'E')}
+	err = {v: dict(q1=[], q3=[], v3=[]) for v in variants}
+	for e in range(min(2, state.shape[0])):
+		for t in range(50, act.shape[1] - 3, 5):
+			true = state[e, t + 1:t + 4]
+			for v, (cnd, mode) in variants.items():
+				sh.set(cnd)
+				out = roll(state[e, t:t + 3], act[e, t:t + 3], mode)
+				dq = out[:, lay['qadr']] - true[:, lay['qadr']]
+				err[v]['q1'].append(float(np.sqrt((dq[0] ** 2).mean())))
+				err[v]['q3'].append(float(np.sqrt((dq[2] ** 2).mean())))
+				err[v]['v3'].append(float(np.linalg.norm(out[2, nq:nq + 3] - true[2, nq:nq + 3])))
+	sh.set('nominal')
+	res = dict(kappa=kap, ret=float(np.mean([x['ret'] for x in eps])), n_starts=len(err['NOM']['q3']),
+			   replay={v: {m: float(np.mean(x)) for m, x in e.items()} for v, e in err.items()}, latent={})
+	print('replay', json.dumps(res['replay']), flush=True)
+	data = {k: d[k] for k in ('obs', 'act')}
+	for mode in ('T', 'E'):
+		MODE = mode
+		tf = TorqueTransform(lay, tau, np.full(NU, kap, np.float32))
+		es, en, r = ratio_of(cfg, agent0.model, dyn0, tf, data['obs'], data['act'])
+		tff, log = fit_kappa(cfg, agent0.model, dyn0, lay, tau, data, 0, a.fit_steps)
+		_, _, rf = ratio_of(cfg, agent0.model, dyn0, tff, data['obs'], data['act'])
+		res['latent'][mode] = dict(ratio_true=r, ratio_fit=rf, khat=[float(v) for v in tff.kk()], start=log[0]['start'])
+		print('latent', mode, 'ratio at the true kappa', round(r, 3), '| fit', [round(float(v), 2) for v in tff.kk()], 'ratio', round(rf, 3), flush=True)
+	os.makedirs(a.out_root, exist_ok=True)
+	dump(f'{a.out_root}/physics.json', res)
+
+
 # ----------------------------------------------------------------------------- stages 1-2 (design 28's commands) and the in-simulator check
 
 def cmd_adapt(a):
@@ -251,6 +339,34 @@ def cmd_simcheck(a):
 		print('simcheck', a.cell, s, name, round(res[name]['summary']['ret'], 1), flush=True)
 	res['keep'] = bool(res['RKF']['summary']['ret'] > res['PRE']['summary']['ret'])
 	dump(f'{root}/simcheck.json', res)
+
+
+def cmd_refit(a):
+	"""The identification and the admission test of cmd_adapt again, with the current --tf_mode, on the stored data of --src_root.
+	Everything else of the pair (data, current method, PRE / BASE evaluations) is taken over unchanged."""
+	s = a.seed
+	src, dst = f'{a.src_root}/{a.cell}/s{s:02d}', f'{a.out_root}/{a.cell}/s{s:02d}'
+	assert os.path.abspath(a.src_root) != os.path.abspath(a.out_root)
+	if os.path.exists(f'{dst}/done.json'):
+		print('exists, skip', dst, flush=True)
+		return
+	ad = json.load(open(f'{src}/done.json'))
+	z = np.load(f'{src}/data.npz')
+	data = {k: z[k] for k in ('obs', 'act')}
+	cfg, env, agent0, sh = make31(TASK)
+	lay, dyn0 = quad_layout(env), frozen(agent0)
+	E = data['obs'].shape[0]
+	held = [a.r_eps - 1, E - 1]
+	train = [e for e in range(E) if e not in held]
+	tf8, _ = fit_kappa(cfg, agent0.model, dyn0, lay, ad['tau'], {k: data[k][train] for k in data}, s, a.fit_steps)
+	es, en, r = ratio_of(cfg, agent0.model, dyn0, tf8, data['obs'][held], data['act'][held])
+	tf, _ = fit_kappa(cfg, agent0.model, dyn0, lay, ad['tau'], data, s, a.fit_steps)
+	ad.update(k8=[float(v) for v in tf8.kk()], held_str=es, held_nom=en, ratio=r, admitted=bool(r < THETA), k=[float(v) for v in tf.kk()],
+			  tf_mode=MODE, refit_of=src, first=dict(k=ad['k'], ratio=ad['ratio'], admitted=ad['admitted']))
+	os.makedirs(dst, exist_ok=True)
+	shutil.copy(f'{src}/models.pt', f'{dst}/models.pt')
+	dump(f'{dst}/done.json', ad)
+	print(a.cell, s, 'refit', MODE, 'ratio', round(r, 3), 'admitted', ad['admitted'], 'k', [round(v, 2) for v in ad['k']], flush=True)
 
 
 def cmd_probe(a):
@@ -429,7 +545,7 @@ def cmd_summarize(a):
 
 if __name__ == '__main__':
 	ap = argparse.ArgumentParser()
-	ap.add_argument('cmd', choices=['calib', 'adapt', 'retrain', 'simcheck', 'gate', 'probe', 'xeval', 'summarize'])
+	ap.add_argument('cmd', choices=['calib', 'physics', 'adapt', 'refit', 'retrain', 'simcheck', 'gate', 'probe', 'xeval', 'summarize'])
 	ap.add_argument('--cell')
 	ap.add_argument('--seed', type=int, default=49)
 	ap.add_argument('--seeds', type=int, nargs='*', default=SEEDS)
@@ -446,13 +562,20 @@ if __name__ == '__main__':
 	ap.add_argument('--nom_eps', type=int, default=NOM_EPS)
 	ap.add_argument('--sim_eps', type=int, default=SIM_EPS)
 	ap.add_argument('--screen_eps', type=int, default=5)
+	ap.add_argument('--phys_eps', type=int, default=10)
+	ap.add_argument('--tf_mode', choices=['T', 'E'], default=MODE)
 	ap.add_argument('--probe_cells', nargs='*', default=['nominal', 'leg_0', 'motor_0.35', 'friction_0.15'])
 	ap.add_argument('--calib', default=CAL_F)
 	ap.add_argument('--out_root', default=OUT)
+	ap.add_argument('--src_root', default=OUT, help='refit: the folder of the first identification')
+	ap.add_argument('--smoke_admit', action='store_true', help='smoke tests only: retrain whatever the admission test says')
 	ap.add_argument('--d28_root', default=D28)
 	ap.add_argument('--d29_root', default=D29)
 	ap.add_argument('--d30_root', default=D30)
 	ap.add_argument('--res_dir', default=OUT + '/res')
 	a = ap.parse_args()
-	CAL_F = a.calib
+	CAL_F, MODE = a.calib, a.tf_mode
+	if a.smoke_admit:
+		assert a.out_root != OUT
+		d28.forced = lambda cell, s: True
 	globals()['cmd_' + a.cmd](a)
