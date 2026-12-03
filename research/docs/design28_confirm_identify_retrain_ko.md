@@ -453,3 +453,8 @@
 - **방법 명세를 따로 적음 (2026-12-03 밤, 사용자 요청: "완성도 높은 방법론으로 구체화하고 냉정하게 평가").** `research/docs/method_identify_retrain_actuator_ko.md`다. 단계 A–I, 고정 설정, 근거 지위, 답하지 못한 것, 선행 연구와의 관계를 적었다. 새로 넣은 단계는 둘이다(둘 다 아직 재지 않음): 식별 시뮬레이터 안에서 체크포인트 고르기, 실제 조건 3 에피소드 검증.
   - 이전 저장소의 조사(`~/simdist/reports/식별값 주변 DR 선행연구 조사.md`, 2026-11-03)를 근거로 썼다. 그 조사의 결론: 식별 후 재학습과 식별값 주변 무작위화는 흔한 구조이고, 식별한 시뮬레이터에서 학습 world model을 재학습한 논문은 없었다.
   - NFC(2504.08604)를 본문에서 확인했다(v2 결과 절: 실제 Jackal 험지 성공률, 식별 시뮬레이터의 PPO 70 %, 실데이터로 fine-tuning한 TD-MPC2 41 %). 원고의 관련 연구에 한 구절로 인용했다. 참고문헌 쪽이 넘쳐서 DMControl 인용 둘 중 하나(2018)를 뺐다(26편, 6쪽 그대로). 고치기 전 판은 `RSS paper/stage1_retrain_before_nfc.{tex,pdf}`, `stage1_consensus_before_nfc.bib`다.
+- **논문 컨셉 (2026-12-03 밤, 사용자: "모터, 지연처럼 이득이 큰 변화에 잘 적응하는 world model. RSS는 로봇이 무엇을 하게 됐는지를 보므로, 모터 세기가 시뮬레이션과 크게 다른 상황에서 잘 적응하는 것을 실증").** 받아들여 원고의 제목과 초록에 반영했다. 고치기 전 판은 `RSS paper/stage1_retrain_before_concept.{tex,pdf}`다(6쪽 그대로).
+  - 제목: "Beyond Dynamics Fine-Tuning: Safe Adaptation of Simulation-Pretrained World Models to Actuator Changes"(끝의 "through an Identified Simulator"를 범위로 바꿈).
+  - 초록 첫 문장에 목표를 넣었다: 구동기가 시뮬레이션과 크게 다른 다리 로봇(약한 모터, 끊긴 다리, 지연된 명령)이 실데이터 10 에피소드로 보행을 되찾고, 이미 가진 controller를 위험하게 하지 않는다. Stage 2 문장은 "약해진 구동기와 지연된 명령의 Go1에 올린다"를 앞에 두었다.
+  - 가설, 방법, 시험 표는 바꾸지 않았다.
+  - 사용자에게 알린 주의점: 이 능력 자체는 고장을 미리 섞어 학습한 정책이 실기에서 이미 보였다(SG-CPG 등). 실증에서 보여야 하는 것은 "고장을 본 적 없는 사전학습 world model이 10 에피소드로 따라가고, 평소 조건을 잃지 않으며, dynamics만 고친 것은 그렇게 못 한다"이다. 근거가 되는 기존 값: Go1 시뮬레이션 모터 0.4에서 적응 없음 넘어짐 18회, dynamics만 적응한 모델 20회, 정확한 dynamics 0회(설계 14).
