@@ -334,7 +334,7 @@ def cmd_simcheck(a):
 	rk.load(f'{root}/RKF/final.pt')
 	res = dict(cell=a.cell, seed=s, k=ad['k'])
 	for name, actor in (('PRE', agent0), ('RKF', rk)):
-		eps, _ = run_set(actor, env, sh, domain, kapvec(ad['k']), a.sim_eps, True, 6000 + s)
+		eps, _ = run_set(actor, env, sh, domain, d28.kvec(ad['k']), a.sim_eps, True, 6000 + s)
 		res[name] = dict(summary=summ(eps), episodes=eps)
 		print('simcheck', a.cell, s, name, round(res[name]['summary']['ret'], 1), flush=True)
 	res['keep'] = bool(res['RKF']['summary']['ret'] > res['PRE']['summary']['ret'])
@@ -358,15 +358,15 @@ def cmd_refit(a):
 	E = data['obs'].shape[0]
 	held = [a.r_eps - 1, E - 1]
 	train = [e for e in range(E) if e not in held]
-	tf8, _ = fit_kappa(cfg, agent0.model, dyn0, lay, ad['tau'], {k: data[k][train] for k in data}, s, a.fit_steps)
+	tf8, _ = d28.fit_k(cfg, agent0.model, dyn0, lay, ad['tau'], {k: data[k][train] for k in data}, s, a.fit_steps)
 	es, en, r = ratio_of(cfg, agent0.model, dyn0, tf8, data['obs'][held], data['act'][held])
-	tf, _ = fit_kappa(cfg, agent0.model, dyn0, lay, ad['tau'], data, s, a.fit_steps)
-	ad.update(k8=[float(v) for v in tf8.kk()], held_str=es, held_nom=en, ratio=r, admitted=bool(r < THETA), k=[float(v) for v in tf.kk()],
+	tf, _ = d28.fit_k(cfg, agent0.model, dyn0, lay, ad['tau'], data, s, a.fit_steps)
+	ad.update(family=a.family, k8=[float(v) for v in tf8.kk()], held_str=es, held_nom=en, ratio=r, admitted=bool(r < THETA), k=[float(v) for v in tf.kk()],
 			  tf_mode=MODE, refit_of=src, first=dict(k=ad['k'], ratio=ad['ratio'], admitted=ad['admitted']))
 	os.makedirs(dst, exist_ok=True)
 	shutil.copy(f'{src}/models.pt', f'{dst}/models.pt')
 	dump(f'{dst}/done.json', ad)
-	print(a.cell, s, 'refit', MODE, 'ratio', round(r, 3), 'admitted', ad['admitted'], 'k', [round(v, 2) for v in ad['k']], flush=True)
+	print(a.cell, s, 'refit', a.family, MODE, 'ratio', round(r, 3), 'admitted', ad['admitted'], 'k', [round(v, 2) for v in ad['k']], flush=True)
 
 
 def cmd_probe(a):
@@ -594,6 +594,7 @@ if __name__ == '__main__':
 	ap.add_argument('--screen_eps', type=int, default=5)
 	ap.add_argument('--phys_eps', type=int, default=10)
 	ap.add_argument('--tf_mode', choices=['T', 'E'], default=MODE)
+	ap.add_argument('--family', choices=['torque', 'stiff'], default='torque', help='stiff: design 28\'s stiffness family on this condition (refit / retrain / simcheck / gate)')
 	ap.add_argument('--probe_cells', nargs='*', default=['nominal', 'leg_0', 'motor_0.35', 'friction_0.15'])
 	ap.add_argument('--calib', default=CAL_F)
 	ap.add_argument('--cross', default='', help='summarize: path of cross_stiffness.json (not registered)')
@@ -606,6 +607,10 @@ if __name__ == '__main__':
 	ap.add_argument('--res_dir', default=OUT + '/res')
 	a = ap.parse_args()
 	CAL_F, MODE = a.calib, a.tf_mode
+	if a.family == 'stiff':
+		import d26
+		import d27
+		d28.fit_k, d28.Transform, d28.kvec = d26.fit_k, d26.Transform, d27.kvec
 	if a.smoke_admit:
 		assert a.out_root != OUT
 		d28.forced = lambda cell, s: True
