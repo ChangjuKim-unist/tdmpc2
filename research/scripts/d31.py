@@ -396,6 +396,29 @@ def cmd_probe(a):
 	dump(out, res)
 
 
+def cmd_cross(a):
+	"""Not registered: the stiffness fit (design 28's family, d26.fit_k) on this design's torque-limit data, same 8 / 2 split."""
+	from d26 import fit_k
+	out = f'{a.out_root}/cross_stiffness.json'
+	tau = json.load(open(PHYS))['tau']
+	cfg, env, agent0, sh = make31(TASK)
+	lay, dyn0, res = quad_layout(env), frozen(agent0), {}
+	for s in a.seeds:
+		f = f'{a.out_root}/{a.cell}/s{s:02d}/data.npz'
+		if not os.path.exists(f):
+			continue
+		z = np.load(f)
+		data = {k: z[k] for k in ('obs', 'act')}
+		E = data['obs'].shape[0]
+		held = [a.r_eps - 1, E - 1]
+		train = [e for e in range(E) if e not in held]
+		tf8, _ = fit_k(cfg, agent0.model, dyn0, lay, tau, {k: data[k][train] for k in data}, s, a.fit_steps)
+		es, en, r = ratio_of(cfg, agent0.model, dyn0, tf8, data['obs'][held], data['act'][held])
+		res[str(s)] = dict(k8=[float(v) for v in tf8.kk()], ratio=r, admitted=bool(r < THETA))
+		print('cross', a.cell, s, 'stiffness ratio', round(r, 3), 'k', [round(float(v), 2) for v in tf8.kk()], flush=True)
+	dump(out, res)
+
+
 def cmd_xeval(a):
 	s = a.seed
 	ck = f'{a.d29_root}/K1/s{s:02d}/final.pt' if a.src == 'K1' else f'{a.d30_root}/DR/s{s:02d}/ck_100000.pt'
@@ -527,6 +550,13 @@ def cmd_summarize(a):
 		if 'nominal' in S['probe'] and 'main' in S and 'verdicts' in S['main']:
 			S['main']['verdicts']['F5'] = '통과' if S['probe']['nominal']['admitted'] == 0 and S['probe']['nominal']['n'] >= 2 else '실패'
 			L.append(f'\nF5 거짓 입장 없음 (변화 없음 자료에서 입장 0개): **{S["main"]["verdicts"]["F5"]}**')
+	X = ld(f'{a.cross}') if a.cross else None
+	if X:
+		r = [x['ratio'] for x in X.values()]
+		kk = np.array([x['k8'] for x in X.values()])
+		S['cross'] = dict(n=len(X), admitted=sum(x['admitted'] for x in X.values()), ratio=[min(r), max(r)], k_mean=kk.mean(0).tolist())
+		L.append(f'\n등록 안 함: 이 조건의 자료에 강성 모델(설계 28의 계열)을 맞추면 오차 비 {min(r):.2f}–{max(r):.2f}, 입장 {S["cross"]["admitted"]}/{len(X)}개 seed '
+				 f'(맞춘 강성 k의 seed 평균 {kk.mean():.2f}, 범위 {kk.min():.2f}–{kk.max():.2f}).')
 	if 'main' in S and 'verdicts' in S['main']:
 		v = S['main']['verdicts']
 		if len(v) == 5 and not S['main']['pending']:
@@ -545,7 +575,7 @@ def cmd_summarize(a):
 
 if __name__ == '__main__':
 	ap = argparse.ArgumentParser()
-	ap.add_argument('cmd', choices=['calib', 'physics', 'adapt', 'refit', 'retrain', 'simcheck', 'gate', 'probe', 'xeval', 'summarize'])
+	ap.add_argument('cmd', choices=['calib', 'physics', 'adapt', 'refit', 'cross', 'retrain', 'simcheck', 'gate', 'probe', 'xeval', 'summarize'])
 	ap.add_argument('--cell')
 	ap.add_argument('--seed', type=int, default=49)
 	ap.add_argument('--seeds', type=int, nargs='*', default=SEEDS)
@@ -566,6 +596,7 @@ if __name__ == '__main__':
 	ap.add_argument('--tf_mode', choices=['T', 'E'], default=MODE)
 	ap.add_argument('--probe_cells', nargs='*', default=['nominal', 'leg_0', 'motor_0.35', 'friction_0.15'])
 	ap.add_argument('--calib', default=CAL_F)
+	ap.add_argument('--cross', default='', help='summarize: path of cross_stiffness.json (not registered)')
 	ap.add_argument('--out_root', default=OUT)
 	ap.add_argument('--src_root', default=OUT, help='refit: the folder of the first identification')
 	ap.add_argument('--smoke_admit', action='store_true', help='smoke tests only: retrain whatever the admission test says')
