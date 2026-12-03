@@ -13,9 +13,11 @@ Smoke tests must pass --out_root (another folder) and may shorten with --steps /
 The official TD-MPC2 code is imported, not modified.
 """
 import argparse
+import copy
 import json
 import os
 import time
+import traceback
 
 import numpy as np
 import torch
@@ -23,10 +25,12 @@ import torch
 from common.buffer import Buffer
 
 from d01 import domain_of, dump, reseed_env, run_episode, summary
-from d07 import fresh, interval, verdict
+from d07 import interval, verdict
 from d13 import to_td
 from d20 import run_set, summ
 from d26 import NU
+from tdmpc2 import TDMPC2
+
 from d27 import QUAL, epm, fmt, kvec, make27
 
 OUT, D28 = '/mnt/newssd/cjkim/td/d29', '/mnt/newssd/cjkim/td/d28'
@@ -107,12 +111,20 @@ def cmd_retrain(a):
 	eps, _ = run_set(agent, env, sh, domain, 'nominal', a.nom_eps, True, 3000 + s)
 	out['nominal'] = dict(summary=summ(eps), episodes=slim(eps))
 	print(a.ctrl, s, 'nominal', {k_: round(v, 2) for k_, v in out['nominal']['summary'].items()}, flush=True)
-	agent0 = fresh(cfg)                                                      # in the control's own simulator (design 28 §10.2)
-	out['insim'] = {}
-	for name, actor in (('PRE', agent0), ('CTRL', agent)):
-		eps, _ = run_set(actor, env, sh, domain, sim, a.sim_eps, True, 6000 + s)
-		out['insim'][name] = dict(summary=summ(eps), episodes=slim(eps))
-		print(a.ctrl, s, 'in own simulator', name, round(out['insim'][name]['summary']['ret'], 1), flush=True)
+	dump(f'{folder}/partial.json', out)
+	out['insim'] = {}                                                        # in the control's own simulator (design 28 §10.2), report only
+	try:
+		cfg0 = copy.deepcopy(cfg)
+		cfg0.compile = False                                                 # a second compiled planner in one process breaks the CUDA-graph pool
+		agent0 = TDMPC2(cfg0)
+		agent0.load(cfg.checkpoint)
+		for name, actor in (('CTRL', agent), ('PRE', agent0)):
+			eps, _ = run_set(actor, env, sh, domain, sim, a.sim_eps, True, 6000 + s)
+			out['insim'][name] = dict(summary=summ(eps), episodes=slim(eps))
+			print(a.ctrl, s, 'in own simulator', name, round(out['insim'][name]['summary']['ret'], 1), flush=True)
+	except Exception:
+		traceback.print_exc()
+		out['insim'] = None
 	out['seconds'] = time.time() - t0
 	dump(f'{folder}/done.json', out)
 	print(a.ctrl, s, 'done', f'{out["seconds"]:.0f}s', flush=True)
@@ -219,7 +231,7 @@ def cmd_summarize(a):
 		L.append('|---|---|---|---|---|---|')
 		S['insim'] = {}
 		for c in CTRLS:
-			ss = sorted(C[c])
+			ss = [s for s in sorted(C[c]) if C[c][s].get('insim')]
 			if len(ss) < 2:
 				continue
 			p = np.array([C[c][s]['insim']['PRE']['summary']['ret'] for s in ss])
