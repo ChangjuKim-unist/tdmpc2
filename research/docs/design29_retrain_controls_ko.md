@@ -144,3 +144,10 @@
 
 두 조건 모두 "식별이 원인"이다. 규칙대로 원고의 "이득이 재학습 단독과 아직 분리되지 않았다"는 문장(초록, 한계)을 이 결과로 바꾸고, Stage 2 계획의 k = 1 대조는 새 seed의 재현으로 남긴다. 바꾼 문장은 사용자에게 보고한다.
 
+### 10.6 원고에 반영한 것 (2026-12-04 01:51, `RSS paper/stage1_retrain.tex`, 이전 판은 `stage1_retrain_before_d29.*`)
+
+- **초록:** "the gain is not yet separated from retraining alone" → "the same retraining with nominal or random actuator parameters gives no gain". 마지막 문장의 Stage 2 비교 대상에서 "retraining without identification"을 뺐다(이미 쟀으므로). 계획 표 T3의 k = 1 대조는 새 seed의 재현으로 그대로 뒀다.
+- **결과, Retraining 문단:** 대조의 return(360, 270 / 475, 472)과 식별 재학습 − 대조의 구간 네 개를 한 문장으로 넣었다.
+- **한계 (vii):** "대조를 돌리지 않았다"를 지우고 남은 한계로 바꿨다: 마찰에서 맞지 않는 강성으로 재학습해도 이득이 난 것은 이 대조로 설명되지 않고, domain randomization과는 아직 비교하지 않았다.
+- 분량은 6쪽 그대로다(본문 5쪽, 참고문헌 1쪽). 글꼴은 모두 Type 1이다.
+
