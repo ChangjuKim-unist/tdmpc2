@@ -414,3 +414,4 @@
   - **사용자 확인 필요:** `~/simdist/docs/go1_run_manual_ko.md`의 세션 기록(2026-10-10~12)에 따라 "실제 Go1에서 SimDist planner와 dynamics fine-tuning은 돌린 적이 있다(랜선으로 연결한 데스크톱 GPU에서 50 Hz, 보행 약 30분). 이 논문의 구성 요소는 아직 돌리지 않았다"로 고쳤다. 이전 문장("실기를 아직 돌리지 않았다")을 대체한다. 일정 초안과 함께 원본에 `% AUTHOR CHECK`로 표시했다.
   - 참고문헌: TERRA, CLAW, PIA, sft-JEPA, Fork-JEPA의 제목과 저자를 arXiv 기록과 다시 대조했다(모두 일치). SimDist는 RSS 2026, AdaptSim은 CoRL 2023으로 바꿨다(학회 페이지로 확인).
   - 빌드: 6쪽(본문 5 + 참고문헌 1), Type 1 글꼴 21개, 인용 집합 변화 없음.
+- **사용자 결정 (2026-12-03):** 실기 기록(실제 Go1에서 SimDist planner와 dynamics fine-tuning을 돌림, 랜선으로 연결한 데스크톱 GPU에서 50 Hz, 보행 약 30분)이 맞다고 확인했다. 일정 초안(이식은 1단계 심사 기간, Stage 2의 1~3주 시뮬레이션 시험, 2~5주 실기, 6~7주 분석과 집필)도 그대로 간다. 원본의 `% AUTHOR CHECK` 주석 두 줄을 지웠다(출력은 같다).
