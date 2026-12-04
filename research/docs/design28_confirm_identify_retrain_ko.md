@@ -634,3 +634,4 @@
   - 특권 식별을 본문 전체에서 뺌. 초록·서론이 다리·지연의 실패 근거로 특권 식별을 들고 있었기 때문에, 모터에서 이긴 값만 빼면 유리한 쪽만 남는 셈이라 언급을 모두 함께 뺌(초록, IV-A, 한계 문단).
   - 그림 3에 없는 팔(SGFT 이식, 다섯 배 update, 바뀐 시뮬레이터 데이터)의 언급을 IV-A에서 뺌. SGFT는 관련 연구의 인용으로만 남음.
   - 주장 문구를 그림에 맞춤: 서론 "no existing route in Fig. 3 lifts the robot above its unadapted controller"(뺀 팔 중 다섯 배 update·바뀐 시뮬레이터 데이터가 다리 격차를 조금 닫았으므로 "we tested"가 아니라 "in Fig. 3"으로 한정), 기여 "where the existing routes of Fig. 3 recover none". 그림 3의 다리·지연 값은 모두 0 아래(다리 −37/−22 %, 지연 −4/−1 %)라 맞다.
+- 2026-12-05 06:25 (원고만, 사용자 요청 "표 I이 난잡하고 무슨 뜻인지 모르겠다"): 고치기 전 판 `RSS paper/stage1_retrain_before_tab1b.tex`. 6쪽. 표 I을 "Setting / Question / Passes if / If it fails, we learn" 네 열로 다시 씀. 시험마다 묻는 것을 한 문장으로 더함(T1 실기에서 되는가, T2 Go1 모델에서 되는가, T3 이득이 얼린 모델을 통한 식별에서 오는가, T4 치우친 맞춤이 안전한가, T5 격차가 데이터 부족뿐인가, T6 실제 Go1에 큰 구동계 격차가 있는가). 기호(">", "≥ −25")를 문장으로 풀고, 캡션에서 Fallback·Admitted·Beats와 해 없음(적응 없음보다 return 25 넘게 낮지 않음)을 정의. 통과 조건의 내용은 이전 판과 같음.
