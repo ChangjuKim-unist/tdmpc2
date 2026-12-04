@@ -789,3 +789,5 @@
   - **horizon:** V절의 "at horizon 25" 삭제, 결론 "Stage 2 tests the predictions at several planning horizons and on a Go1", 표 I T1 칸 "Go1 simulator, several H, all four changes, three κ"(사용자 요청에 맞춤, 계획 문구 변경).
   - **그림 4:** 0.62 → 0.71배.
   - 6쪽 맞춤: 관련 연구의 "Policies under actuator changes" 문단(서론 Why world models와 같은 인용), 방법 절 첫 문단(알고리즘은 서론에서 가리킴), keep check 문장 압축, 표 I 글자 \scriptsize, 짧은 끝줄 여러 곳.
+
+- **2026-12-04 21:48 (원고만, 사용자 요청 "그래프·그림에 어떤 로봇인지 명시"):** 고치기 전 판 `RSS paper/stage1_retrain_before_robotlabel.tex`, `fig_recovery_before_robotlabel.tex`. 6쪽, Type 1 글꼴. 그림 2(회복 막대) 가로축 라벨 밑에 작은 기울임으로 로봇 이름(quadruped ×3, walker)을 넣음(`fig_gen_recovery.py`도 같이). 캡션 세 곳에 시험대·로봇: 그림 2 "The first three changes are on the DMControl quadruped and delayed commands on the walker.", 그림 3 "All rows are the DMControl quadruped.", 그림 4 "DMControl quadruped." 그림에 cheetah는 없음(본문의 cheetah는 한계 문단의 설계 09 언급 하나).
