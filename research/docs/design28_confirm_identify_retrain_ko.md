@@ -667,3 +667,9 @@
   - **분수 표기:** 별행 수식의 / 둘(식 (3)의 (s̃′ − s̃)/λ, 식 (5)의 비)을 \frac로. 본문 안 짧은 식의 /는 그대로(IEEE 관례).
   - 6쪽에 맞추려고: 입장 문단의 "너무 약한 변화는 r이 1 근처" 문장(그림·한계에 있음), III-E 끝 문장 축약("Table I lists the tests proposed for Stage 2", 이전 문장은 T2–T5가 시뮬레이션인데 "hardware"라 해서 틀렸음), IV-B "For weak motors, randomized continued training does help" → "For weak motors, randomization helps".
 - **바로잡음 (2026-12-04 16:50 KST):** 위의 "2026-12-05 00:00"부터 "2026-12-05 09:50"까지와 그 뒤 날짜 없는 두 항목은 실제로는 2026-12-04 15:06–16:49 KST에 commit한 기록이다(`git log`). 내가 날짜와 시각을 잘못 적었다. 항목의 순서와 내용은 맞다. 설계 33의 등록일도 2026-12-04(15:58, 46076b8)로 고쳤다. 마감(2026-12-05 20:59 KST)까지 약 28시간 남았다.
+- 2026-12-04 17:10 KST (원고만, 사용자 요청 "표 I 제안 반영", "Stage 2 일정 등 논문에 넣을 내용이 아닌 것 빼기"): 고치기 전 판 `RSS paper/stage1_retrain_before_tabmap.tex`, `stage1_retrain_before_nonpaper.tex`. 6쪽, 그림·표 쪽 배치 그대로.
+  - **표 I과 예측 잇기:** Test 칸에 III-E 예측 번호(T1·T2 (i, ii), T3 (iii), T4 (iv)), 캡션 머리에 "(i)–(iv): predictions of Sec. III-E". IV-C 첫 문장 "이 근거는 벤치마크 하나, 지평 3에서 나왔다; 표 I은 (i)–(iv)를 Go1에서(T1–T4), 전제를 T5, T6에서 시험한다". T5, T6의 "(premise)" 태그는 행이 두 줄로 늘어 빼고 그 문장에 맡김.
+  - **뺀 것:** Stage 2 일정 문장(이식 시점, 1–3주·2–5주·6–7주), "SimDist 계열 재학습은 전문가 학습 6시간 포함".
+  - **논문체로:** "any coefficient we tried" → "tested", "nothing we trained walked forward" → "no trained controller walked forward", "Planners here look three steps ahead" → "The planners here use a three-step horizon".
+  - **남긴 것(이유):** 토크 상한 변환이 처음 판에서 입장 0/16이었고 그 뒤 보정 자료로 골랐다는 문장, 0.2배 수준을 첫 결과 뒤에 정했다는 구절. 결과를 본 뒤 정한 선택을 밝히는 내용이라 빼면 사전 등록 기록과 어긋남.
+  - 6쪽에 맞추려고: III-E 끝 문장 "Sec. IV-B tests them in simulation.", Retrain 문단 "This rederives the value and policy prior that latent fine-tuning keeps.", † 정의 "timestamped beforehand".
