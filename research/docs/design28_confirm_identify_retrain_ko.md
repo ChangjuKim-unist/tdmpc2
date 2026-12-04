@@ -660,3 +660,9 @@
 - 2026-12-05 (원고만, 사용자 요청 "3절 제목과 라벨의 숫자를 가장 논문다운 방식으로"): 고치기 전 판 `RSS paper/stage1_retrain_before_secname.tex`. 6쪽, 그림·표 쪽 배치 그대로(p2 알고리즘, p3 그림 2, p4 그림 3·4, p5 표 I).
   - **3절 제목:** "Identify–Retrain–Guard" → "Method". 아래 소절 이름(Identify/Retrain/Guard)과 겹쳐서. 방법 이름은 3절 첫 문단과 소절에서 드러남.
   - **그림 2 라벨:** 강도를 구분해야 하는 행(η, κ 값)은 기호 그대로 둠. 혼합 두 행은 "Weak motors + low friction", "Weak motors + heavy torso"로 이름만 쓰고, 수준값(η = 0.35, 마찰 ×0.15, 몸통 질량 ×3)은 캡션으로 옮김. 값은 그대로.
+- 2026-12-05 (원고만, 사용자 요청 "판정자 그림에 맞게 본문도 자연스럽게", "분모를 /로 쓰는 게 RSS 양식인가"): 고치기 전 판 `RSS paper/stage1_retrain_before_admittext.tex`. 6쪽, 그림·표 쪽 배치 그대로.
+  - **입장 문단:** "8 에피소드로 맞추고 나머지 2개의 예측 오차를 크게 줄일 때만 받아들인다" → 식 (5) → "1 − r은 θ̂이 없앤 떼어 둔 오차의 비율(그림 2), τ_adm = 0.65 즉 35 % 넘게 없앨 때 입장". 그림의 축과 기준선을 본문이 같은 말로 정의.
+  - **결과 첫 문장:** "큰 변화마다 식별한 모델이 떼어 둔 오차의 46–67 %를 없애고 모든 seed에서 입장, 변화 없는 로봇에서는 0 %"(그림 2 평균값과 같음).
+  - **한계:** "작은 변화는 오차를 덜 없애고(18–36 %) 대개 입장 안 함", 혼합은 그림 라벨과 같게 "weak motors mixed with low friction or a heavy torso"(η̂ 0.13–0.53, 참값 0.35).
+  - **분수 표기:** 별행 수식의 / 둘(식 (3)의 (s̃′ − s̃)/λ, 식 (5)의 비)을 \frac로. 본문 안 짧은 식의 /는 그대로(IEEE 관례).
+  - 6쪽에 맞추려고: 입장 문단의 "너무 약한 변화는 r이 1 근처" 문장(그림·한계에 있음), III-E 끝 문장 축약("Table I lists the tests proposed for Stage 2", 이전 문장은 T2–T5가 시뮬레이션인데 "hardware"라 해서 틀렸음), IV-B "For weak motors, randomized continued training does help" → "For weak motors, randomization helps".
