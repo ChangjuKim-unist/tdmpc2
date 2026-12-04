@@ -833,3 +833,10 @@
   - 궁극적 기여를 본문에 넣음: 초록 첫 문장(큰 구동계 격차의 다리 로봇이 몇 분의 자기 로그로 적응하되 이미 하던 것을 잃지 않아야 함), 서론 첫 문단 질문, Key insight 끝("so the robot keeps what it already does"), Scope("four large actuator gaps"), 기여 머리 문장(시뮬레이션에서 보임), 가설 끝("and the robot from losing what it already does"), IV-C (iv) 제목 "Safety and retention", 결론.
   - 주장 크기: 머리 주장은 "part of"(가설 "much of" → "part of", 초록·기여의 결과 요약도 "part of …, more than half for a disabled leg").
   - 6쪽 맞춤: 결론 압축, 기여의 Evidence 항목 압축, V절 PD 문장의 "rewrites act on the command alone", 한계의 "Mid-deployment changes are untested."
+- **2026-12-05 00:12 (원고만, 사용자 요청 "검토 반영"):** 고치기 전 판 `RSS paper/stage1_retrain_before_review15.tex`. 6쪽, Type 1 글꼴, 미정의 참조 없음. 숫자 값은 바꾸지 않았다.
+  - 제목의 "Minutes of Logs" 근거: Metrics에 "ten episodes, three to four minutes of robot time"(DMControl quadruped 한 에피소드 20 s, walker 25 s).
+  - 핵심 통찰과 fallback의 충돌 해소: 관련 연구 끝 "IRG's retrained agent sees the data only through the actuator description", 합의 문단에 "fallback의 d̂만 로그로 학습되고 얼린 모델과의 합의 안에서만 행동".
+  - 가설 대상 바로잡음: "recovers part of the walking that the change removes, where fine-tuning the latent dynamics loses more".
+  - 서론 "No prior method we tested", III-E 예측 (iv) 이름 "Safety and retention", 게이트 "the robot keeps its return"(게이트가 닫히면 fallback이 행동함), Key insight의 "then" 중복.
+  - 6쪽 맞춤: 기여 머리 뒤 "Sec. III-E states the hypothesis" 구절, Scope 마지막 문장 압축, V절 "Table I changes one thing at a time"과 "Three things change on the Go1", 결론 두 문장 합침, (iv) fallback 문장 압축, 표 I T3의 true-θ를 Setting 칸으로.
+  - 원고만 읽는 독립 심사를 다시 돌림(결과는 다음 항목).
