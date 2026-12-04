@@ -21,6 +21,7 @@ ap.add_argument('--camera', default='')
 ap.add_argument('--h', type=int, default=360)
 ap.add_argument('--w', type=int, default=480)
 ap.add_argument('--tint', action='store_true')
+ap.add_argument('--camdist', type=float, default=1.0, help='move the camera away from its target by this factor')
 ap.add_argument('--out', required=True)
 ap.add_argument('--tag', required=True)
 a = ap.parse_args()
@@ -34,6 +35,7 @@ m = p.model
 names = [m.camera(i).name for i in range(m.ncam)]
 print('cameras', names, flush=True)
 cam = a.camera if a.camera else names[0]
+m.cam_pos[names.index(cam)] *= a.camdist
 if a.tint:
 	for g in range(m.ngeom):
 		b = m.body(m.geom_bodyid[g]).name
