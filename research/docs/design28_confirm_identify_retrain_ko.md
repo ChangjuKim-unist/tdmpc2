@@ -709,3 +709,9 @@
   - **표:** T1 부정 결과에 "fine-tuning이 IRG와 같으면 전제가 horizon 특이적".
   - **6쪽에 맞추려고:** 결론을 한 문장 + 범위로, 토크 상한 변환 경과를 한 문장으로("먼저 고르고 함께 등록한 스텝 시작 클립은 평가 seed에서 입장 0"), PD 식 삭제, 알고리즘 1의 지연 줄 삭제(본문에 있음), 무작위화 문단·기여 문단·그림 2 캡션 압축, 그림 2·3·4 크기 약간.
   - **남은 지적(사용자 결정 사항이라 묻는다):** 제목(3차까지 매번), 특권 rollout 맞추기 기준선 보고(설계 28 §10.0 약속과 12-04 결정이 부딪힘, 3차까지 숫자 리뷰어가 major), 가설에 horizon 조건을 넣을지, 하드웨어 조건(지연은 Go1에서 재학습으로 다루는데 시뮬레이션 근거가 없음; 모터 약화를 Kp × 0.35로 넣자는 제안).
+- 2026-12-04 20:01 KST (원고만, 사용자 결정 넷, 리뷰 3차 뒤 질문에 대한 답): 고치기 전 판 `RSS paper/stage1_retrain_before_userdec.tex`, `fig_teaser_before_userdec.tex`. 6쪽, Type 1 글꼴.
+  - **제목:** "The Frozen World Model as Identifier and Judge: Identify–Retrain–Guard for Legged Robots under Large Actuator Changes"(PDF 메타데이터 포함). 그림 1 IRG 레인 제목 "IRG: frozen world model identifies and judges". 결론도 "identifier and judge"로.
+  - **특권 기준선 보고:** IV-A에 한 문장(† 없음): 시뮬레이터 상태를 복원하는 특권 식별(참값 포함 격자, seed 8개)은 모터에서 IRG를 이기고(+71 [18, 124]) 다리 끊김에서 실패(적응 없음 대비 −341 [−454, −229]; 설계 28 F-M, F-PRE). 설계 28 §10.0의 보고 약속을 지킴.
+  - **가설:** 그대로(horizon 조건을 넣지 않음). horizon 문제는 한계 문단과 T1의 부정 결과에만.
+  - **하드웨어:** 토크 상한 + 지연된 명령 유지, T1(Go1 시뮬레이터)에 지연된 명령(재학습)을 넣어 통과해야 실기에서 돌림.
+  - 6쪽에 맞추려고: 결론 한 문장, 무작위화 문단, IV-C 끝 문장(T6은 표에 있음), 짧은 줄 몇 곳.
