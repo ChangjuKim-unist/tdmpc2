@@ -571,3 +571,9 @@
   - quadruped 다중 노출과 구르는 타일은 실험 절 그림 6 위쪽으로 옮겼다(막대와 함께).
   - 초록, 서론("Using the world model differently" 문단), III절 첫 문장에 "IRG는 사전학습 world model을 바꾸지 않고 세 역할로 쓴다"를 넣었다. 6쪽에 맞추려고 IV-A의 Go1 문장을 그림 1 참조로 줄이고 결론, 관련 연구, Fit 문단을 줄였다.
 - 2026-12-04 17:35 (원고만): 사용자 요청으로 제목을 "Identify, Retrain, Guard: The Frozen World Model as Simulator, Judge and Fallback for Large Actuator Changes"로 바꿨다(이전: "... Adapting Simulation-Pretrained World Models to Large Actuator Changes", 백업 `RSS paper/stage1_retrain_before_title.tex`). 세 줄, 6쪽 그대로.
+- 2026-12-04 18:20 (원고만): 사용자 요청 한 묶음("정책보다 낫다는 주장은 하지 않음, 서론을 'world model이 각광받는 배경 → 그 한계 → 다르게 써서 해결'로, 부딪히는 표현 고치기"). 고치기 전 판은 `RSS paper/stage1_retrain_before_story.{tex,pdf}`. 6쪽, Type 1 글꼴.
+  - 서론: Why world models(정책은 미리 안 변화나 보정 자료가 있어야 함 → 시뮬레이션 사전학습 world model이 대안으로 주목: 예측, 실행 중 계획, 평소 자료로 보정, SimDist는 몇 분의 자료로 적응) → Their limitation(latent dynamics fine-tuning 후 그 모델로 계획, nominal 가치 유지 → 큰 구동계 변화에서 해, 다리·지연에서 기존 경로 모두 실패, Go1 시뮬레이션 20 대 18 넘어짐) → Using the world model differently(얼린 모델을 학습된 시뮬레이터·판정자·fallback으로, 재학습은 물리 시뮬레이터에서). 정책 대비 우월 주장은 없음.
+  - 부딪히던 표현: "never changes / untouched"를 "keeps the pretrained model intact; 배운 것은 사전학습 모델이 유효하다고 판정한 곳에서만 행동"으로, 그림 1 위 줄 "Usual: adapt the world model"을 "Usual: plan with the fine-tuned model"로, 지연 지름길은 "같은 게이트 아래에서" 쓴다고 명시, 결론은 "fine-tuning할 네트워크가 아니라 보존한 채 시뮬레이터·판정자·fallback으로". 기여 셋을 역할(시뮬레이터, 재학습, 판정자·fallback)에 맞춰 다시 적음.
+  - 한계에 "입장 시험이 막은 손해는 관찰되지 않음(강제로 식별시킨 마찰·질량도 게이트 아래에서 해 없음)"을 넣음(설계 28 §11.5).
+  - 설계 32 결과를 넣음(설계 32 §5 "큰 갭에서 선다" 규칙의 후보를 이 묶음에 합침): 그림 5의 토크 상한 패널을 0.3배에서 0.2배로(`RSS paper/fig_gen_cand_d32.py`, nominal 재학습 대조는 seed 12개라고 캡션에 표시), 본문 "The gain grows with the gap": 0.3배 +24 [15, 34], 0.2배 +151 [116, 185], 넘어짐 2.6 → 0.9.
+  - 6쪽에 맞추려고 뺀 것: 방법 절 "Why latent fine-tuning is not enough" 문단(서론과 중복, 마지막 문장은 문제 설정으로), IV-A의 Go1 문장(서론으로), 지연 결과의 "exact-dynamics 격차 절반", 합의 중심화 설명, 재학습 일정 설명, 그림 5 높이 약간.
