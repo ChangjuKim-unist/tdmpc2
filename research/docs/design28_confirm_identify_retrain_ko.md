@@ -513,3 +513,11 @@
   - **숫자 대조에서 남겼던 문구 넷:** (a)(b) 각주를 "Ratios of unpaired means. … for walker mass, quadruped friction and cheetah mass from one evaluation seed, 20 episodes"로, (c) "not separable from it for the actuators"를 "near that reference (unpaired means)"로, (d) Protocol에 Go1 구간이 "over six robots"임을 적었다. 7 %와 65 %는 그대로 두었다(짝짓지 않은 평균의 비라고 각주에 밝힘).
   - **6쪽에 맞추려고 뺀 것:** V-A의 특권 전역 식별 문장(669, 726, 121, 133. 한계 (i)에 seed 8개의 값이 있다), 한계의 재학습 시간과 꺼진 체크포인트 항목(방법 절에 같은 내용), 상상 속 재적합 문장(설계 03), 지연 문단의 "절반 넘는 여유 +12 [+0.6, +24]"와 합의가 느린 동작을 거부하지 못하는 이유, 실기 문단의 "합의가 rollout을 두 배로 쓰므로 50 Hz를 먼저 확인", "T5가 이것을 반복한다", "DMControl에서는 방법 절대로 쓴다", 반사실 데이터의 "절반은 무작위 행동 구간", 한계 문단의 "경로 비교는 짝이 아니다"(표 캡션과 본문에 있음), 일정 문단 축약.
   - **새로 넣은 숫자의 대조:** 표 IV의 토크 상한 행, 토크 상한 문단, 한계 (v), (vi)의 값을 `research/results/d31/summary_d31E.md`, `summary_d31S.md`, `research/results/d30/summary.md`와 맞춰 봤다. 모두 일치한다.
+
+- **2026-12-04 10:50, 두 번째 검토 의견 반영 (사용자가 전달).** 고치기 전 판은 `RSS paper/stage1_retrain_before_review6.{tex,pdf}`다. 6쪽(본문 5 + 참고문헌 1), Type 1 글꼴, 넘침 경고 없음.
+  - **가설:** 문장은 그대로 두고, 서론의 가설 설명에 이득의 비교 대상을 한 번 적었다("gain measured over the safe base (consensus)").
+  - **T3:** 무작위화 정책과의 비교를 "다리에서는 이긴다, 모터는 예비 결과가 미결(한계 vi)이고 보고한다"로 바꿨다.
+  - **되살린 것 셋:** 지연 문단의 여유 "+12 [+0.6, +24]"(53 % 옆에 "only"와 함께), 합의가 느린 동작을 거부하지 못하는 이유 한 구절, 실기 문단의 "합의가 rollout을 두 배로 쓰므로 50 Hz를 먼저 확인". 일정 문단은 내용을 그대로 둔 한 문장이다.
+  - **자리를 만든 것:** 초록의 숫자(232, 58, 255, 24)를 뺐다(표 IV에 있다). 그것만으로는 모자라서 더 줄였다: 토크 상한 문단의 오차 비와 k = 1 대조 문장, 재학습 대조 문장의 대조 return 네 개(차이와 구간은 남김), 한계 (v)의 오차 비, "Fitting" 문장의 예측 오차 배율, 반사실 데이터의 update 수, online fine-tuning 문장의 692와 "세 seed 모두", V-A 넘어짐 문장의 적응 없음 값(0.12), β의 부연, 합의 식 설명의 수식어, Protocol의 등록 설명 일부와 "5M parameters", 계획 표 머리말의 앞 구절, 한계 문단의 "변화가 생기면 물러날 뿐"과 "parametric", 실기 문단의 합의 설명 괄호.
+  - **검토가 확인을 요청한 항목:** 가설은 "fine-tuning the latent dynamics"로 되어 있다("adapted components" 없음). 관련성 주장 표시는 이 판에서 T6(변화를 넣지 않은 Go1)에 있다. 낡은 가치의 근거는 16 seed 값(−185 [−250, −120], +176 [+129, +222])이다. "in our hands"라는 문장은 없다. Go1의 연산 위치와 제어 주기는 "50 Hz on a tethered desktop GPU"로 적혀 있다. PDF의 저자 메타데이터는 비어 있다.
+  - **CFP 확인 (roboticsconference.org/information/cfp, 2026-12-04):** 마감은 2026-12-04 23:59 AoE(한국 시간 12-05 20:59). 모든 저자에게 OpenReview 계정이 필요하고, 기관 메일이 아닌 새 프로필은 심사에 최대 2주가 걸린다고 적혀 있다. Stage 1의 저자 목록은 원칙적으로 최종이다. 제출물은 마감 전까지 바꿔 올릴 수 있다. Paper-ID가 언제 나오는지는 적혀 있지 않다.
