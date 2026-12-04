@@ -758,3 +758,12 @@
   - 관례: 실험 절 첫머리에 질문 2–4개, 설정은 굵은 소제목(시험대·과제, Baselines, Metrics), 기준선마다 "왜 넣었는지" 한 문장, 숫자는 그림·표에 두고 본문은 문단당 0–3개(비율·백분율), 변동은 캡션·표에 ± std와 seed·시행 수, 본문에 구간·대괄호 없음, 유의성은 말로, 결과 문단은 그림을 가리키며 시작 → 판정 한 문장 → 원인 문장("likely because"), 세미콜론 거의 없음, 괄호는 참조·단위·짧은 수에만, 한계는 원인과 대책을 붙여 짧게, 결론은 4–7문장(요약, 핵심 결과, "However" 한계, 다음 일).
   - 적용: IV절 첫 문장에 두 질문(기존 방법이 회복시키는가, III-E의 예측이 시뮬레이션에서 서는가), 설정의 "Arms and metrics"를 "Baselines."(기준선마다 존재 이유: 보통의 world model 적응, 모델 악용에 대한 흔한 방어, 식별과 추가 학습을 가름, 식별과 재학습 자체를 가름)와 "Metrics."로 나눔, IV-B 첫 문장 "Figure 3 summarizes these methods." + fine-tuning 해의 원인 문장("likely because the planner exploits model error away from the ten episodes"), (i) 문단 "Figure 2 shows the admission test.", (iii) 문단 "the grey bars in Fig. 3", 한계를 First–Fourth로 나누고 Stage 2 시험(T1, T3, T4)을 대책으로 연결, 결론을 5문장으로("However" 한계 포함), 그림 3 캡션에 "averaged over 16 seeds".
   - 6쪽 맞춤: 실험 질문을 한 문장으로, 시험대 문장, 서론 "Using the world model differently"의 부연("not the body or the task", "of commands and servo states"), 문제 설정 문장, (iii)·특권 식별 문장의 짧은 줄.
+
+- **2026-12-04 21:00 (원고만, 사용자 요청 "공통 관례를 적극적으로 적용해서 전체적으로 수정"):** RSS 실험 절 관례를 원고 전체에 더 적용했다. 숫자와 판정은 바꾸지 않았다.
+  - 실험 절 첫머리를 번호 붙은 질문 Q1(기존 방법이 회복시키는가), Q2(III-E 예측이 시뮬레이션에서 서는가)로 바꾸고, IV-B는 "To address Q1", IV-C는 "To address Q2"로 연다.
+  - 설정의 "Testbeds."를 시험대마다 한 문단("DMControl.", "Go1 simulator.")으로 나눴다.
+  - 결과 절에 있던 특권 격자 탐색을 기준선 "Privileged identification"으로 옮기고 존재 이유("a privileged reference for identification")를 붙였다.
+  - (ii) 이득 문단의 본문 숫자(55 %, 20 %, 230, 60, κ 값, 1/3, 44 %)를 말로 바꾸고 그림 3을 가리키며 연다. 수치는 그림 3에 있다.
+  - (iii), (iv)는 판정 문장을 먼저 쓴다. (iii)에 원인 문장(모든 이득을 무작위화하면 고른 약화는 덮지만 다리 하나 끊김은 못 덮는다, "likely")을 넣었다(등록 안 함, 해석).
+  - 괄호 부연 정리: 문제 설정의 "(including samples from π_s)", 그림 4 캡션의 "(in IRG …)".
+  - 6쪽 맞춤: 서론의 "We target quadrupeds …" 문장, (iii)의 keep check 구절, (iv)의 그림 2 분홍 막대 구절을 뺐고, 결론 마지막 문장과 식별 절 두 문장을 줄였다. 6쪽, 글꼴 모두 Type 1.
