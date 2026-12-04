@@ -743,3 +743,7 @@
   - 6쪽 맞춤: 서론 가설 문단, 관련 연구 문장(인용은 그대로), "Unlike randomization …" 문장 삭제, 그림 1 폭 0.94, 그림 2 높이 2.9 cm, 그림 3 높이 3.0 cm, 표 I 캡션과 T3 칸 압축, 그림 4 캡션, 짧은 줄 정리. (ii) 문단의 "27 %와 7 %"는 그림 3과 캡션에 있어 본문에서 뺌.
 
 - **2026-12-04 20:43 (원고만, 사용자 요청 "+58 [33, 83] 같은 표기는 인용처럼 보이니 빼자"):** 고치기 전 판 `RSS paper/stage1_retrain_before_nobrackets.tex`. 6쪽, Type 1 글꼴. 본문의 대괄호 구간 5개를 모두 말로 바꿨다. fallback 대비 이득은 "유의하게, 약 230점(다리 끊김)·약 60점(약한 모터)"으로, 토크 상한 두 수준의 차이(+126)·무작위화와의 구분 안 됨(+27)·특권 식별의 우세(+71)는 "significantly"/"not distinguishable"로. 실험 설정의 정의를 "A difference is significant when its paired two-sided 97.5 % t interval over seeds excludes zero."로 바꿨다. 구간 값은 설계 문서와 결과 파일에 그대로 있다.
+
+- **2026-12-04 20:46 (원고만, 사용자 요청 "괄호 부연이 너무 많다", "문장 끝 † 는 왜 이렇게 많나"):** 고치기 전 판 `RSS paper/stage1_retrain_before_noparens.tex`, `stage1_retrain_before_nodagger.tex`. 6쪽, Type 1 글꼴. 숫자와 주장은 그대로.
+  - 괄호 부연: 본문의 부연 괄호 약 30개를 문장으로 풀었다(실험 설정의 변화 정의·팔 정의·넘어짐 정의, 서보 기호 설명, 항등 변환, 토크 상한 연속 꼴, 재학습 설정, 게이트, 그림 2·3 캡션, 표 I 캡션과 T3 칸, (ii)·(iv) 문단, 실기 지표). 남긴 것: 약어 정의 "(IRG)", "(LoH)", 절·식·그림·표 참조, 캡션의 색 범례 "(orange)", "(blue)", "(faint)", 기호 소개 "(θ̂)".
+  - † 표시 13개를 모두 지우고, 서론의 정의 문장 "Results marked † come from registered experiments."를 "The DMControl experiments were registered, with their questions, arms and criteria, before they ran."로 바꿨다. DMControl 결과는 모두 등록 설계(10, 16, 25, 28–33)에서 나왔다. Go1 시뮬레이터 기록에는 꼬리표를 붙이지 않는다(12-05 사용자 선호).
