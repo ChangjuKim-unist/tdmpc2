@@ -791,3 +791,13 @@
   - 6쪽 맞춤: 관련 연구의 "Policies under actuator changes" 문단(서론 Why world models와 같은 인용), 방법 절 첫 문단(알고리즘은 서론에서 가리킴), keep check 문장 압축, 표 I 글자 \scriptsize, 짧은 끝줄 여러 곳.
 
 - **2026-12-04 21:48 (원고만, 사용자 요청 "그래프·그림에 어떤 로봇인지 명시"):** 고치기 전 판 `RSS paper/stage1_retrain_before_robotlabel.tex`, `fig_recovery_before_robotlabel.tex`. 6쪽, Type 1 글꼴. 그림 2(회복 막대) 가로축 라벨 밑에 작은 기울임으로 로봇 이름(quadruped ×3, walker)을 넣음(`fig_gen_recovery.py`도 같이). 캡션 세 곳에 시험대·로봇: 그림 2 "The first three changes are on the DMControl quadruped and delayed commands on the walker.", 그림 3 "All rows are the DMControl quadruped.", 그림 4 "DMControl quadruped." 그림에 cheetah는 없음(본문의 cheetah는 한계 문단의 설계 09 언급 하나).
+
+- **2026-12-04 22:00 (원고만, 사용자 요청 "방법론을 설명하면서 가독성·내용 전개·표현을 고쳐라"):** 고치기 전 판 `RSS paper/stage1_retrain_before_method2.tex`. 6쪽, Type 1 글꼴, 미정의 참조 없음. 숫자·판정은 그대로.
+  - 문제 설정을 두 문단으로 나눔: "World model and planner."(부품 다섯, 점수 식을 "예측 보상 + 지평 끝 가치"로 말로 먼저 설명), "Robot and data."(서보를 "용수철처럼 동작"으로, 요구 셋). F 정의는 토크 상한 항목으로, 프라임 정의도 토크 상한 항목으로 옮겨 쓰는 곳에서 정의.
+  - 구동계 모델 문단 첫머리에 핵심 아이디어 두 문장: 변화를 기록의 고쳐쓰기로 기술하고, θ가 맞으면 고쳐 쓴 기록이 시뮬레이터 물리를 따르므로 그 물리를 배운 얼린 모델이 잘 예측한다.
+  - 토크 상한: "the clip switches" → "the torque starts or stops saturating within a control step".
+  - 맞춤: "latent consistency loss" → "prediction error", "Only θ is trained."
+  - 입장: 식 앞에 기준을 말로("held-out 예측 오차를 35 % 넘게 줄일 때만 입장"), 식 뒤에 τ_adm = 0.65.
+  - 재학습 소제목 "No target data in retraining." → "Why retraining."
+  - 게이트: 보존이 왜 지켜지는지 한 문장("바뀌지 않은 로봇에서는 θ̂이 θ₀보다 잘 설명하지 못해 게이트가 닫힌 채로 남는다").
+  - 6쪽 맞춤: 예측 문단 첫 문장 "Each prediction states …", 결론 첫·마지막 문장 압축("Stage 2 tests them on a Go1, in simulation at several horizons and on hardware"), 지표 문장 "Quadruped fine-tuning and penalty …", 실험 설정의 DMControl 이유 문장 압축, 한계 Second 두 문장 합침, "Mid-deployment changes are untested.", 지연 변형·재학습 이유 문장 합침, 그림 4 0.71 → 0.66배(처음 0.62보다는 큼).
