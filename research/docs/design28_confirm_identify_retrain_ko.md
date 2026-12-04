@@ -657,3 +657,6 @@
   - **3절 첫머리:** "Algorithm 1 summarizes IRG." 한 문장 → 세 단계와 소절을 이어 주는 문단(identify III-B, retrain III-C, guard III-D, 그다음 기호 정의).
 - 2026-12-05 09:40 (원고만, 사용자 요청 "판정자 그림 캡션을 명확하게"): 고치기 전 판 `RSS paper/stage1_retrain_before_cap2.tex`. 6쪽. 그림 2 캡션 제목을 역할 이름("The frozen model as judge")에서 결론 문장("The frozen model admits large actuator changes and rejects the unchanged robot")으로 바꾸고, 그 뒤를 읽는 법(막대 = 없앤 예측 오차, 35 % 넘으면 입장, 오른쪽 = 입장한 seed 수)과 한계 두 가지(작은 변화는 대개 입장 안 함, 마찰·질량이 섞인 변화는 치우친 맞춤으로 입장) 순서로 정리.
 - 2026-12-05 09:50 (원고만, 사용자 요청 "그림 2 막대 라벨을 논문답게"): 이전 그림 `RSS paper/fig_admit_before_labels.tex`. 6쪽. 행 라벨의 "×" 배율 표기를 방법 절의 기호로 바꿈(Weak motors, η = 0.35 / Torque limit, κ = 0.3, 0.2 / Weak motors, η = 0.6, 0.8 / Weak leg, η = 0.5 / η = 0.35 + friction ×0.15 / η = 0.35 + torso mass ×3), 기준선 글자 "admit if >35 %" → τ_adm, 오른쪽 열 머리 "Admitted", 축 이름 첫 글자 대문자. 캡션에 "35 % (dashed, τ_adm)"을 이어 줌. 값은 그대로.
+- 2026-12-05 (원고만, 사용자 요청 "3절 제목과 라벨의 숫자를 가장 논문다운 방식으로"): 고치기 전 판 `RSS paper/stage1_retrain_before_secname.tex`. 6쪽, 그림·표 쪽 배치 그대로(p2 알고리즘, p3 그림 2, p4 그림 3·4, p5 표 I).
+  - **3절 제목:** "Identify–Retrain–Guard" → "Method". 아래 소절 이름(Identify/Retrain/Guard)과 겹쳐서. 방법 이름은 3절 첫 문단과 소절에서 드러남.
+  - **그림 2 라벨:** 강도를 구분해야 하는 행(η, κ 값)은 기호 그대로 둠. 혼합 두 행은 "Weak motors + low friction", "Weak motors + heavy torso"로 이름만 쓰고, 수준값(η = 0.35, 마찰 ×0.15, 몸통 질량 ×3)은 캡션으로 옮김. 값은 그대로.
