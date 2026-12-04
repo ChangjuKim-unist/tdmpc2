@@ -845,3 +845,8 @@
   - **지연 변형:** "로그가 네트워크를 학습시키므로 IRG와 따로 보고한다" 한 문장. 기여의 Evidence를 "약한 모터와 토크 상한에서 일부"로(지연을 IRG 근거에서 뺌).
   - **그 밖의 지적:** 서론 "열 가지 중 다섯에서 도움"(출처 없음)을 "시험한 질량·마찰 변화 대부분에서는 도움"으로(설계 10, 16: 질량·마찰 다섯 중 넷과 cheetah 다리 0.5배에서 도움), (i) "about half" → "half to two thirds"(46–67 %), τ_adm 문장에 "low friction, a change outside the actuator families", 초록 "Identification needs no simulator rollouts", 해 없음 margin 25에 "fixed before the runs"(설계 28 C2), 그림 4 캡션 "One episode each", V절 "T1에서는 모든 계열을 맞추고 held-out r이 가장 낮은 것을 입장(변화마다 손으로 고르지 않음)".
   - **6쪽 맞춤:** IV-B의 벌점·무작위화 두 문장을 한 문장으로(그림 2에 구간이 있음), (ii)의 "κ=0.2는 0.3 결과 뒤에 더함"(그림 2 캡션으로), Metrics의 다른 seed·95 % 구절(캡션으로), 결론의 "though not more than randomization for weak motors"(초록에 있음), 맞춤 초기값 문장, planner 문장, 그림 3 높이 2.45 → 2.25 cm, 그림 2 높이 2.6 → 2.45 cm.
+- **2026-12-05 04:31 (원고만, 설계 35 결과를 §6 규칙대로 반영):** 고치기 전 판 `RSS paper/stage1_retrain_before_d35.tex`. 6쪽, Type 1 글꼴, 미정의 참조 없음.
+  - (ii): "계획 길이 5, 10에서도 재학습 agent가 세 quadruped 변화 모두 적응 없음과 fine-tuned dynamics보다 유의하게 높고, fine-tuning은 토크 상한의 길이 5를 빼고 해롭다"(설계 35 §9.1). 길이 25 문장은 한계로 옮김.
+  - 한계 First: "길이 25로 계획하면 재학습 agent는 토크 상한에서만 적응 없음을 이기고 fine-tuning은 거기서 더 해롭지 않다. 정책 prior만의 return과 긴 rollout 예측 오차로는 까닭을 설명하지 못했다"(진단 (a), (b) 모두 미지지, 설계 35 §9.2).
+  - 초록: "The gain holds when the agents plan 5 or 10 steps ahead instead of 3, and weakens at 25."(독립 심사 1순위 지적: 길이 결과를 초록에).
+  - 6쪽 맞춤: 예측 (i)의 부정 결과 문장(표 I에 있음), 관련 연구의 Tan·Hwangbo 문장(Scope에서 인용), 시뮬레이터 replay 문장 압축.
