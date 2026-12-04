@@ -747,3 +747,9 @@
 - **2026-12-04 20:46 (원고만, 사용자 요청 "괄호 부연이 너무 많다", "문장 끝 † 는 왜 이렇게 많나"):** 고치기 전 판 `RSS paper/stage1_retrain_before_noparens.tex`, `stage1_retrain_before_nodagger.tex`. 6쪽, Type 1 글꼴. 숫자와 주장은 그대로.
   - 괄호 부연: 본문의 부연 괄호 약 30개를 문장으로 풀었다(실험 설정의 변화 정의·팔 정의·넘어짐 정의, 서보 기호 설명, 항등 변환, 토크 상한 연속 꼴, 재학습 설정, 게이트, 그림 2·3 캡션, 표 I 캡션과 T3 칸, (ii)·(iv) 문단, 실기 지표). 남긴 것: 약어 정의 "(IRG)", "(LoH)", 절·식·그림·표 참조, 캡션의 색 범례 "(orange)", "(blue)", "(faint)", 기호 소개 "(θ̂)".
   - † 표시 13개를 모두 지우고, 서론의 정의 문장 "Results marked † come from registered experiments."를 "The DMControl experiments were registered, with their questions, arms and criteria, before they ran."로 바꿨다. DMControl 결과는 모두 등록 설계(10, 16, 25, 28–33)에서 나왔다. Go1 시뮬레이터 기록에는 꼬리표를 붙이지 않는다(12-05 사용자 선호).
+
+- **2026-12-04 20:49 (원고만, 사용자 요청 "Go1 실험인지 DMC 실험인지 실험 설정이 애매하다"):** 고치기 전 판 `RSS paper/stage1_retrain_before_testbeds.tex`. 6쪽, Type 1 글꼴. 숫자와 주장은 그대로.
+  - IV-A Experimental Setup을 세 문단으로 나눔: **Testbeds**(모든 IRG 결과와 그림 2–4는 DMControl, 공개 TD-MPC2 체크포인트, 예측 길이 3, 등록 실험. 두 번째 시험대인 Go1 시뮬레이터(SimDist world model, 예측 길이 25)는 서론과 IV-B의 관찰 두 개(fine-tuning, 무작위화)만 제공), **Changes**(DMControl의 네 변화), **Arms and metrics**(비교 팔, 지표, seed, 구간).
+  - IV-B 소제목을 시험대로: "In DMControl."(fine-tuning, 벌점, 무작위화 이어 학습, fallback, 특권 식별) / "In the Go1 simulator."(넓은 무작위화). 전에는 특권 식별(DMControl) 문장이 Go1 문단에 섞여 있었다.
+  - 서론: Go1 문장에 "SimDist world model이 25스텝 앞을 계획하는" Go1 시뮬레이터라고 명시. 등록 문장은 실험 설정으로 옮기고 서론에는 "All results are from simulation (Sec. IV-A)".
+  - 6쪽 맞춤: 그림 4 scale 0.69, 관련 연구·문제 설정·게이트·그림 3·그림 4 캡션의 짧은 줄 정리, 결론 마지막 문장 압축, 특권 식별 문장의 "significantly" 삭제(뜻 같음), 표 I T6 "outperforms" → "beats".
