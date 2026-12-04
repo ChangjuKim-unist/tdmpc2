@@ -622,3 +622,4 @@
   - **고치지 않은 것:** Paper-ID 자리표시(사용자가 제출 시스템에서 받아 넣어야 함), 초록 "without endangering"을 "never worse"로 바꾸자는 제안(과장이라 받지 않음), 그림 2 fallback 상자 색, 그림 4의 주황 의미가 그림 1·3과 다른 점(사소).
   - 그림 4(사진 띠)는 공간이 생겨 0.72 → 0.86배로 되돌림.
 - 2026-12-05 04:45 (원고만, 사용자 지적 "그림 3에서 왜 actuator만 앞세우나"): 네 조건이 모두 구동계 변화인데 한 칸만 "Actuators ×0.35"로 불려 혼동을 주었다. 그림 3 라벨을 "All motors ×0.35"로, 본문의 "weak actuators", "(uniformly) weakened actuators"를 "uniformly weak motors"로 통일(설계 10의 `motor_0.35`: 12개 actuator의 gain과 bias를 모두 0.35배). 6쪽.
+- 2026-12-05 05:00 (원고만, 사용자 요청 셋): 그림 3 축 라벨에서 배율(×0.35, ×0.2)을 빼고 캡션으로 옮김("One leg off / All motors weak / Torque limit / One-step delay"). 다른 seed 묶음을 테두리로만 표시하던 막대를 모두 채우고, 어느 팔이 다른 seed 묶음인지는 캡션에 적음. 빈자리 셋은 돌리지 않은 팔이라 값을 만들 수 없으므로 그 자리에 이유를 세로 글씨로 적음(토크 상한의 fine-tuning 단독과 기존 경로: "not run", 지연의 식별 없는 재학습: "no retraining", 지연은 latent 지름길이라 재학습 단계가 없음). 캡션을 줄여 6쪽 유지.
