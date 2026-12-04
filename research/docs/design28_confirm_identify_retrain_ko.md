@@ -680,3 +680,8 @@
   - **용어:** 서론 "for delays" → "for delayed commands", 문제 설정의 요구 셋에서 번호 (i)–(iii)를 뺌(III-E 예측 번호와 겹쳐 표 I이 가리키는 대상이 모호), IV-C 첫 문장 "This evidence" → "The evidence for IRG", IV-B "trained on in simulation" → "trained further in simulation".
   - **그림 4 아래 사진:** 원인은 합성 방식. 배경과의 색 차이로 로봇을 고르다 보니 로봇을 따라다니는 조명 무늬, 바닥 반사, 그림자가 섞였고, 앞 자세를 35 %만 불투명하게 겹쳐 바닥 격자가 몸을 뚫고 보였으며, 아래 끝이 발을 잘랐다. 새 합성(`research/scripts/fig_chrono_composite.py`): 흰·회색 몸체와 주황 다리를 색으로 고르고, 가장 큰 덩어리(로봇)만 남겨 반사 조각을 버리고, 발에 붙은 반사 한 조각(76스텝)은 바닥 아래 영역을 지정해 뺌, 모든 자세를 불투명하게 시간 순서로 겹침, 발까지 들어가게 아래로 넓혀 자름(1260×282). 같은 저장 프레임(0, 20, 40, 52, 64, 76, 88스텝)을 썼고 숫자에 쓰는 값은 없다.
   - 6쪽에 맞추려고: "K=3 the model's training horizon" → "the training horizon", 범위 밖 문장, 재학습 문단의 "latent", "T6 tests the real gap".
+- 2026-12-04 18:10 KST (원고만, 사용자 요청 "그림 4가 무엇을 말하는지 모르겠다, 제대로 만들어 달라"): 이전 판 `RSS paper/fig_bars_before_matched.tex`(위 타일 4장 + 아래 다중 노출). 6쪽, 그림·표 쪽 배치 그대로.
+  - **문제:** 두 줄의 형식이 달라(타일 대 다중 노출) 비교가 안 되고, 같은 시점끼리 맞지 않으며, 무엇을 보라는지 그림에 없었다.
+  - **새 그림:** 같은 넘어진 시작에서 두 에피소드(설계 28 다리 끊김, seed 49, 환경 seed 3049; 이미 저장한 상태 `render/chrono/*_states.npz`)를 같은 시점 t = 1, 2, 4, 8 s(스텝 25, 50, 100, 200; 한 스텝 0.04 s = 행동 반복 2 × 0.02 s)에 같은 카메라(몸통을 따라가는 시점)로 렌더해 두 줄 네 칸으로 놓음. gpu1 `~/rchrono.sh render --track`(EGL, GPU 3), 출력 `/mnt/newssd/cjkim/td/render/track`. 칸마다 시간 라벨, 줄 머리에 "No adaptation. Still on its back after 8 s." / "IRG. Rights itself within 2 s and runs."
+  - **줄 머리 문구의 근거 (등록 안 함, 같은 저장 상태에서 계산, 숫자는 본문에 쓰지 않음):** 몸통 위쪽 축의 z 성분 > 0.8을 "똑바로 섬"으로 보면 IRG는 1.5 s에 처음 서고 16 s 중 91 %를 서 있으며 2 s 뒤 수평 속도 약 4 m/s, 적응 없음은 14 s에 처음 서고 12 %만 서 있다.
+  - 캡션: "One episode each from the same fallen start; quadruped with its front-left leg disabled (orange), camera following the torso."
