@@ -780,3 +780,12 @@
   - 다시 쓴 곳: 초록(첫 문장을 "such as" 목록으로, 세 역할을 한 문장으로), 서론 전체, 관련 연구, 문제 설정, 구동계 모델 세 항목(바뀐 서보 → 같은 토크를 내는 평소 서보 순서로), 강성·토크 상한 유도 문단, 맞춤, 입장, 재학습, keep check, 지연 변형, 게이트, 합의, 예측, 그림 1–4 캡션, 실험 설정, IV-B(Go1 문장을 DMControl 문단 끝에 합침), IV-C, 한계, V절, 결론.
   - 6쪽에 맞추려고 뺀 것: 맞춤 문단의 "D가 자극하는 것만 식별한다(다리 끊김은 바로, 닿지 않는 한계는 영영)", Go1 PD 서보의 닫힌 꼴 문장(T1), SPI-Active의 "정보 있는 명령을 고른다", (iii)의 원인 문장(모든 이득 무작위화는 고른 약화만 덮는다, 등록 안 한 해석). 결론을 줄임. 그림 크기: 그림 1 폭 0.94 → 0.91, 그림 2 높이 2.9 → 2.65 cm, 그림 3 높이 3.0 → 2.8 cm, 그림 4 0.69 → 0.62배. 표 I은 칸 문구를 이전 구절로 두고 캡션만 문장으로.
   - 5쪽 끝까지 꽉 차 있음. 설계 34 결과를 넣을 때 다시 줄여야 함.
+
+- **2026-12-04 21:45 (원고만, 사용자 요청 묶음):** 고치기 전 판 `RSS paper/stage1_retrain_before_intro2.tex`, `fig_bars_before_intro2.tex`. 6쪽, Type 1 글꼴, 미정의 참조 없음. 숫자·판정은 그대로.
+  - **Go1 시뮬레이터 관찰을 결과에서 뺌 (사용자 제안, 내 판단으로 채택):** 서론의 SimDist Go1 문장, 실험 설정의 "Go1 simulator." 문단, IV-B의 넓은 무작위화 문장. 실험은 DMControl 하나로 두고, 왜 DMControl인지 한 문장("공개 사전학습 world model agent가 있어 많은 seed로 시험한 뒤 Go1로 옮긴다"). Go1은 그림 1(설명용)과 Stage 2에만 남음.
+  - **서론:** "Using the world model differently"를 그림 1의 내용(같은 데이터의 두 쓰임: fine-tune 후 계획 대 얼려서 식별·재학습·guard)에 맞춰 "Figure 1 contrasts …"로 시작. 새 "Scope." 문단: 네 변화를 고른 이유(다리 로봇의 흔한 sim-to-real 격차, 강성·포화·시점의 세 방식)와 일반성(계획하는 world model과 매개변수 구동계 계열만 가정하므로 그런 계열이 설명하는 다른 로봇에도, 몸통·지면 변화는 다른 계열 필요). "Contributions."를 가설 한 문장 + 세 항목 목록으로 넓힘(문제의 측정, 방법 IRG, 시뮬레이션 결과와 Go1 시험 제안). 그림 3(회복 막대)을 서론으로 옮겨 그림 2가 됨(1쪽), 판정자 그림은 그림 3.
+  - **정의:** 문제 설정에 h(관측 → latent), d_s(다음 latent 예측), R, Q_s, π_s와 아래첨자 s의 뜻.
+  - **표기:** 본문의 콜론 제거(Q1., Q2., 구동계 항목 이름 뒤 마침표, 소절 제목 "Identifying Actuators …", "Retraining in the Identified Simulator", "Guarding With a Gate and a Consensus Fallback"). 괄호 절 참조를 대부분 뺌(남은 것: 그림 4 하나, 본문 속 Sec. III-E 둘). "wobble" → "torso shaking".
+  - **horizon:** V절의 "at horizon 25" 삭제, 결론 "Stage 2 tests the predictions at several planning horizons and on a Go1", 표 I T1 칸 "Go1 simulator, several H, all four changes, three κ"(사용자 요청에 맞춤, 계획 문구 변경).
+  - **그림 4:** 0.62 → 0.71배.
+  - 6쪽 맞춤: 관련 연구의 "Policies under actuator changes" 문단(서론 Why world models와 같은 인용), 방법 절 첫 문단(알고리즘은 서론에서 가리킴), keep check 문장 압축, 표 I 글자 \scriptsize, 짧은 끝줄 여러 곳.
