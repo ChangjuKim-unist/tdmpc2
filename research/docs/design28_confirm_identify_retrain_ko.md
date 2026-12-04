@@ -601,3 +601,4 @@
   - 그림 2(개요): 아이콘(불꽃·눈송이·로봇·모니터), 손실 곡선 삽화, 데이터 타일, 설명 문장을 빼고 단계마다 한 줄. 얼린 모듈은 자물쇠, 학습하는 모듈은 파란 상자(범례 하나). 높이 5.7 → 4.75.
   - 표 I: 열 이름 "Test | Pass if | If not, we learn", 칸마다 짧은 구절(">"의 뜻은 캡션에). 약속 내용은 이전 판과 한 줄씩 대조해 같게 둠(T2 admitted, T5 "more data", T6 "gate switches on"). 글자를 \footnotesize로 키우면 참고문헌 쪽에 원인 모를 빈칸이 생겨 7쪽이 되어 \scriptsize로 둠.
   - 그림 4(사진 띠): 라벨의 아이콘을 빼고 새 색으로, 크기 0.72 → 0.86배. 그림 1: "actuator model" 아래 라벨 하나 뺌(색은 새 팔레트가 자동 적용).
+- 2026-12-05 01:20 (원고만, 사용자 요청 "의사코드가 연구를 잘 못 보여 줌"): 알고리즘 1을 다시 씀. 사전학습은 넣지 않고 "Given: 시뮬레이터에서 사전학습해 얼린 world model" 한 줄로 둠(표준 절차라 기여가 아님). 그림 2와 같은 네 단계 머리(COLLECT / IDENTIFY / RETRAIN / GUARD)로 묶고, 각 단계에 무엇을 학습하는지(θ만, 시뮬레이터에서 agent, 로봇에서는 학습 없음)를 적고, 줄 오른쪽에 얼린 모델의 역할(simulator, judge, fallback)을 붙임. fallback용 fine-tuning이 식별보다 앞서던 순서를 고쳐 FALLBACK을 맨 아래 한 줄로 정의. 10줄, 6쪽 그대로. 고치기 전 판 `RSS paper/stage1_retrain_before_alg.*`.
