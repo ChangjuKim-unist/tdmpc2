@@ -769,3 +769,8 @@
   - 6쪽 맞춤: 서론의 "We target quadrupeds …" 문장, (iii)의 keep check 구절, (iv)의 그림 2 분홍 막대 구절을 뺐고, 결론 마지막 문장과 식별 절 두 문장을 줄였다. 6쪽, 글꼴 모두 Type 1.
 
 - **2026-12-04 21:05 (원고만, 사용자 요청 "그림 1 설명에서 콜론·세미콜론을 빼고 더 명확하게"):** 고치기 전 판 `RSS paper/stage1_retrain_before_cap1.tex`. 그림 1 캡션을 완결된 문장 다섯 개로 다시 씀. "Usual (orange): …", "IRG (blue): …"의 콜론 나열과 끝의 세미콜론을 없애고, 색 범례는 "in orange", "in blue"로 문장 안에 넣음. 내용은 같음(토크 상한이 낮아 기대 자세보다 처짐, 보통 방식은 fine-tune 후 계획, IRG는 얼린 모델로 구동계 식별 → 시뮬레이션 재학습 → θ̂이 로봇 움직임을 설명하는 동안만 행동, 렌더는 설명용, 결과는 DMControl). 캡션 3줄 → 4줄, 6쪽 그대로, Type 1 글꼴.
+
+- **2026-12-04 21:16 (원고만, 사용자 요청 둘 + 사용자 결정):** 고치기 전 판 `RSS paper/stage1_retrain_before_absdmc.tex`. 6쪽, Type 1 글꼴.
+  - 초록의 시험대 이름을 처음 근거가 나오는 곳에서 한 번만: "In our short-horizon benchmark, …" → "In simulation with a pretrained TD-MPC2 agent on DMControl, …", 뒤의 "On the DMControl quadruped with a TD-MPC2 agent" → "On the quadruped".
+  - **사용자 결정 (Stage 2 범위):** Go1 시험을 네 변화(disabled leg, weak motors, torque limit, delayed commands)로 통일하되, Go1 시뮬레이터(T1)는 네 변화 모두, 실기(T2)는 지금처럼 torque limit과 delayed commands만. 초록 끝 "IRG has not yet run on a Go1. We propose Go1 tests of all four changes in simulation and of a torque limit and delayed commands on hardware.", 표 I T1 칸 "Go1 simulator, H=25, all four changes, three κ", V절 첫 문장 "all four changes in simulation and two on hardware".
+  - 6쪽 맞춤: 항등 변환 두 문장을 하나로, 서론 Go1 문장의 "plans 25 steps ahead" 구절, (iv)의 "Without an admitted fit, IRG is the fallback.", V절 SimDist 재학습·지연 문장 합침, "which T1 checks before hardware", 한계 Second·Fourth 문장 압축, 실기 PD 루프 문장, 결론 마지막 문장("Stage 2 tests the same predictions on a Go1, in simulation and on hardware").
