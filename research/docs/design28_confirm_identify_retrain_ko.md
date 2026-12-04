@@ -807,3 +807,5 @@
   - IV-B: 판정 문장을 앞에("무작위화가 약한 모터에서 돕는 것을 빼면 기존 방법 중 적응 없는 planner를 넘는 것은 없다"). 우리 consensus fallback 문장은 "기존 방법"이 아니므로 IV-C (iv)로 옮김. 특권 식별 문장 압축("beats IRG only with weak motors, whose true value its grid holds").
   - IV-C: 각 문단이 판정으로 시작("Prediction (i) holds for large changes, as Fig. 3 shows", "Prediction (ii) holds, as Fig. 2 shows"). (ii)의 "the tighter limit … registered after the first result"를 κ=0.2, κ=0.3으로 구체화. (iii)을 "평소 구동계 재학습은 적응 없음 아래이고 IRG가 이를 이김 → 그러나 무작위화는 약한 모터에서 구분 안 됨" 순서로. (iv)에 fallback 문장.
   - 6쪽 맞춤: (iii)의 "다리 끊김에서는 IRG보다 훨씬 낮다"(IV-B에 같은 내용), 한계 First 두 문장 합침, 벌점 문장 압축.
+
+- **2026-12-04 22:06 (원고만, 사용자 제안 "미리 등록했다는 말은 빼도 되지 않나"):** 고치기 전 판 `RSS paper/stage1_retrain_before_noreg.tex`. 6쪽, Type 1 글꼴. 원고에서 "registered"를 모두 뺌: 실험 설정의 "All experiments were registered in advance." 삭제, 토크 상한 변환 "a registered start-of-step clip" → "an earlier start-of-step clip", (ii) "κ=0.2 level was registered after" → "was added after", 한계 "the registered bound of two" → "the bound of two we predicted". 결과를 본 뒤 정한 선택을 밝히는 내용(변환 교체, κ=0.2 추가, 예측보다 많은 넘어짐)은 그대로 남김. 사전 등록은 이 저장소의 작업 규칙으로 계속 지킨다.
