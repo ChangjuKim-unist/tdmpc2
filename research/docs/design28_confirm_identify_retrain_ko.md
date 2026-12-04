@@ -666,3 +666,4 @@
   - **한계:** "작은 변화는 오차를 덜 없애고(18–36 %) 대개 입장 안 함", 혼합은 그림 라벨과 같게 "weak motors mixed with low friction or a heavy torso"(η̂ 0.13–0.53, 참값 0.35).
   - **분수 표기:** 별행 수식의 / 둘(식 (3)의 (s̃′ − s̃)/λ, 식 (5)의 비)을 \frac로. 본문 안 짧은 식의 /는 그대로(IEEE 관례).
   - 6쪽에 맞추려고: 입장 문단의 "너무 약한 변화는 r이 1 근처" 문장(그림·한계에 있음), III-E 끝 문장 축약("Table I lists the tests proposed for Stage 2", 이전 문장은 T2–T5가 시뮬레이션인데 "hardware"라 해서 틀렸음), IV-B "For weak motors, randomized continued training does help" → "For weak motors, randomization helps".
+- **바로잡음 (2026-12-04 16:50 KST):** 위의 "2026-12-05 00:00"부터 "2026-12-05 09:50"까지와 그 뒤 날짜 없는 두 항목은 실제로는 2026-12-04 15:06–16:49 KST에 commit한 기록이다(`git log`). 내가 날짜와 시각을 잘못 적었다. 항목의 순서와 내용은 맞다. 설계 33의 등록일도 2026-12-04(15:58, 46076b8)로 고쳤다. 마감(2026-12-05 20:59 KST)까지 약 28시간 남았다.
