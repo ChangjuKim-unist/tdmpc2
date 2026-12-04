@@ -570,3 +570,4 @@
   - 그림 1을 Go1로 통일했다. Go1 쪽에는 IRG 결과가 없으므로 IRG 뒤의 Go1을 결과처럼 그리지 않았다. 대신 설계 14의 Go1 시뮬레이션 값(모터 40 % 토크 상한, 시뮬레이션 로봇 6대): 적응 없음 넘어짐 18, latent dynamics fine-tuning 20, 참 동역학(참 구동계 모델)으로 계획 0을 썼다. 위 줄 "보통: world model을 적응한다 → 20 falls", 아래 줄 "IRG: 얼린 world model을 시뮬레이터·판정자·fallback으로 쓴다 → 참 구동계 모델: 0 falls"이고, 캡션에 IRG의 Go1 실증은 Stage 2라고 적었다. 렌더는 설명용(새 렌더 `img/go1_fallen*`, `fig_go1_render.py`의 ONLY 옵션).
   - quadruped 다중 노출과 구르는 타일은 실험 절 그림 6 위쪽으로 옮겼다(막대와 함께).
   - 초록, 서론("Using the world model differently" 문단), III절 첫 문장에 "IRG는 사전학습 world model을 바꾸지 않고 세 역할로 쓴다"를 넣었다. 6쪽에 맞추려고 IV-A의 Go1 문장을 그림 1 참조로 줄이고 결론, 관련 연구, Fit 문단을 줄였다.
+- 2026-12-04 17:35 (원고만): 사용자 요청으로 제목을 "Identify, Retrain, Guard: The Frozen World Model as Simulator, Judge and Fallback for Large Actuator Changes"로 바꿨다(이전: "... Adapting Simulation-Pretrained World Models to Large Actuator Changes", 백업 `RSS paper/stage1_retrain_before_title.tex`). 세 줄, 6쪽 그대로.
