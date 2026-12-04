@@ -566,3 +566,7 @@
   - 사용자 질문("기존 연구가 이미 잘하지 않나, 왜 world model인가")에 맞춰 서론 둘째 문단과 관련 연구를 다시 썼다: 정책 계열(무작위화, RMA, SG-CPG)은 변화를 미리 알아야 하고, 시뮬레이터 식별(SimOpt, SPI-Active, ASAP, NFC)은 모션 캡처·설계한 가진·시뮬레이터 rollout이 필요하고 배치 중 맞춤을 검사하지 않으며, world model 적응(SimDist, FOWM 등)은 latent dynamics만 고치고 nominal 가치를 남긴다. IRG는 world model만 주는 세 가지(로그로 질의할 수 있는 학습된 시뮬레이터, 식별이 맞는지 판단하는 예측기, 사전학습 모델로 물러나는 planner)를 쓴다고 적었다. 기여는 방법 셋으로 바꿨다(사용자 요청).
   - 초록의 "recovers most of the lost return"을 "about half"로 고쳤다(다리 (736−472)/(954−472) = 0.55, 지연 (503−198)/(885−198) = 0.44로 "most"는 과장).
   - 6쪽에 맞추려고 방법 절의 "Design principle" 문단을 서론으로 옮기고, 중복 문장(토크 상한 이산화, 게이트 설명, 합의 중심화 설명, 입장 기준)을 줄였다. Stage 2 표 캡션에 "모든 시험은 해 없음과 보존도 요구한다"는 남겼다.
+- 2026-12-04 17:20 (등록 안 함, 원고만): 사용자 요청("월드모델만의 장점과 월드모델을 다르게 쓴 점을 강조, 대표 그림은 Go1으로 통일"). 고치기 전 판은 직전 커밋의 원고와 `RSS paper/fig_teaser_v2_quadruped.tex`. 6쪽, Type 1 글꼴.
+  - 그림 1을 Go1로 통일했다. Go1 쪽에는 IRG 결과가 없으므로 IRG 뒤의 Go1을 결과처럼 그리지 않았다. 대신 설계 14의 Go1 시뮬레이션 값(모터 40 % 토크 상한, 시뮬레이션 로봇 6대): 적응 없음 넘어짐 18, latent dynamics fine-tuning 20, 참 동역학(참 구동계 모델)으로 계획 0을 썼다. 위 줄 "보통: world model을 적응한다 → 20 falls", 아래 줄 "IRG: 얼린 world model을 시뮬레이터·판정자·fallback으로 쓴다 → 참 구동계 모델: 0 falls"이고, 캡션에 IRG의 Go1 실증은 Stage 2라고 적었다. 렌더는 설명용(새 렌더 `img/go1_fallen*`, `fig_go1_render.py`의 ONLY 옵션).
+  - quadruped 다중 노출과 구르는 타일은 실험 절 그림 6 위쪽으로 옮겼다(막대와 함께).
+  - 초록, 서론("Using the world model differently" 문단), III절 첫 문장에 "IRG는 사전학습 world model을 바꾸지 않고 세 역할로 쓴다"를 넣었다. 6쪽에 맞추려고 IV-A의 Go1 문장을 그림 1 참조로 줄이고 결론, 관련 연구, Fit 문단을 줄였다.
