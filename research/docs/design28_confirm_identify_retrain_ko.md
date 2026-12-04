@@ -721,3 +721,12 @@
   - Stage 2 계획(IV-C, 표 I)에 추가: T1에서 지연된 명령 재학습 확인, T2는 T1 통과 뒤에만, 문턱값은 적응 없는 planner가 분당 1회 이상 넘어지게 Go1 시뮬레이터에서 다시 고정, 실기 host 쪽 PD 루프로 토크 clip/한 스텝 버퍼, 조건마다 적응 5회 × 시행 3회, 주 지표 분당 넘어짐(몸통 접촉 또는 하네스 하중), T3 기준선(같은 family의 무작위화·RMA식 학습, rollout matching 또는 최소제곱, 참 θ 재학습), T1·T2에 fine-tuned dynamics 팔.
   - 6쪽 맞춤: 서론·설정·IV-B·IV-C 문장 압축, 혼합 변화의 편향 적합 문장을 "frozen model guards" 문단으로 합침, 행동 거칠기 문장을 넘어짐 문장과 합침.
   - 남은 지적(본문 수정으로 못 닫음): horizon 전제(사용자가 가설 유지), 제목의 "judge"에 비해 잘못된 적합을 거부한 증거 부족, 필요한 실험(참 θ oracle, 최소제곱 기준선, cheetah IRG, 체크포인트 2–3), 실기 검정력.
+
+- **2026-12-04 20:21 (원고만, 리뷰 5차 반영 + 설계 33 값 반영):** 4개 관점(AC, 기술, 명료성, 다리 로봇 sim-to-real) 리뷰.
+  - 설계 33: 그림 3의 빈 칸 세 개를 채움(토크 상한 0.2: fine-tuned dynamics −12 %, 그 밖의 기존 방법 = 무작위화 −4 %; 지연: 식별 없는 재학습 −5 %). 생성기 fig_gen_results.py가 research/results/d33/summary.json을 읽는다. 본문: "네 변화 모두에서 fine-tuning이 적응 없음보다 낮다"(−178, −66, −75, −25), 벌점은 토크 상한에서도 유의하게 낮음, 무작위화는 토크 0.2에서 적응 없음과 구별 안 됨(−27 [−74, 21]†), 식별 없는 재학습은 지연에서도 유의하게 낮음(−33 [−48, −17]†). 초록·서론의 "기존 방법이 적응 없음을 넘지 못한다"에 토크 상한을 더함. "fine-tuning이 해로운 세 변화를 골랐다"는 설정 문장은 뺌.
+  - 본문 수정: 결론이 서론과 모순(10개 중 4개)이던 것을 "horizon 3에서 네 구동계 변화 모두"로; 보존을 "99–100 %"로 숫자화; 지연 변형의 게이트를 "식 6, 양쪽 모두 fine-tuned"로 명시; 맞춤 손실의 목표값에도 θ 기울기가 흐름을 명시(코드 d26.str_loss 확인); 게이트도 r처럼 휴리스틱임을 명시; keep check 문장의 지시 대상 명확화(평소 재학습 agent 16개 중 14개); 넘어져 있는 시간 비율 0.36(적응 없음)→0.11; 지연 변형 +255는 fallback 대비, 44 %는 잃은 return 대비로 분리; "the last within the 25 margin" 삭제(유의한 음수와 모순).
+  - 표현: "route"→"method", "stronger limit"→"tighter limit", 그림 2 색 이름 pink, 그림 3 표기 κ, "Unlike randomization, IRG trains at one identified value", 관련 연구 끝 문장 "None of these world-model methods retrains value and policy under identified actuators", 기여 (i)을 "frozen latent model as forward model"로(LoH와 구분), 벌점 팔에 PIA 인용, Go1 PD 닫힌 꼴 "(untested; T1)", Go1 넘어짐 단위(여섯 대 합계 20 대 18), 서론 가정 완화("mainly", "may").
+  - 사용자 선호 복구: Go1 시뮬레이터 기록에서 "earlier", "unregistered" 꼬리표를 뺌(메모리의 12-05 사용자 선호).
+  - Stage 2 표: T3 부정 결과의 논리 수정("Frozen-model identification is worse than standard identification"), T3 무작위화 예측을 Stage 1과 맞춤(다리 끊김과 토크 상한), T5 기준을 IRG에 묶음("Fine-tuning on five times the data stays below IRG"), T6 "A fit to the real gap", 해 없음 기준을 하한으로(Go1에서 다시 고정, 실기는 넘어짐 비율 상한을 T1에서 고정), 실기 모든 팔이 같은 host PD 루프.
+  - 6쪽 맞춤: 그림 2 높이 3.2 cm, 그림 3 3.3 cm, 그림 4 scale 0.72, 표 열 너비 조정, 초록·그림 1 캡션·서론 압축, 과부족 줄 정리.
+  - 남은 지적(본문으로 못 닫음, 사용자 결정 필요): horizon 25에서 fine-tuning 해가 보이지 않은 점(AC와 sim-to-real 모두 1순위), 표준 식별(최소제곱) 비교 없음, 실기 계획의 fallback이 토크 0.2에서 더 넘어짐, T2에 DR·sysID 팔 없음, 실기 검정력, 제목의 "Legged Robots".
