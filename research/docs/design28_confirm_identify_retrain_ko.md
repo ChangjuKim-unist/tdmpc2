@@ -630,3 +630,7 @@
   - 6쪽에 맞추려고: 그림 1, 2 캡션 축약, 합의 문단의 앙상블 비교 문장(FOWM, Chang et al.), III절 첫 문단을 알고리즘을 가리키는 한 문장으로.
   - 빈 칸 셋은 설계 33으로 채우는 중(등록 46076b8).
 - 2026-12-05 06:00 (원고만, 사용자 제안 "그림 3의 참고 표시는 없애는 게 낫지 않나"): 특권 식별 점선을 그림 3에서 뺌(축 아래 끝 −45 %로 되돌림). 그 값은 숨기지 않도록 한계 문단에 숫자로 적음("reads the simulator state ... 34 % vs. 20 % of the lost return for uniformly weak motors"; 설계 28 F, seed 8개 152/441, IRG 88/441). IV-A에서 특권 식별을 "not shown" 목록으로 옮김. 6쪽.
+- 2026-12-05 06:10 (원고만, 사용자 결정 "숨기지 않을 필요는 없다, 그림에 없는 것은 본문에 언급하지 말자"): 고치기 전 판 `RSS paper/stage1_retrain_before_nopriv.tex`. 6쪽.
+  - 특권 식별을 본문 전체에서 뺌. 초록·서론이 다리·지연의 실패 근거로 특권 식별을 들고 있었기 때문에, 모터에서 이긴 값만 빼면 유리한 쪽만 남는 셈이라 언급을 모두 함께 뺌(초록, IV-A, 한계 문단).
+  - 그림 3에 없는 팔(SGFT 이식, 다섯 배 update, 바뀐 시뮬레이터 데이터)의 언급을 IV-A에서 뺌. SGFT는 관련 연구의 인용으로만 남음.
+  - 주장 문구를 그림에 맞춤: 서론 "no existing route in Fig. 3 lifts the robot above its unadapted controller"(뺀 팔 중 다섯 배 update·바뀐 시뮬레이터 데이터가 다리 격차를 조금 닫았으므로 "we tested"가 아니라 "in Fig. 3"으로 한정), 기여 "where the existing routes of Fig. 3 recover none". 그림 3의 다리·지연 값은 모두 0 아래(다리 −37/−22 %, 지연 −4/−1 %)라 맞다.
