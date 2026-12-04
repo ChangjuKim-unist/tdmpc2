@@ -801,3 +801,9 @@
   - 재학습 소제목 "No target data in retraining." → "Why retraining."
   - 게이트: 보존이 왜 지켜지는지 한 문장("바뀌지 않은 로봇에서는 θ̂이 θ₀보다 잘 설명하지 못해 게이트가 닫힌 채로 남는다").
   - 6쪽 맞춤: 예측 문단 첫 문장 "Each prediction states …", 결론 첫·마지막 문장 압축("Stage 2 tests them on a Go1, in simulation at several horizons and on hardware"), 지표 문장 "Quadruped fine-tuning and penalty …", 실험 설정의 DMControl 이유 문장 압축, 한계 Second 두 문장 합침, "Mid-deployment changes are untested.", 지연 변형·재학습 이유 문장 합침, 그림 4 0.71 → 0.66배(처음 0.62보다는 큼).
+
+- **2026-12-04 22:04 (원고만, 사용자 요청 "실험 부분도 설명하면서 더 효율적이고 가독성 좋게"):** 고치기 전 판 `RSS paper/stage1_retrain_before_exp2.tex`. 6쪽, Type 1 글꼴, 미정의 참조 없음. 숫자·판정은 그대로.
+  - 설정: Changes 문단에 변화마다 IRG가 쓰는 계열(앞 둘 강성, 토크 상한, 지연)을 적음. D(10 에피소드)는 Metrics의 seed 문장으로 옮김("each with its own D of ten episodes"). 체크포인트 문장 합침. 이전 설계에서 온 fine-tuning·벌점의 seed와 구간을 "come from earlier runs with other seeds"로 밝힘.
+  - IV-B: 판정 문장을 앞에("무작위화가 약한 모터에서 돕는 것을 빼면 기존 방법 중 적응 없는 planner를 넘는 것은 없다"). 우리 consensus fallback 문장은 "기존 방법"이 아니므로 IV-C (iv)로 옮김. 특권 식별 문장 압축("beats IRG only with weak motors, whose true value its grid holds").
+  - IV-C: 각 문단이 판정으로 시작("Prediction (i) holds for large changes, as Fig. 3 shows", "Prediction (ii) holds, as Fig. 2 shows"). (ii)의 "the tighter limit … registered after the first result"를 κ=0.2, κ=0.3으로 구체화. (iii)을 "평소 구동계 재학습은 적응 없음 아래이고 IRG가 이를 이김 → 그러나 무작위화는 약한 모터에서 구분 안 됨" 순서로. (iv)에 fallback 문장.
+  - 6쪽 맞춤: (iii)의 "다리 끊김에서는 IRG보다 훨씬 낮다"(IV-B에 같은 내용), 한계 First 두 문장 합침, 벌점 문장 압축.
