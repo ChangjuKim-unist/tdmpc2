@@ -863,3 +863,4 @@
   - **Stage 2 계획을 결정적인 시험 넷으로:** 표 I에서 T5(데이터 규모)와 T6(변화를 넣지 않은 Go1)을 빼고 캡션에 "판정 없이 보고"로 옮김. 캡션에 "모든 팔이 같은 seed와 에피소드를 쓰고 한계 수준은 실행 전에 고정"을 더함(심사의 seed·사후 κ 지적 대응). V절에 시험 순서(T1 → 같은 시뮬레이터에서 T3, T4 → T1 통과 뒤 T2). 한계 Second "T4 and T6 address this" → "T4 tests this, and an exploratory run on the unmodified Go1 reports whether a real gap is admitted".
   - **그림 2:** 지연 변형 막대를 연한 파랑 채움에서 파란 빗금으로(IRG와 구분), 캡션 "The hatched bar is the delay variant, without retraining." tikz patterns 라이브러리 추가.
   - **반영하지 않은 것:** 제목과 가설을 "얼린 모델 식별·판정 대 표준 식별" 중심으로 바꾸라는 제안(사용자의 오늘 결정 "궁극적 기여를 제목으로"와 반대, 판정은 이미 반박 초대).
+- **2026-12-05 10:09 (원고만, 사용자 지적 "빗금의 의미를 캡션에"):** 고치기 전 판 `RSS paper/stage1_retrain_before_hatchcap.tex`. 그림 2 캡션의 빗금 설명을 "the delay variant of Sec. III-C, which fine-tunes the latent dynamics on delay-corrected logs instead of retraining"으로 풀어 씀. 6쪽, Type 1 글꼴, 미정의 참조 없음.
