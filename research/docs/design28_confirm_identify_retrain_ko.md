@@ -991,3 +991,7 @@
   - **뺀 문장:** "This holds even when the wrong family … is admitted."(결과 (i)), T1의 계열 고르기 문장, 식별 절 첫 문장 "This step turns the logs …"(절 제목과 중복), 강성 문장·서론 rewrite 문장·그림 2 캡션 줄임, T3 비교 문장을 "The comparison with standard identification is left to T3."로 줄임.
   - **합친 문장:** 서보 설명 두 문장을 하나로, V절 위험 세 개의 "First/Second/Third"를 빼고 셋째 위험을 한 문장으로, 결론 두 문단을 한 문단으로, 결과 (iii)의 괄호 표기.
   - **남긴 것:** 계산 비용 문장, 지연 β 문장, 정직성 공개(보정 seed에서 rewrite 변경, κ = 0.2 나중 추가, keep check 사후, 게이트 연 뒤 넘어짐 세 배).
+- 2026-12-05 15:39 KST (원고만, 사용자 질문 "결론에 가설이 성공·실패했을 때를 쓰는 게 맞나, 결론에 걸맞은 내용은"): 고치기 전 판 `RSS paper/stage1_retrain_before_concl3.tex`(PDF는 `old_pdf/retrain_versions/`). 6쪽(본문 5쪽 꽉 참), 경고·미정의 참조 없음, 글꼴 모두 Type 1. 숫자는 바꾸지 않았다.
+  - **판단:** 성공·실패를 나누는 조건문은 표 I의 "A negative outcome implies" 열과 V절의 기각·지지 규칙에 이미 있어 결론에서는 중복이고, 결론이 아니라 계획처럼 읽힌다. RSS 결론의 꼴(메모리 rss-experiments-style: 무엇을 했나 → 핵심 결과와 비교 대상 → However 한계 → 다음 일 → 의의)로 다시 씀.
+  - **새 결론:** IRG가 하는 일(얼린 사본으로 구동계 파라미터 식별, 식별 시뮬레이터에서 agent fine-tuning, 같은 예측 오차로 믿을지 판정) → DMControl quadruped 세 변화에서 잃은 return 일부 회복·평소 로봇 return 유지, 로그로 fine-tuning한 것은 적응 없음보다 나쁨 → However 벤치마크와 체크포인트 하나, Go1 시험이 더 긴 예측 길이와 실기로 넓힘 → 의의("큰 구동계 격차에서는 실데이터를 네트워크 맞춤보다 물리 설명 고르기에 쓰는 편이 나을 수 있다", 단정하지 않음).
+  - **5쪽에 맞추려고:** 결과 끝 종합 문장 "Taken together, …"(각 예측 문단이 판정 문장으로 시작해 중복), V절 "has known parameters"(같은 문단 앞에서 주입한 격차로 이미 말함).
