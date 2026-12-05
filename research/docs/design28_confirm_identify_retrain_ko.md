@@ -954,3 +954,7 @@
   - 소절 9 → 3: 방법의 Identify/Retrain/Guard 셋만 남김. III절(Problem Setting, Hypothesis and Predictions)과 V절(Experimental Setup, Do Existing Methods…, Do the Predictions Hold?)의 소절을 없앰. III절 제목은 "Problem Formulation and Predictions"(가설 문장은 서론에 있음).
   - 굵은 문단 머리 27 → 11: 남긴 것은 Hypothesis, Predictions, Admission, Gate, Consensus fallback, Setup, Baselines, Q1. Existing methods, Q2. Predictions, Limitations, Which tests decide. 뺀 것: 서론 넷(Why world models, When fine-tuning on logs fails, Key insight, Contributions → "Our contributions are threefold."), 관련 연구 둘, 문제 설정 셋, 방법 셋(Actuator models, Fit, What the logs fit), 실험 설정 둘(Changes, Metrics → Setup에 이어짐), 예측 결과 넷((i)–(iv) → "Prediction (i), admission, holds …" 문장), VI절 둘(What carries over, Hardware).
   - V절 첫 문장의 굵은 Q1/Q2를 문장으로 풀고, 굵은 머리는 결과 문단 앞에만 둠. 5쪽 끝에 약 10줄 여유가 생김.
+- **2026-12-05 14:48 KST (원고만, 사용자 요청 "더 큰 범주로 묶자"):** 고치기 전 판 `RSS paper/stage1_retrain_before_headings2.tex`. 6쪽, Type 1 글꼴, 미정의 참조 없음. 문장 내용은 그대로이고 머리만 줄였다.
+  - 절 7 → 6: Introduction / Related Work / Problem Formulation and Method / Preliminary Evidence in Simulation / Stage 2 Plan and Feasibility / Conclusion. 문제 설정과 방법을 한 절로 합침.
+  - 소절 3 → 0: Identify, Retrain, Guard를 굵은 문단 머리로.
+  - 굵은 문단 머리 11 → 7: Hypothesis, Identify, Retrain, Guard, Setup, Results, Limitations. 예측 (i)–(iv)는 서론의 가설 바로 뒤 문단으로 옮김(표 I 캡션과 실험 질문은 Sec. I을 가리킴). Admission, Gate, Consensus fallback, Baselines, Q1, Q2, Which tests decide는 머리 없이 문장으로("For admission, …", "At run time, …", "For Q1, …", "For Q2, …").
