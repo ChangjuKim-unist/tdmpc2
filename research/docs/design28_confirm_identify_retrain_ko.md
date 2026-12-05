@@ -890,3 +890,9 @@
   - **6쪽에 맞추려고 뺀 것(중복):** 서론 "No prior method we tested ..."(초록·기여에 같은 문장), 관련 연구의 simulator replay 문장 압축, IV-B "The penalty does not help either ..."(앞 문장이 같은 내용), 합의 문단 끝 구절, 실험 설정의 변화 정의를 한 문장으로, 그림 2 캡션의 "penalty"(그림에 penalty 막대가 따로 없음), 결론 압축.
   - **고치지 않고 보고:** 가설 문장의 "walking"(과제는 달리기, 기여는 "locomotion". 가설 문구는 사용자 결정).
   - 대표 그림(그림 1) 개선을 위해 관련 논문 Fig. 1 조사를 따로 돌리는 중.
+- **2026-12-05 12:16 KST (원고만, 사용자 요청 "대표 그림을 더 인상적이고 주제를 잘 표현하게, 관련 논문 그림을 자세히 조사"; 사용자 결정 "quadruped 실제 장면을 주인공으로, Go1은 작게"):** 고치기 전 판 `RSS paper/stage1_retrain_before_hero.tex`, 그림 1 이전 판 `RSS paper/fig_teaser_v7_schematic.tex`. 6쪽, Type 1 글꼴, 미정의 참조 없음.
+  - **조사 (하위 agent, 논문 17편의 Fig. 1 페이지를 직접 봄, 전문 `research/docs/teaser_figure_study.md`):** 강한 대표 그림은 같은 시작·같은 시각의 실패 대 성공 한 쌍(SG-CPG, SimDist, Walk These Ways), 움직임을 사진으로 보임, 손상 부위 표시 하나, 그림 안 글자 0–25단어, 방법 도식은 대표 그림에 넣지 않음. 우리 이전 그림은 아이콘 약 9개, 글자 약 35단어, 결과 로봇이 엄지손톱 크기라 방법 도식처럼 읽혔다.
+  - **시도하고 쓰지 않은 것:** "로그로 dynamics를 미세조정한 planner" 행. 설계 28 다리 끊김 seed 49의 d̂(models.pt BASE)을 사전학습 agent에 넣어 같은 시작(환경 seed 3049)에서 돌렸더니 1.2초에 일어나 8초에 7.3 m를 갔다(IRG 재학습 agent 11.5 m, 적응 없음 0.7 m, 쓰러짐). 이 d̂은 평소 sim 절반을 섞어 학습한 것이라 그림 2의 fine-tuned dynamics 팔(설계 10/16, 다른 seed)과 같은 팔이 아니고, 한 에피소드가 평균과 반대로 보이므로 넣지 않았다. 다른 seed를 골라 실패 장면을 만드는 것은 골라 뽑기라 하지 않았다. 렌더 자산은 gpu1 `/mnt/newssd/cjkim/td/render/hero*`, `ckpt_ft_leg_s49.pt`.
+  - **새 그림 1:** 위쪽이 주인공. 같은 넘어진 시작(0초) 한 장에서 두 줄로 갈린다. 적응 없음(회색 테두리, 1/2/4/8초 모두 fallen) 대 IRG 재학습 agent(파란 테두리, 2초부터 upright, 8초에 11.5 m). 렌더는 흰 몸통 + 주황 끊긴 다리로 새로 함(그림 4와 같은 에피소드·카메라). 아래쪽은 얇은 "HOW IRG ADAPTS" 띠(Go1 그림: 몇 분의 로그 → 얼린 world model이 θ̂를 맞춤 → 시뮬레이션 재학습 → θ̂가 맞는 동안만 행동)와 오른쪽 주황 글 "Usual: 로그로 미세조정 → 적응 없음보다 나쁨(그림 2)". 캡션 첫 문장 "Same fallen start, two futures."
+  - **옛 그림 4(사진 띠)를 뺌:** 같은 장면이 그림 1로 옮겨 갔다. 본문 (ii)의 참조를 그림 1로.
+  - **6쪽에 맞추려고:** 그림 1 폭 0.9\textwidth, 그림 2 캡션 한 단어, 기여 머리 문장, 기여 Method 항목의 "physical", 관련 연구 끝 문장 압축, planner 문장, 토크 상한 변환 경과 문장 압축(내용 같음).
