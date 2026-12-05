@@ -859,3 +859,7 @@
   - 실험 설정: "plans 3 steps, or 0.12 s, ahead. We also plan with the same agents 5 and 10 steps ahead, up to 0.4 s."
   - 한계 First: 길이 25 문장과 진단 문장을 빼고 "T1 tests a Go1 model trained for its own horizon, at several planning horizons."
   - V절: "The Go1 planner looks 0.5 s ahead, close to our 10 steps, so IRG retrains at that horizon"(SimDist prediction_length 25, 50 Hz 확인).
+- **2026-12-05 10:07 (원고만, RSS 공식 심사 지침에 맞춘 독립 심사 반영, 사용자 승인 "반영해줘"):** 고치기 전 판 `RSS paper/stage1_retrain_before_charter4.tex`, `fig_gen_recovery_before_hatch.py`, `fig_recovery_before_hatch.tex`. 6쪽, Type 1 글꼴, 미정의 참조 없음. 심사자는 roboticsconference.org의 2027 CfP, Reviewer Guidelines, Author FAQ를 읽고 그 기준으로 원고만 심사했다: Value of Hypothesis 3/4, Feasibility of Conclusion 3/4(2로 떨어질 위험), 판정 "Invitation to Rebuttal". 형식 검사(5+1쪽, 익명성, arXiv 인용 8편 실재) 통과, Paper-ID 자리표시만 남음. 실현 가능성의 가장 큰 위험은 Stage 2 계획의 분량(약 7주에 시험 여섯 + 재증류 + 실기)이었다.
+  - **Stage 2 계획을 결정적인 시험 넷으로:** 표 I에서 T5(데이터 규모)와 T6(변화를 넣지 않은 Go1)을 빼고 캡션에 "판정 없이 보고"로 옮김. 캡션에 "모든 팔이 같은 seed와 에피소드를 쓰고 한계 수준은 실행 전에 고정"을 더함(심사의 seed·사후 κ 지적 대응). V절에 시험 순서(T1 → 같은 시뮬레이터에서 T3, T4 → T1 통과 뒤 T2). 한계 Second "T4 and T6 address this" → "T4 tests this, and an exploratory run on the unmodified Go1 reports whether a real gap is admitted".
+  - **그림 2:** 지연 변형 막대를 연한 파랑 채움에서 파란 빗금으로(IRG와 구분), 캡션 "The hatched bar is the delay variant, without retraining." tikz patterns 라이브러리 추가.
+  - **반영하지 않은 것:** 제목과 가설을 "얼린 모델 식별·판정 대 표준 식별" 중심으로 바꾸라는 제안(사용자의 오늘 결정 "궁극적 기여를 제목으로"와 반대, 판정은 이미 반박 초대).
