@@ -854,3 +854,8 @@
   - **고친 것 (기록과 대조):** 핵심 통찰 "the logs need not train the network/world model" → "the adapted agent need not be trained on the logs"(fallback과 지연 변형은 로그로 학습되므로 이전 문장은 충돌), 초록 길이 결과 "weakens at 25" → "at 25 it is significant only under the torque limit", (ii) "When the same agents plan 5 or 10 steps ahead"(다시 학습하지 않았음을 밝힘), 한계 Second "모든 변화가 구성상 맞춘 계열 안, T4와 T6이 다룸", fallback 대비 이득을 "세 조건, 두 토크 상한 모두 유의"로(설계 31 +24 [15, 34], 설계 32 +151 [116, 185]), 그림 2 캡션 κ = 0.3의 7 %도 유의(설계 31 방법 − 적응 없음 +25.2 [+16.5, +33.9]), Metrics의 다른 seed 묶음에 지연 포함과 "10 changed and 3 unchanged episodes", return 척도(최대 1000), 특권 식별 "격자가 다리 끊김을 표현하지 못함", 무작위화 이어 학습 "토크 상한에서도 강성을 무작위화", 그림 3 캡션 "stiffness and torque-limit families", V절 "Go1에서는 계획 길이(25)에서 재학습".
   - **고치지 않은 것:** 가설 문장의 "keeps a wrong identification from doing harm"(Stage 2 T4가 시험할 가설의 일부라서 둠), 표준 식별 비교(T3에 있음, 새 실험 필요), 제목의 "Legged Robots".
   - **6쪽 맞춤:** (iii)의 유의성 나열(그림 2 수염에 있음), 한계 Fourth의 "에피소드 초반" 추측 구절, 한계 First의 진단 설명을 "Our diagnostics did not isolate why"로, 결론 두 문장, (iv)와 V절의 끝줄 하나씩, T1 계열 선택 문장.
+- **2026-12-05 09:53 (원고만, 사용자 결정 "길이 25 이야기는 모두 빼고 3·5·10에서 잘된다는 것과 Stage 2에서 여러 길이로 한다는 것만"):** 고치기 전 판 `RSS paper/stage1_retrain_before_no25.tex`. 6쪽, Type 1 글꼴, 미정의 참조 없음. 등록 보고 규칙과 다른 결정이라 이유를 설계 34·35 문서 끝에 적었다(DMControl 25스텝 = 1.0 s, Go1 planner 0.5 s의 두 배).
+  - 초록: "The gain holds whether the agents plan 3, 5 or 10 steps ahead."
+  - 실험 설정: "plans 3 steps, or 0.12 s, ahead. We also plan with the same agents 5 and 10 steps ahead, up to 0.4 s."
+  - 한계 First: 길이 25 문장과 진단 문장을 빼고 "T1 tests a Go1 model trained for its own horizon, at several planning horizons."
+  - V절: "The Go1 planner looks 0.5 s ahead, close to our 10 steps, so IRG retrains at that horizon"(SimDist prediction_length 25, 50 Hz 확인).
