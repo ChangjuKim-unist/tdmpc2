@@ -986,3 +986,8 @@
   - **새 가설 (두 부분):** "큰 구동계 격차에서, 시뮬레이션 사전학습 world-model agent는 로그를 몇 개의 구동계 파라미터 식별에만 쓰고 그 시뮬레이터에서 재학습할 때, 로그로 dynamics를 fine-tuning할 때보다 보행을 더 되찾고 이미 하던 것을 잃지 않는다. 얼린 world model만으로 이 파라미터를 식별하고 믿을지 판정할 수 있다." 첫 부분이 이득의 원인(식별 + 재학습)을, 둘째 부분이 새로움(얼린 모델이 식별자·판정자)을 따로 주장한다.
   - **맞춘 곳:** 초록의 가설 문장(같은 두 부분), V절의 기각·지지 규칙("첫 부분은 T1에서 IRG가 fine-tuned dynamics를 이기지 못하면, 둘째 부분은 T3에서 얼린 모델 식별이 표준 식별보다 나쁘거나 T4에서 입장한 맞춤이 해를 주면 기각, T1·T3·T4가 통과하면 지지"). 예측 (i)–(iv), 서론 핵심 통찰, 기여, 그림 1 캡션, 결론, 표 I은 새 가설과 이미 맞아 그대로 둠(예측 (ii)·(iii)의 앞 절반이 첫 부분, (i)·(iii)의 뒤 절반·(iv)가 둘째 부분).
   - **6쪽에 맞추려고:** 초록 "We propose IRG. IRG fits …" → "Our method, IRG, fits …", 가설 이유 문장의 "시뮬레이터가 로그가 놓친 상태를 채운다"(새 가설에 들어감), 재학습 문단 "Unlike fine-tuning on the logs, it also updates the value and policy …"(재학습 정의 문장과 새 가설에 같은 내용), 결과 (ii)의 길이 5·10 문장 압축, 그림 1 폭 0.86 → 0.82, 개요도 0.84 → 0.8 \textwidth, 그림 2 높이 1.42 → 1.32 in(`fig_mpl.py`).
+- 2026-12-05 15:37 (원고만, 사용자 요청 "피규어 1, 3은 칼럼 크기에 꽉 채우고, 중요도 낮은 문장을 빼서 5쪽 꽉 채우게"): 고치기 전 판 `RSS paper/stage1_retrain_before_fullfig.tex`, `RSS paper/fig_mpl_before_fullfig.py`. 결과 6쪽(본문 5쪽 양쪽 단 끝까지, 6쪽은 참고문헌), 경고·미정의 참조 없음, 글꼴 모두 Type 1.
+  - **그림:** 그림 1(첫 쪽 개요)과 그림 3(IRG 개요)을 `\textwidth` 전폭으로(이전 0.82, 0.8). 공간을 맞추려고 판정자 막대 그림 높이 1.3 in, 회복 막대 그림 높이 1.25 in로 줄임. 값은 그대로.
+  - **뺀 문장:** "This holds even when the wrong family … is admitted."(결과 (i)), T1의 계열 고르기 문장, 식별 절 첫 문장 "This step turns the logs …"(절 제목과 중복), 강성 문장·서론 rewrite 문장·그림 2 캡션 줄임, T3 비교 문장을 "The comparison with standard identification is left to T3."로 줄임.
+  - **합친 문장:** 서보 설명 두 문장을 하나로, V절 위험 세 개의 "First/Second/Third"를 빼고 셋째 위험을 한 문장으로, 결론 두 문단을 한 문단으로, 결과 (iii)의 괄호 표기.
+  - **남긴 것:** 계산 비용 문장, 지연 β 문장, 정직성 공개(보정 seed에서 rewrite 변경, κ = 0.2 나중 추가, keep check 사후, 게이트 연 뒤 넘어짐 세 배).
