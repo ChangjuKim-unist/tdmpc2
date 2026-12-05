@@ -935,3 +935,6 @@
   - **개요도 새로 넣음 (그림 3, 전체 폭):** 이전에 만든 `fig_overview.tex`(Collect, Identify·입장, Retrain·keep check, Guard·게이트·consensus fallback, Go1 렌더)를 방법 절 머리에 넣음. 같은 네 단계를 보이는 알고리즘 1은 뺌(자리 부족, 정의는 본문 식에 그대로).
   - **그래프 양식:** 그림 2(회복 막대)와 그림 4(입장 막대)를 TikZ에서 matplotlib 표준 양식(LaTeX Times, Type 1 글꼴, 옅은 격자, 위·오른쪽 축 없음, 오차 막대)으로 다시 그림. `RSS paper/fig_mpl.py`가 기존 생성기와 같은 결과 파일을 읽음(값 같음). 그림 폭을 칼럼 너비에 맞춰 글자가 8 pt가 되게 함.
   - **6쪽에 맞추려고:** 알고리즘 1, 방법 절 첫 문장(개요도 캡션과 중복), 그림 1·개요도 캡션 압축, 기여 두 항목 압축, VII절 압축, 결론 끝 문장 합침, VI절 "T1 runs first" 압축, 티저 높이·개요도 폭(0.8 textwidth).
+- **2026-12-05 14:28 KST (원고만, 사용자 요청 "그림 1의 글을 줄이고 그림으로 설명, Go1이 큰 구동계 변화를 겪는다는 게 그림에서 보이게"):** 그림 1 이전 판 `RSS paper/fig_teaser_v11_text.tex`. 6쪽, Type 1 글꼴, 미정의 참조 없음.
+  - 왼쪽 "THE ROBOT": 새 렌더 `img/go1w_legoff(_t).png`(`RSS paper/fig_go1_legoff.py`, Menagerie Go1, 앞왼쪽 다리를 주황으로 칠하고 접어 든 정적 자세, 세 다리로 섬, 설명용)와 약한 모터로 주저앉은 Go1(흐린 평소 자세 겹침)을 나란히, 라벨은 "leg off", "weak motors"만. 아이콘 줄은 뺌.
+  - 두 줄의 문장을 그림으로 바꿈. 보통 방식: fine-tune한 world model(연필) → 로그 영역을 벗어나는 계획 그림("plan leaves the logs") → 넘어지는 Go1. IRG: 얼린 world model(자물쇠) → 게이지 θ̂("identify") → 시뮬레이터 카드("retrain") → 방패("guard") → 걷는 Go1. 글은 한두 단어 라벨만.
