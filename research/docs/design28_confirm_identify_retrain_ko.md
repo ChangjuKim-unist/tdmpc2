@@ -946,3 +946,6 @@
   - **그림 3 라벨의 콜론 제거:** "walks and logs for minutes: D" → "logs D for a few minutes while walking", "admit θ̂ only if it explains held-out data: r<τ_adm" → "admit θ̂ only if r<τ_adm on held-out data".
   - **그림 1 THE ROBOT 칸의 빈 공간:** 로봇 그림을 2.3 → 2.45 cm로 키우고 아래로, 라벨과 "minutes of logs" 상자를 위로 붙임.
   - 6쪽에 맞추려고: 재학습 첫 문장("θ̂으로 시뮬레이터를 맞춘다")을 M_s(θ̂) 한 구절로, keep check 사후 적용 문장 압축, 실기 시행 수 문장 압축, 결론 두 문장 합침.
+- **2026-12-05 14:41 KST (원고만, 사용자 요청 "RSS 양식과 지침을 지키는지 다시 검토"):** 고치기 전 판 `RSS paper/stage1_retrain_before_rssformat.tex`. CFP, Author FAQ, Reviewer Guidelines(roboticsconference.org, 오늘 다시 받음)와 대조했다. 6쪽(본문 5 + 참고문헌 1), 쪽 번호 없음, 글꼴 모두 Type 1 내장, 링크·URL 없음, PDF Author "Anonymous", 경로·이름·기관 문자열 없음, 감사의 글 없음, 부록·보충 자료 없음, IEEEtran.cls는 템플릿 원본(2010-12-06, V1.7a) 그대로.
+  - **고친 것:** 실험실을 드러낼 수 있는 1인칭 두 곳("our Go1" → "the Go1 used here", "our earlier Go1 runs" → "preliminary Go1 runs", CFP: "avoid … overt references to an individual laboratory"). 템플릿 간격을 건드린 세 곳(제목 아래 \vspace{-1mm} 둘, 목록의 itemsep·leftmargini)을 빼도 6쪽이 유지되어 뺐다(CFP: "Do not modify the formatting").
+  - **사용자가 할 것:** Paper-ID 자리표시("[add your ID here]")에 OpenReview 제출 번호를 넣기, 모든 저자의 OpenReview 프로필 완성(미완성은 desk reject 사유), 마감 2026-12-05 20:59 KST.
