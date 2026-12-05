@@ -941,3 +941,8 @@
 - **2026-12-05 14:32 KST (원고만, 사용자 요청 "그림 3(개요도)을 폭에 맞추고, 4번 칸을 넓히고, Collect에 다리 하나 나간 로봇이 걸으며 데이터를 모으는 그림"):** 개요도 이전 판 `RSS paper/fig_overview_v6_before_legoff.tex`. 6쪽, Type 1 글꼴, 미정의 참조 없음.
   - 개요도를 본문 전체 폭(\textwidth)으로. Guard 칸을 4.9 → 6.8 cm로 넓히고 마름모·두 상자·로봇 그림을 다시 배치. Collect 칸 그림을 약한 모터 Go1에서 다리 하나가 꺼진 Go1(`img/go1w_legoff.png`, 주황 다리, "leg off")로 바꾸고, 뒤에 움직임 선, 아래에 로그 파형 상자와 화살표, 문구 "walks and logs for minutes: D". 칸 높이 4.0 → 3.85 cm.
   - 6쪽에 맞추려고: 그림 4 캡션 "For the unchanged robot it sums both families.", 게이트 "Like r, it is heuristic.", 결론 "though on one benchmark and checkpoint"(한계 문단에 있음), VI절 "T3 and T4 reuse the T1 pipeline." 삭제와 수준 문장 압축.
+- **2026-12-05 14:37 KST (원고만, 사용자 요청 셋):** 고치기 전 판 `RSS paper/stage1_retrain_before_compute.tex`, `fig_teaser_before_compute.tex`, `fig_overview_before_compute.tex`. 6쪽, Type 1 글꼴, 미정의 참조 없음. 숫자 결과는 바꾸지 않았다.
+  - **계산량을 본문에 자연스럽게:** 재학습 문단 "10^5 스텝, GPU 하나로 몇 시간. IRG가 더하는 것은 오프라인 계산이지 로봇 시간이 아니다"(설계 28 §10.6: 재학습 1.4–2.7시간, 공유 GPU). VI절 What carries over에 "전문가 재학습 후 재증류는 이전 Go1 실행에서 GPU 하나로 하루 안"(`~/simdist` 기록: 전문가 PPO 2.5–6시간, 데이터 생성·학생 학습 1–3시간). 표 I에 판정 시험으로 넣지는 않았다.
+  - **그림 3 라벨의 콜론 제거:** "walks and logs for minutes: D" → "logs D for a few minutes while walking", "admit θ̂ only if it explains held-out data: r<τ_adm" → "admit θ̂ only if r<τ_adm on held-out data".
+  - **그림 1 THE ROBOT 칸의 빈 공간:** 로봇 그림을 2.3 → 2.45 cm로 키우고 아래로, 라벨과 "minutes of logs" 상자를 위로 붙임.
+  - 6쪽에 맞추려고: 재학습 첫 문장("θ̂으로 시뮬레이터를 맞춘다")을 M_s(θ̂) 한 구절로, keep check 사후 적용 문장 압축, 실기 시행 수 문장 압축, 결론 두 문장 합침.
