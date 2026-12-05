@@ -938,3 +938,6 @@
 - **2026-12-05 14:28 KST (원고만, 사용자 요청 "그림 1의 글을 줄이고 그림으로 설명, Go1이 큰 구동계 변화를 겪는다는 게 그림에서 보이게"):** 그림 1 이전 판 `RSS paper/fig_teaser_v11_text.tex`. 6쪽, Type 1 글꼴, 미정의 참조 없음.
   - 왼쪽 "THE ROBOT": 새 렌더 `img/go1w_legoff(_t).png`(`RSS paper/fig_go1_legoff.py`, Menagerie Go1, 앞왼쪽 다리를 주황으로 칠하고 접어 든 정적 자세, 세 다리로 섬, 설명용)와 약한 모터로 주저앉은 Go1(흐린 평소 자세 겹침)을 나란히, 라벨은 "leg off", "weak motors"만. 아이콘 줄은 뺌.
   - 두 줄의 문장을 그림으로 바꿈. 보통 방식: fine-tune한 world model(연필) → 로그 영역을 벗어나는 계획 그림("plan leaves the logs") → 넘어지는 Go1. IRG: 얼린 world model(자물쇠) → 게이지 θ̂("identify") → 시뮬레이터 카드("retrain") → 방패("guard") → 걷는 Go1. 글은 한두 단어 라벨만.
+- **2026-12-05 14:32 KST (원고만, 사용자 요청 "그림 3(개요도)을 폭에 맞추고, 4번 칸을 넓히고, Collect에 다리 하나 나간 로봇이 걸으며 데이터를 모으는 그림"):** 개요도 이전 판 `RSS paper/fig_overview_v6_before_legoff.tex`. 6쪽, Type 1 글꼴, 미정의 참조 없음.
+  - 개요도를 본문 전체 폭(\textwidth)으로. Guard 칸을 4.9 → 6.8 cm로 넓히고 마름모·두 상자·로봇 그림을 다시 배치. Collect 칸 그림을 약한 모터 Go1에서 다리 하나가 꺼진 Go1(`img/go1w_legoff.png`, 주황 다리, "leg off")로 바꾸고, 뒤에 움직임 선, 아래에 로그 파형 상자와 화살표, 문구 "walks and logs for minutes: D". 칸 높이 4.0 → 3.85 cm.
+  - 6쪽에 맞추려고: 그림 4 캡션 "For the unchanged robot it sums both families.", 게이트 "Like r, it is heuristic.", 결론 "though on one benchmark and checkpoint"(한계 문단에 있음), VI절 "T3 and T4 reuse the T1 pipeline." 삭제와 수준 문장 압축.
