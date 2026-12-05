@@ -958,3 +958,8 @@
   - 절 7 → 6: Introduction / Related Work / Problem Formulation and Method / Preliminary Evidence in Simulation / Stage 2 Plan and Feasibility / Conclusion. 문제 설정과 방법을 한 절로 합침.
   - 소절 3 → 0: Identify, Retrain, Guard를 굵은 문단 머리로.
   - 굵은 문단 머리 11 → 7: Hypothesis, Identify, Retrain, Guard, Setup, Results, Limitations. 예측 (i)–(iv)는 서론의 가설 바로 뒤 문단으로 옮김(표 I 캡션과 실험 질문은 Sec. I을 가리킴). Admission, Gate, Consensus fallback, Baselines, Q1, Q2, Which tests decide는 머리 없이 문장으로("For admission, …", "At run time, …", "For Q1, …", "For Q2, …").
+- **2026-12-05 14:51 KST (원고만, 사용자 요청 "그림 위치 점검, 생긴 여유를 RSS 심사 기준에 맞춰 채우기"):** 고치기 전 판 `RSS paper/stage1_retrain_before_criteria2.tex`. 6쪽, Type 1 글꼴, 미정의 참조 없음. 새 숫자 없음.
+  - **그림 위치:** 그림 1·2는 1쪽(서론이 2쪽에서 가리킴), 개요도 그림 3은 방법 절이 이어지는 3쪽 위, 입장 그림 4는 입장 문단 옆(3쪽), 사진 띠 그림 5는 결과 문단 옆(4쪽), 표 I은 Stage 2 절이 있는 5쪽. 옮길 것 없음. 그림 2는 결과 문단(4쪽)에서 다시 가리키지만 첫 쪽 핵심 결과 그림으로 둠.
+  - **가설의 가치:** 가설 문장 뒤에 성립 조건 세 문장(격차가 크고 저차원일 때, 몇 개의 구동계 파라미터는 몇 분의 고유감각으로 정해지지만 같은 몇 분에 맞춘 네트워크는 planner가 향하는 곳에서 가장 부정확함, 작은 격차는 주장 밖).
+  - **실현 가능성:** VI절에 미리 아는 위험 셋과 대응(토크 상한은 포화할 때만 로그에 보이므로 planner의 명령 속도 전 범위로 로그를 모으고 입장 실패는 다시 시도하지 않고 예측 (i)의 반대 근거로 셈, Go1 모델의 긴 예측 길이에서는 fine-tuning의 해가 줄 수 있어 T1이 실기 전에 잼, 실기 넘어짐은 하네스가 받고 매 시행은 consensus fallback으로 시작해 θ̂이 최근 움직임을 설명할 때만 재학습 agent가 행동).
+  - **통찰과 영향:** 결론 둘째 문단에 부정적 결과의 뜻(T3가 부정이면 얼린 모델 식별의 값은 입장과 게이트에만 있음, T4가 부정이면 예측 오차만으로는 틀린 계열을 못 가려 입장이 계열도 시험해야 함)과 어느 쪽이든 world model 적응에서 실데이터가 물리 설명을 고를 때와 네트워크를 맞출 때를 알려 준다는 문장.
