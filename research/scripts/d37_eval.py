@@ -48,6 +48,9 @@ def main():
         dx = np.zeros(sim.N, np.float64)
         active_ticks = np.zeros(sim.N, int)
         falls = np.zeros(sim.N, int)
+        first_controlled_done = np.zeros(sim.N, bool)
+        first_controlled_ticks = np.zeros(sim.N, int)
+        first_controlled_return = np.zeros(sim.N, np.float64)
         pre_reset_x = np.full(sim.N, np.nan)
         original_reset = sim.env._reset_idx
 
@@ -61,8 +64,13 @@ def main():
             active = sim.steps_since_reset >= sim.reset_steps
             x = sim.root_x()
             prior_falls = sim.num_falls.copy()
+            prior_reward = sim.run_reward.copy()
             pre_reset_x.fill(np.nan)
             sim.step()
+            first_controlled = active & ~first_controlled_done
+            first_controlled_ticks += first_controlled
+            first_controlled_return[first_controlled] += (sim.run_reward - prior_reward)[first_controlled]
+            first_controlled_done |= first_controlled & (sim.steps_since_reset == 0)
             end = np.where(np.isfinite(pre_reset_x), pre_reset_x, sim.root_x())
             dx[active] += (end - x)[active]
             active_ticks += active
@@ -73,6 +81,10 @@ def main():
         for i, (speed, seed) in enumerate(sim.pairs):
             rows.append(dict(speed=float(speed), planner_seed=int(seed), first_return=float(sim.first_reward[i]),
                              first_ticks=int(sim.first_len[i]), active_falls=int(falls[i]), total_falls=int(sim.num_falls[i]),
+                             first_controlled_ticks=int(first_controlled_ticks[i]),
+                             first_controlled_return=float(first_controlled_return[i]),
+                             first_controlled_ended=bool(first_controlled_done[i]),
+                             active_return=float(sim.run_reward[i]),
                              active_seconds=float(active_ticks[i] * sim.env.step_dt), displacement_m=float(dx[i]),
                              initial=initial[i].tolist()))
         result = dict(arm=args.arm, stage=args.stage, physics_seed=3101, actual_alpha=args.actual_alpha,

@@ -2,6 +2,8 @@
 # Run on gpu1 from an experiment folder containing protocol.md and scripts/d37_eval.py.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
+actual_cap=${1:-0.3}
+case "$actual_cap" in 0.3|0.4) ;; *) exit 2 ;; esac
 prior=/mnt/newssd/cjkim/td/d37/pilot01
 sim="$HOME/simdist"
 cache=/mnt/newssd/cjkim/isaac-cache
@@ -12,10 +14,12 @@ flock -n 9
 
 if [[ ! -e started.txt ]]; then
     date -Iseconds > started.txt
+    echo "$actual_cap" > actual_cap.txt
     sha256sum protocol.md scripts/d37_eval.py scripts/d38_cross_eval.sh > inputs.sha256
     docker image inspect "$image" --format '{{.Id}}' > image-id.txt
     sha256sum "$sim/scripts/simulate_batch.py" > simulator.sha256
 fi
+[[ $(cat actual_cap.txt) == "$actual_cap" ]]
 sha256sum -c inputs.sha256
 sha256sum -c simulator.sha256
 [[ $(docker image inspect "$image" --format '{{.Id}}') == "$(cat image-id.txt)" ]]
@@ -56,7 +60,7 @@ run_trial() {
         -v "$arm/rl:/work/rl:ro" -v "$arm/rl_run.txt:/work/rl_run.txt:ro" \
         -v "$arm/models:/workspace/simdist/checkpoints/models:ro" \
         -v "$sim/checkpoints/models/go1_paper:/workspace/simdist/checkpoints/models/go1_paper:ro" \
-        "${cache_mounts[@]}" -w /work "$image" python /experiment/d37_eval.py "$label" "$stage" --actual-alpha 0.3
+        "${cache_mounts[@]}" -w /work "$image" python /experiment/d37_eval.py "$label" "$stage" --actual-alpha "$actual_cap"
     test -s "$out/$stage.json"
     date -Iseconds > "$out/$stage.ok"
 }
