@@ -16,6 +16,7 @@ def main():
     p.add_argument("--actual-alpha", type=float, choices=(0.3, 0.4), default=0.4)
     p.add_argument("--physics-seed", type=int, default=3101)
     p.add_argument("--seed-start", type=int, default=101)
+    p.add_argument("--vary-start", action="store_true", help="Sample a small root pose and velocity perturbation at every reset.")
     p.add_argument("--policy-mode", choices=("default", "prior_only", "prior_init", "student_only", "student_planner"), default="default")
     args = p.parse_args()
     work = Path("/work")
@@ -48,6 +49,19 @@ def main():
     config = OmegaConf.to_container(cfg, resolve=True)
     assert not config["control"]["err_switch"]["enabled"] and not config["control"]["robust"]["enabled"]
     (work / f"{args.stage}.yaml").write_text(OmegaConf.to_yaml(cfg, resolve=True))
+    variation = None
+    if args.vary_start:
+        original_env_cfg = batch.get_sim_env_cfg
+        variation = {"pose_range": {"roll": [-0.04, 0.04], "pitch": [-0.04, 0.04], "yaw": [-0.08, 0.08]},
+                     "velocity_range": {"x": [-0.06, 0.06], "y": [-0.06, 0.06]}}
+
+        def varied_env_cfg(system):
+            env_cfg = original_env_cfg(system)
+            for key, ranges in variation.items():
+                env_cfg.events.reset_base.params[key].update({k: tuple(v) for k, v in ranges.items()})
+            return env_cfg
+
+        batch.get_sim_env_cfg = varied_env_cfg
     sim = batch.BatchSim(config)
     try:
         state = sim.env.scene["robot"].data
@@ -100,6 +114,8 @@ def main():
                              initial=initial[i].tolist()))
         result = dict(arm=args.arm, stage=args.stage, physics_seed=args.physics_seed, actual_alpha=args.actual_alpha,
                       horizon=sim.controller.T, ticks=sim.total, rows=rows)
+        if variation is not None:
+            result["reset_variation"] = variation
         output = work / f"{args.stage}.json"
         temp = output.with_suffix(".partial")
         temp.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
