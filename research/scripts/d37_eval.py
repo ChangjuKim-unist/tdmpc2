@@ -14,6 +14,9 @@ def main():
     p.add_argument("arm", choices=("baseline", "nominal", "oracle", "estimated"))
     p.add_argument("stage", choices=("expert_eval", "planner_eval"))
     p.add_argument("--actual-alpha", type=float, choices=(0.3, 0.4), default=0.4)
+    p.add_argument("--physics-seed", type=int, default=3101)
+    p.add_argument("--seed-start", type=int, default=101)
+    p.add_argument("--policy-mode", choices=("default", "prior_only", "prior_init", "student_only", "student_planner"), default="default")
     args = p.parse_args()
     work = Path("/work")
     sys.path.insert(0, str(Path(paths.SIMDIST_ROOT_PATH) / "scripts"))
@@ -27,8 +30,16 @@ def main():
     wm = "d37_final" if adapted and not expert else "go1_paper"
     updates = 369920 if wm == "d37_final" else 368920
     overrides = [f"model.checkpoint={wm}", f"model.step={updates}", "sim.terrain=plane",
-                 f"sim.motor_strength={args.actual_alpha}", "sim.seed=3101", "sim.total_steps=1000", "sim.episode_length_s=20",
-                 "batch.speeds=[0.3,0.6]", "batch.seeds=[101,102,103]"]
+                 f"sim.motor_strength={args.actual_alpha}", f"sim.seed={args.physics_seed}", "sim.total_steps=1000", "sim.episode_length_s=20",
+                 "batch.speeds=[0.3,0.6]", f"batch.seeds=[{args.seed_start},{args.seed_start+1},{args.seed_start+2}]"]
+    if expert and args.policy_mode != "default":
+        p.error("planner overrides require planner_eval")
+    if args.policy_mode in ("prior_only", "student_only"):
+        overrides.append("control.prior_only=true")
+    if args.policy_mode == "prior_init":
+        overrides.append("control.init_mode=prior")
+    if args.policy_mode in ("student_only", "student_planner"):
+        overrides.append("prior.student=d39_student")
     if expert:
         run = (work / "rl_run.txt").read_text().strip() if adapted else "2026-10-01_10-38-36"
         overrides.extend([f"policy.rl_run={run}", f"policy.iteration={5238 if adapted else 4999}"])
@@ -87,7 +98,7 @@ def main():
                              active_return=float(sim.run_reward[i]),
                              active_seconds=float(active_ticks[i] * sim.env.step_dt), displacement_m=float(dx[i]),
                              initial=initial[i].tolist()))
-        result = dict(arm=args.arm, stage=args.stage, physics_seed=3101, actual_alpha=args.actual_alpha,
+        result = dict(arm=args.arm, stage=args.stage, physics_seed=args.physics_seed, actual_alpha=args.actual_alpha,
                       horizon=sim.controller.T, ticks=sim.total, rows=rows)
         output = work / f"{args.stage}.json"
         temp = output.with_suffix(".partial")
