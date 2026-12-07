@@ -60,19 +60,33 @@ run_trial() {
         -v "$arm/rl:/work/rl:ro" -v "$arm/rl_run.txt:/work/rl_run.txt:ro" \
         -v "$arm/models:/workspace/simdist/checkpoints/models:ro" \
         -v "$sim/checkpoints/models/go1_paper:/workspace/simdist/checkpoints/models/go1_paper:ro" \
-        "${cache_mounts[@]}" -w /work "$image" python /experiment/d37_eval.py "$label" "$stage" --actual-alpha "$actual_cap"
-    test -s "$out/$stage.json"
+        "${cache_mounts[@]}" -w /work "$image" python /experiment/d37_eval.py "$label" "$stage" --actual-alpha "$actual_cap" || return 1
+    test -s "$out/$stage.json" || return 1
     date -Iseconds > "$out/$stage.ok"
 }
 pids=()
-gpu=0
-for label in estimated oracle; do
-    for stage in planner_eval expert_eval; do
-        run_trial "$gpu" "$label" "$stage" > "$label/$stage.$(date +%s).log" 2>&1 &
+logged_trial() {
+    run_trial "$1" "$2" "$3" > "$2/$3.$(date +%s).log" 2>&1
+}
+labels=(estimated oracle)
+if [[ $# -eq 3 ]]; then
+    # Two devices for this cap when two caps are being replayed concurrently.
+    for label in "${labels[@]}"; do
+        gpu=$2
+        shift
+        (logged_trial "$gpu" "$label" expert_eval && logged_trial "$gpu" "$label" planner_eval) &
         pids+=("$!")
-        gpu=$((gpu+1))
     done
-done
+else
+    gpu=0
+    for label in "${labels[@]}"; do
+        for stage in planner_eval expert_eval; do
+            logged_trial "$gpu" "$label" "$stage" &
+            pids+=("$!")
+            gpu=$((gpu+1))
+        done
+    done
+fi
 status=0
 for pid in "${pids[@]}"; do wait "$pid" || status=1; done
 if (( status == 0 )); then date -Iseconds > finished.txt; fi
