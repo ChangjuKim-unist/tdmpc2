@@ -1,0 +1,16 @@
+{
+  "H": 25,
+  "T": 25,
+  "act_dim": 12,
+  "in_dim": 1288,
+  "hidden": [
+    1024,
+    1024,
+    512
+  ],
+  "dataset": "2026-12-07_07-20-04",
+  "system": "go1",
+  "steps": 4000,
+  "num_windows": 59400,
+  "weights": null
+}

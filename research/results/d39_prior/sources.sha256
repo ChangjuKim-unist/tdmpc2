@@ -1,0 +1,4 @@
+6d10b9cea6e643173f7c1b883b138ad4d136b9102a6964666419f61fa7e5f8d2  /home/cjkim/simdist/scripts/train_student_prior.py
+1a9c893f1431aa91b640fea897b284e5c4ac18e65b5730d6463b065bc2d2d5b7  /home/cjkim/simdist/simdist/control/student_prior.py
+e23e38a460fd2c338ebdda7f464b194f1d88138bbd355b48d6e5df8cfac737d0  /home/cjkim/simdist/simdist/control/mppi_batch.py
+c6867e9a8b189d940aa5622637aba7d76d7dd8e524372b2fb5e3d777ced4f32c  /home/cjkim/simdist/scripts/simulate_batch.py

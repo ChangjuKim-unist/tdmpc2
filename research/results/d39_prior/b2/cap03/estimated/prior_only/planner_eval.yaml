@@ -1,0 +1,120 @@
+control:
+  num_samples: 450
+  iterations: 8
+  delay: 1
+  mixture_coef: 0.05
+  min_std: 0.05
+  base_act_std: 0.05
+  init_std: 2.0
+  num_elites: 64
+  temperature: 0.25
+  momentum: 0.0
+  discount: 0.99
+  value_weight: 1.0
+  seed: 42
+  init_mode: shift
+  prior_only: true
+  noise_corr: 0.0
+  noise_schedule:
+    enabled: false
+    iter_decay: 1.0
+    horizon_decay: 1.0
+  consistency_gate:
+    enabled: false
+    factor: 3.0
+    window: 200
+  calib:
+    enabled: false
+    weights: null
+    tau: 0.1
+    fall_max: null
+  gen:
+    enabled: false
+    weights: null
+    dec_noise: 0.0
+    min_std_u: 0.05
+    u_max: 2.5
+  robust:
+    enabled: false
+    models: []
+    hold: 50
+    decay: 50
+    mode: min
+  policy_start_steps: 0
+  err_switch:
+    enabled: false
+    theta: null
+    window: 50
+    fallback: model
+model:
+  checkpoint: d37_final
+  step: 369920
+  interp_from: null
+  interp_alpha: 1.0
+  heads_from:
+    reward: null
+    value: null
+task:
+  forward_vel: 0.5
+  kx: 1.0
+  ky: 1.0
+  k_heading: 1.0
+sim:
+  kill_on_reset: false
+  reset_steps: 25
+  total_steps: 1000
+  episode_length_s: 20
+  seed: 3102
+  terrain: plane
+  terrain_difficulty: 0.4
+  friction: 0.8
+  restitution: 0.05
+  add_mass: 0.0
+  motor_strength: 0.3
+  leg_strength: null
+  act_delay_steps: null
+  tow_force: null
+  slope_deg: null
+  cmd_ki: null
+  cmd_i_max: 0.5
+  context_oracle: false
+  context_override_xi: null
+  xi_json: null
+  motor_switch_step: null
+  motor_switch_strength: null
+  cmd_ramp_steps: null
+  cmd_vx_max: null
+policy:
+  rl_run: null
+  iteration: null
+  use_as: act
+  mask_terms: []
+  mask_ref: null
+  mask_record: null
+wandb:
+  log: false
+  run_name: null
+  entity: null
+logging:
+  enabled: false
+  dataset_name: sim2sim
+batch:
+  speeds:
+  - 0.3
+  - 0.6
+  seeds:
+  - 201
+  - 202
+  - 203
+prior:
+  student: null
+  head_from: null
+output:
+  csv: null
+  model_name: null
+  condition: null
+  context_csv: null
+  trace_npz: null
+  terms_csv: null
+  falls_csv: null
+  diag_npz: null
