@@ -13,6 +13,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("arm", choices=("baseline", "nominal", "oracle", "estimated"))
     p.add_argument("stage", choices=("expert_eval", "planner_eval"))
+    p.add_argument("--actual-alpha", type=float, choices=(0.3, 0.4), default=0.4)
     args = p.parse_args()
     work = Path("/work")
     sys.path.insert(0, str(Path(paths.SIMDIST_ROOT_PATH) / "scripts"))
@@ -26,7 +27,7 @@ def main():
     wm = "d37_final" if adapted and not expert else "go1_paper"
     updates = 369920 if wm == "d37_final" else 368920
     overrides = [f"model.checkpoint={wm}", f"model.step={updates}", "sim.terrain=plane",
-                 "sim.motor_strength=0.4", "sim.seed=3101", "sim.total_steps=1000", "sim.episode_length_s=20",
+                 f"sim.motor_strength={args.actual_alpha}", "sim.seed=3101", "sim.total_steps=1000", "sim.episode_length_s=20",
                  "batch.speeds=[0.3,0.6]", "batch.seeds=[101,102,103]"]
     if expert:
         run = (work / "rl_run.txt").read_text().strip() if adapted else "2026-10-01_10-38-36"
@@ -42,7 +43,7 @@ def main():
         initial = np.concatenate([state.root_state_w.cpu().numpy(), state.joint_pos.cpu().numpy(),
                                   state.joint_vel.cpu().numpy()], axis=1).copy()
         np.testing.assert_allclose(sim.env.scene["robot"].actuators["base_legs"].effort_limit.cpu().numpy(),
-                                   23.7 * 0.4, rtol=1e-6)
+                                   23.7 * args.actual_alpha, rtol=1e-6)
         assert sim.controller.T == 25 and abs(sim.env.step_dt - 0.02) < 1e-7
         dx = np.zeros(sim.N, np.float64)
         active_ticks = np.zeros(sim.N, int)
@@ -71,10 +72,10 @@ def main():
         rows = []
         for i, (speed, seed) in enumerate(sim.pairs):
             rows.append(dict(speed=float(speed), planner_seed=int(seed), first_return=float(sim.first_reward[i]),
-                             first_ticks=int(sim.first_len[i]), active_falls=int(falls[i]),
+                             first_ticks=int(sim.first_len[i]), active_falls=int(falls[i]), total_falls=int(sim.num_falls[i]),
                              active_seconds=float(active_ticks[i] * sim.env.step_dt), displacement_m=float(dx[i]),
                              initial=initial[i].tolist()))
-        result = dict(arm=args.arm, stage=args.stage, physics_seed=3101, actual_alpha=0.4,
+        result = dict(arm=args.arm, stage=args.stage, physics_seed=3101, actual_alpha=args.actual_alpha,
                       horizon=sim.controller.T, ticks=sim.total, rows=rows)
         output = work / f"{args.stage}.json"
         temp = output.with_suffix(".partial")
