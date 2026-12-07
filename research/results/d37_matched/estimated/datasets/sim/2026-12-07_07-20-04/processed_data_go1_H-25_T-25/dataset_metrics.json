@@ -1,0 +1,12 @@
+{
+    "num_episodes": 108,
+    "avg_episode_length": 606.8148148148148,
+    "num_trajectories": 59410,
+    "avg_reward_per_episode": 18.035837173461914,
+    "avg_reward_per_step": [
+        0.024790572912076266
+    ],
+    "exp_actions_to_total_actions_ratio": [
+        0.9193359073359073
+    ]
+}

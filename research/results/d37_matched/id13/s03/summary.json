@@ -1,0 +1,25 @@
+{
+  "control_ticks": 7875,
+  "physics_ticks": 31500,
+  "active_seconds": 150.0,
+  "falls": 12,
+  "resets": 14,
+  "active_falls": 12,
+  "valid_identification_windows": 7080,
+  "cap_active_joint_fraction": 0.12722777777777777,
+  "mode": "collect",
+  "alpha": 0.4,
+  "seed": 13,
+  "speed_m_s": 0.3,
+  "requested_active_seconds": 150.0,
+  "checkpoint": "go1_paper/368920",
+  "proprio_fields": [
+    "base_lin_vel",
+    "base_ang_vel",
+    "projected_gravity",
+    "joint_pos",
+    "joint_vel",
+    "cos_sin_phase"
+  ],
+  "config_sha256": "27302cbba6f741490e3f3935fdf014ebd640bac2eecf5db5da44038ba9313556"
+}

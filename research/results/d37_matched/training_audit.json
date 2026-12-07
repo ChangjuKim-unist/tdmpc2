@@ -1,0 +1,29 @@
+{
+    "nominal": {
+        "ppo_transitions": 737280,
+        "final_ppo_checkpoint": "nominal/rl/2026-12-07_06-56-08/model_5238.pt",
+        "train_and_record_cap_nm": 23.7,
+        "initial_world_model_step": 368920,
+        "final_world_model_step": 369920,
+        "final_model_dir": "nominal/models/d37_final/369920",
+        "final_ppo_sha256": "120a25f179ac31008c1e6362677cecd950cb4a2b2150ee9941c7a50c32d8975e"
+    },
+    "oracle": {
+        "ppo_transitions": 737280,
+        "final_ppo_checkpoint": "oracle/rl/2026-12-07_07-13-36/model_5238.pt",
+        "train_and_record_cap_nm": 9.48,
+        "initial_world_model_step": 368920,
+        "final_world_model_step": 369920,
+        "final_model_dir": "oracle/models/d37_final/369920",
+        "final_ppo_sha256": "a56b4ca56ddfc451321570302dbd434ac370682372212cbcd3eaf15969365ec8"
+    },
+    "estimated": {
+        "ppo_transitions": 737280,
+        "final_ppo_checkpoint": "estimated/rl/2026-12-07_07-14-49/model_5238.pt",
+        "train_and_record_cap_nm": 7.11,
+        "initial_world_model_step": 368920,
+        "final_world_model_step": 369920,
+        "final_model_dir": "estimated/models/d37_final/369920",
+        "final_ppo_sha256": "8957d1e68f2faba27cc958a2d6686b525ea0decfe6b62fb3385fb0a00edbefba"
+    }
+}
