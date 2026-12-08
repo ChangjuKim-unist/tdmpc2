@@ -11,7 +11,7 @@ exec 9>driver.lock
 flock -n 9
 ckpt="$root/checkpoints/students"
 bc=/mnt/newssd/cjkim/td/d40/go1starts01/by_arm/$arm/checkpoints/students/d39_student
-mkdir -p "$ckpt"
+mkdir -p "$ckpt" "$root/checkpoints/models"
 [[ -d $ckpt/d39_student ]] || cp -R "$bc" "$ckpt/"
 (cd "$ckpt/d39_student" && sha256sum config.json params.pkl scaler_params.json) > initial.sha256
 (cd "$bc" && sha256sum config.json params.pkl scaler_params.json) | diff - initial.sha256

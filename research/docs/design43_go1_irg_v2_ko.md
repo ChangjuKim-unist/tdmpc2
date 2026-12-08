@@ -95,3 +95,7 @@ gpu1, GPU당 한 컨테이너(11 GB 이하), `nvidia-smi` 확인 후 실행. 결
 - Guard: `scripts/d43_switch.py`(제출 guard `d42_switch.py`의 점수식을 그대로 상속).
 - 평가: `scripts/d43_eval.py`, `scripts/d43_job.sh`, 전체 순서 `scripts/d43_run.sh`.
 - 실행 중 코드 오류를 고치면 이 문서 아래에 날짜와 함께 적는다. 판정 기준은 바꾸지 않는다.
+
+## 실행 기록
+
+- 2026-12-08 14:40 · 재학습 첫 컨테이너가 마운트 지점(`checkpoints/models`) 부재로 시작 전에 실패했다. 설계 41 실행 스크립트와 같이 빈 디렉터리를 만들도록 `d43_retrain.sh`만 고쳐 다시 실행했다. 계산은 시작되지 않았다.
