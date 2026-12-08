@@ -18,6 +18,10 @@ for speed in 0.3 0.6; do
             > "$folder/collect${speed/./}.log" 2>&1
     fi
 done
+# Two simulators on one GPU produced PhysX kernel-launch failures (execution record, 2026-12-08); reject any such log.
+if grep -l -E "fail to launch|Cuda context manager error" "$folder"/s0*/run.log; then
+    echo "PhysX GPU error in $folder" >&2; exit 1
+fi
 docker run --rm --init --gpus "device=$gpu" --security-opt "seccomp=$SIMDIST_SECCOMP" \
     -e XLA_PYTHON_CLIENT_PREALLOCATE=false -e PYTHONDONTWRITEBYTECODE=1 \
     -v "$HOME/simdist:/workspace/simdist:ro" -v "$root/scripts:/experiment:ro" \
