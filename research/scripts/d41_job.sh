@@ -6,7 +6,8 @@ arm=$3
 r=$4
 seed=$5
 root=$(cd "$(dirname "$0")/.." && pwd)
-src=/mnt/newssd/cjkim/td/d37/pilot01/estimated
+src=${D41_SRC:-/mnt/newssd/cjkim/td/d37/pilot01/estimated}
+cap=${D41_CAP:-0.3}
 sim="$HOME/simdist"
 ckpt="$root/checkpoints"
 extra=()
@@ -18,7 +19,7 @@ case "$kind" in
         out="$root/collect/$arm/r$r/$seed"; result=collection.json
         student=d39_student
         if [[ $r == 2 && $arm == dagger ]]; then student="d41_dagger_${seed}_r1"; fi
-        job=(/experiment/d41_collect.py "$arm" "$r" "$student");;
+        job=(/experiment/d41_collect.py "$arm" "$r" "$student" --cap "$cap");;
     fit)
         out="$root/fit/$arm/r$r/$seed"; result=training.json
         extra+=(-v "$ckpt/students:/workspace/simdist/checkpoints/students")
