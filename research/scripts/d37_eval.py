@@ -28,7 +28,7 @@ def main(configure=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("arm", choices=("baseline", "nominal", "oracle", "estimated"))
     p.add_argument("stage", choices=("expert_eval", "planner_eval"))
-    p.add_argument("--actual-alpha", type=float, choices=(0.3, 0.4), default=0.4)
+    p.add_argument("--actual-alpha", type=float, choices=(0.3, 0.4, 1.0), default=0.4)
     p.add_argument("--physics-seed", type=int, default=3101)
     p.add_argument("--seed-start", type=int, default=101)
     p.add_argument("--vary-start", action="store_true", help="Sample a small root pose and velocity perturbation at every reset.")

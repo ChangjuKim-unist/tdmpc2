@@ -11,6 +11,7 @@ class PersistentSwitch(LossSwitch):
     def __init__(self, m, cfg, n, alpha):
         super().__init__(m, cfg, n, alpha)
         self.windows = np.zeros(n, int)
+        self.tau = None  # design 44 sets a calibrated threshold; None keeps the submitted sign rule
 
     def choose(self, ctrl, active):
         current = (ctrl.proprio_hist[:,-1], ctrl.extero, ctrl.fut_cmds[:,0], ctrl.acts_hist[:,-1])
@@ -35,7 +36,8 @@ class PersistentSwitch(LossSwitch):
             self.delta[valid,-1] = delta[valid]
             self.windows += valid
         eligible = self.windows >= 50
-        use = eligible & (self.delta.sum(axis=1)<0)
+        total = self.delta.sum(axis=1)
+        use = eligible & ((total < 0) if self.tau is None else (total <= self.tau))
         self.changes += active & (use != self.previous)
         self.previous = use
         self.eligible += eligible & active
@@ -51,6 +53,7 @@ class PersistentSwitch(LossSwitch):
         probe.previous = np.zeros(1,bool)
         probe.delta = np.zeros((1,50),np.float64)
         probe.history = None
+        probe.tau = None
         with np.load(directory/"observations.npz") as data:
             p,e,a,c = [data[k] for k in ("proprio","extero","actions","commands")]
             ep, settling = data["episode"], data["settling"]
