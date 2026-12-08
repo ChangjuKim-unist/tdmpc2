@@ -15,8 +15,12 @@ def main():
     parser.add_argument("arm", choices=["dagger", "expert"])
     parser.add_argument("round", type=int, choices=[1, 2])
     parser.add_argument("student")
-    parser.add_argument("--cap", type=float, default=0.3, help="Torque cap of the labelling simulator (design 43 adds 1.0 and 0.4).")
+    parser.add_argument("--cap", default="0.3", help="Torque cap of the labelling simulator (design 43 adds 1.0 and 0.4; design 45 adds dr = per-reset U(0.3, 1.0)).")
+    parser.add_argument("--world-model", default="d37_final:369920", help="Planner-input model; prior_only never plans with it.")
     args = parser.parse_args()
+    dr = args.cap == "dr"
+    cap = 1.0 if dr else float(args.cap)
+    wm, wm_step = args.world_model.split(":")
     work = Path("/work")
     sys.path.insert(0, str(Path(paths.SIMDIST_ROOT_PATH) / "scripts"))
     sys.argv = [sys.argv[0], "--headless"]
@@ -28,8 +32,8 @@ def main():
     seed = 4100 + args.round
     seeds = [seed * 10 + i for i in range(3)]
     expert_run = (work / "rl_run.txt").read_text().strip()
-    overrides = ["model.checkpoint=d37_final", "model.step=369920", "sim.terrain=plane",
-                 f"sim.motor_strength={args.cap}", f"sim.seed={seed}", "sim.episode_length_s=20",
+    overrides = [f"model.checkpoint={wm}", f"model.step={wm_step}", "sim.terrain=plane",
+                 f"sim.motor_strength={cap}", f"sim.seed={seed}", "sim.episode_length_s=20",
                  "batch.speeds=[0.3,0.6]", f"batch.seeds={seeds}", f"policy.rl_run={expert_run}",
                  "policy.iteration=5238", "policy.use_as=act", "control.prior_only=true",
                  f"prior.student={args.student}"]
@@ -42,7 +46,24 @@ def main():
         initial = np.concatenate([state.root_state_w.cpu().numpy(), state.joint_pos.cpu().numpy(),
                                   state.joint_vel.cpu().numpy()], axis=1).copy()
         np.testing.assert_allclose(sim.env.scene["robot"].actuators["base_legs"].effort_limit.cpu().numpy(),
-                                   23.7 * args.cap, rtol=1e-6)
+                                   23.7 * cap, rtol=1e-6)
+        caps_seen = []
+        if dr:
+            act = sim.env.scene["robot"].actuators["base_legs"]
+            nominal = act.effort_limit.clone()
+            gen = np.random.default_rng(seed)
+            def draw(idx):
+                scale = gen.uniform(0.3, 1.0, size=len(idx))
+                rows = torch.as_tensor(idx, dtype=torch.long, device=nominal.device)
+                act.effort_limit[rows] = nominal[rows] * torch.as_tensor(scale, dtype=nominal.dtype, device=nominal.device)[:, None]
+                caps_seen.extend(scale.tolist())
+            draw(np.arange(sim.N))
+            original_reset = sim.env._reset_idx
+            def reset_with_cap(ids):
+                out = original_reset(ids)
+                draw(ids.cpu().numpy())
+                return out
+            sim.env._reset_idx = reset_with_cap
         assert sim.N == 6 and sim.controller.T == 25 and abs(sim.env.step_dt - 0.02) < 1e-7
         quota = 1024
         count = np.zeros(sim.N, dtype=int)
@@ -80,7 +101,7 @@ def main():
             np.savez(f, features=features, labels=labels, driven=driven, ticks=ticks)
         (work / "labels.partial").replace(work / "labels.npz")
         result = dict(arm=args.arm, round=args.round, student=args.student, expert=expert_run,
-                      iteration=5238, cap=args.cap, physics_seed=seed, initial=initial.tolist(),
+                      iteration=5238, cap=args.cap, world_model=args.world_model, dr_caps=caps_seen, physics_seed=seed, initial=initial.tolist(),
                       reset_variation=variation, pairs=sim.pairs, count=count.tolist(),
                       total_ticks=sim.total, falls=sim.num_falls.tolist(),
                       teacher_driver_rmse=float(np.sqrt(np.mean((labels - driven)**2))))

@@ -19,7 +19,7 @@ case "$kind" in
         out="$root/collect/$arm/r$r/$seed"; result=collection.json
         student=d39_student
         if [[ $r == 2 && $arm == dagger ]]; then student="d41_dagger_${seed}_r1"; fi
-        job=(/experiment/d41_collect.py "$arm" "$r" "$student" --cap "$cap");;
+        job=(/experiment/d41_collect.py "$arm" "$r" "$student" --cap "$cap" --world-model "${D41_WM:-d37_final:369920}");;
     fit)
         out="$root/fit/$arm/r$r/$seed"; result=training.json
         extra+=(-v "$ckpt/students:/workspace/simdist/checkpoints/students")

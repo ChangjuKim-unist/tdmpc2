@@ -1,0 +1,88 @@
+"""Design 45: the design-37 expert pipeline with the torque cap randomized per reset over U(0.3, 1.0)
+(the identification grid), using SimDist's Go1DR event. Same PPO budget as the identified expert."""
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+from simdist.utils import paths
+
+import d37_expert
+
+RANGE = (0.3, 1.0)
+
+
+def check_range(env):
+    import torch
+    motor = env.unwrapped.scene["robot"].actuators["base_legs"]
+    lim = motor.effort_limit
+    lo, hi = float(lim.min()), float(lim.max())
+    assert 23.7 * RANGE[0] - 1e-4 <= lo and hi <= 23.7 * RANGE[1] + 1e-4 and hi - lo > 1.0, (lo, hi)
+    print(f"D45 cap range {lo:.3f}-{hi:.3f} Nm over {lim.shape[0]} envs", flush=True)
+
+
+def train():
+    os.environ["GO1_MOTOR_DR"] = f"{RANGE[0]},{RANGE[1]}"
+    os.environ["SIMDIST_COND"] = json.dumps({"motor_strength": 1.0})
+    sys.argv = ["train_rl.py", "--task", "Go1DR", "--headless", "--num_envs", "128",
+                "--seed", "1", "--max_iterations", "240", "--resume", "True",
+                "--load_run", "2026-10-01_10-38-36", "--checkpoint", "model_4999.pt",
+                "--logger", "tensorboard", "agent.save_interval=120"]
+    import train_rl
+    from simdist.rl import conditions
+    original_cfg = conditions.apply_train_cfg
+    original_wrapper = conditions.ConditionEnvWrapper
+
+    def configure(cfg, condition):
+        d37_expert.flat(cfg)
+        assert cfg.events.motor_strength.params["strength_range"] == RANGE
+        original_cfg(cfg, condition)
+
+    def wrap(env, condition):
+        check_range(env)
+        return original_wrapper(env, condition)
+
+    conditions.apply_train_cfg = configure
+    conditions.ConditionEnvWrapper = wrap
+    train_rl.main()
+    train_rl.simulation_app.close()
+
+
+def record(run, iteration):
+    from isaaclab.app import AppLauncher
+    app = AppLauncher(headless=True).app
+    from hydra import compose, initialize_config_dir
+    from omegaconf import OmegaConf
+    from simdist.data import data_recorder
+    from simdist.rl.go1 import _add_motor_dr
+    original = data_recorder.get_record_env_cfg
+
+    def configure(system):
+        cfg = d37_expert.flat(original(system))
+        _add_motor_dr(cfg, RANGE)
+        return cfg
+
+    data_recorder.get_record_env_cfg = configure
+    with initialize_config_dir(config_dir=paths.get_config_dir(), version_base=None):
+        cfg = compose(config_name="generate_data", overrides=["system=go1", f"rl_run={run}", f"expert={iteration}",
+                      "expert_prob=1.0", "non_experts=[]", "envs=32", "steps=2048", "seed=42"])
+    rec = data_recorder.DataRecorder(app, OmegaConf.to_container(cfg, resolve=True))
+    rec.env.reset()
+    check_range(rec.env)
+    rec.run()
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("stage", choices=["train", "export", "record"])
+    p.add_argument("--run")
+    p.add_argument("--iteration", type=int)
+    args = p.parse_args()
+    sys.path.insert(0, str(Path(paths.SIMDIST_ROOT_PATH) / "scripts"))
+    if args.stage == "train":
+        train()
+    elif args.stage == "export":
+        d37_expert.export(args.run)
+    else:
+        record(args.run, args.iteration)
