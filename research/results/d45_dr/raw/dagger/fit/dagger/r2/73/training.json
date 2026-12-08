@@ -1,0 +1,47 @@
+{
+  "arm": "dagger",
+  "seed": 73,
+  "round": 2,
+  "parent": "d41_dagger_73_r1",
+  "name": "d41_dagger_73_r2",
+  "history": [
+    [
+      0,
+      0.07249308377504349
+    ],
+    [
+      250,
+      0.025081941857933998
+    ],
+    [
+      500,
+      0.024991389364004135
+    ],
+    [
+      750,
+      0.02128704823553562
+    ],
+    [
+      1000,
+      0.018534716218709946
+    ],
+    [
+      1250,
+      0.012933898717164993
+    ],
+    [
+      1499,
+      0.013911249116063118
+    ]
+  ],
+  "steps": 1500,
+  "half_batch": 128,
+  "old_windows": 59938,
+  "new_labels": 12288,
+  "parent_sha256": "08be05e528193ee4cccd4045d1e02ed85569cde2917893a43ac45cd8e77e269d",
+  "params_sha256": "4770f23707127696ebb60cd0f0d35b0266203d76d104471d1ced9bfe72254008",
+  "pool": {
+    "collect/dagger/r1/shared": "bc28a0f902b0a25d077335bfa5e82554093335c5ebcbf9a8beecb5ee04d47e1b",
+    "collect/dagger/r2/73": "6308b3025e4ab3a50bb78b3b86704f3620c4ca5feaa8e1ad4bcb0ba3549f75f3"
+  }
+}
