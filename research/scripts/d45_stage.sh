@@ -52,7 +52,6 @@ case "$stage" in
             --security-opt "seccomp=$HOME/simdist-docker/seccomp-clone3.json" \
             -e PYTHONUNBUFFERED=1 -e PYTHONDONTWRITEBYTECODE=1 -e XLA_PYTHON_CLIENT_PREALLOCATE=false \
             -v "$sim:/workspace/simdist:ro" -v "$ckpt:/workspace/simdist/checkpoints:ro" \
-            -v "$sim/checkpoints/models/go1_paper:/workspace/simdist/checkpoints/models/go1_paper:ro" \
             -v "$arm/datasets:/workspace/simdist/datasets:ro" -v "$ckpt/students:/workspace/simdist/checkpoints/students" \
             -w /tmp simdist:latest python /workspace/simdist/scripts/train_student_prior.py --dataset "$(cat "$arm/dataset.txt")" \
             --system go1 --name d39_student --steps 4000 --batch 256 --lr 0.0003 --seed 42 > "$log" 2>&1
