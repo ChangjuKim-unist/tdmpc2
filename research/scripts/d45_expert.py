@@ -10,7 +10,9 @@ from simdist.utils import paths
 
 import d37_expert
 
-RANGE = (0.3, 1.0)
+# Design 46 sets D45_RANGE="v,v" to train at one fixed cap with the same code; the default is design 45's range.
+RANGE = tuple(float(x) for x in os.environ.get("D45_RANGE", "0.3,1.0").split(","))
+assert len(RANGE) == 2 and 0.3 <= RANGE[0] <= RANGE[1] <= 1.0, RANGE
 
 
 def check_range(env):
@@ -18,7 +20,8 @@ def check_range(env):
     motor = env.unwrapped.scene["robot"].actuators["base_legs"]
     lim = motor.effort_limit
     lo, hi = float(lim.min()), float(lim.max())
-    assert 23.7 * RANGE[0] - 1e-4 <= lo and hi <= 23.7 * RANGE[1] + 1e-4 and hi - lo > 1.0, (lo, hi)
+    spread = hi - lo > 1.0 if RANGE[1] > RANGE[0] else hi - lo < 1e-4
+    assert 23.7 * RANGE[0] - 1e-4 <= lo and hi <= 23.7 * RANGE[1] + 1e-4 and spread, (lo, hi)
     print(f"D45 cap range {lo:.3f}-{hi:.3f} Nm over {lim.shape[0]} envs", flush=True)
 
 
