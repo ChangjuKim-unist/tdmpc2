@@ -1,0 +1,2 @@
+model,condition,speed,seed,run_reward_per_step,num_resets,first_episode_length,first_episode_reward,forward_progress,num_falls,num_timeouts
+go1_paper,torque_cap,0.3,11,0.00011305504611098311,0,90,0.494098815441248,-0.14779390022158623,0,0

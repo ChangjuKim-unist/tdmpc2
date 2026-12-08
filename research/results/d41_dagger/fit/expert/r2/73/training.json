@@ -1,0 +1,47 @@
+{
+  "arm": "expert",
+  "seed": 73,
+  "round": 2,
+  "parent": "d41_expert_73_r1",
+  "name": "d41_expert_73_r2",
+  "history": [
+    [
+      0,
+      0.03795329108834267
+    ],
+    [
+      250,
+      0.038800910115242004
+    ],
+    [
+      500,
+      0.04410144314169884
+    ],
+    [
+      750,
+      0.03936579078435898
+    ],
+    [
+      1000,
+      0.0351601280272007
+    ],
+    [
+      1250,
+      0.036123842000961304
+    ],
+    [
+      1499,
+      0.03528521582484245
+    ]
+  ],
+  "steps": 1500,
+  "half_batch": 128,
+  "old_windows": 59410,
+  "new_labels": 12288,
+  "parent_sha256": "0b9459db5bc4130e54c9f143396e0da8369d7cca481a3be763705e7f00776bd6",
+  "params_sha256": "1f8f38fd616603c66afc75e06834bc6efc9ceb527755d78d0ba3a7bde5a163d7",
+  "pool": {
+    "collect/expert/r1/shared": "1dd718aa5b87fd7a2ac661329f57cb08422312d59b6cee64dd632c677670edfc",
+    "collect/expert/r2/shared": "7c15f2618c336b32a2fcfd8791749d771e54d6a0db1978f7d7c2b3c20d20c0ad"
+  }
+}

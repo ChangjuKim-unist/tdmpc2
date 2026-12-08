@@ -1,0 +1,30 @@
+{
+  "log_id": 0,
+  "estimated_cap": 0.3,
+  "results": {
+    "0.3": {
+      "stream_checks": 135,
+      "ticks": 7700,
+      "active_ticks": 7500,
+      "complete_windows": 7276,
+      "eligible_ticks": 6884,
+      "selected_ticks": 160,
+      "eligible_fraction": 0.9178666666666667,
+      "selected_active_fraction": 0.021333333333333333,
+      "selected_eligible_fraction": 0.023242300987797792,
+      "horizon_padding_max_error": 0.0
+    },
+    "0.6": {
+      "stream_checks": 135,
+      "ticks": 7700,
+      "active_ticks": 7500,
+      "complete_windows": 7276,
+      "eligible_ticks": 6884,
+      "selected_ticks": 585,
+      "eligible_fraction": 0.9178666666666667,
+      "selected_active_fraction": 0.078,
+      "selected_eligible_fraction": 0.08497966298663567,
+      "horizon_padding_max_error": 0.0
+    }
+  }
+}

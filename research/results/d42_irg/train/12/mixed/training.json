@@ -1,0 +1,55 @@
+{
+  "arm": "mixed",
+  "log_id": 12,
+  "base_step": 368920,
+  "update_steps": 500,
+  "trainable": [
+    "dynamics"
+  ],
+  "per_source_batch": 8,
+  "source_dirs": [
+    "/fault/s03",
+    "/fault/s06",
+    "/slow",
+    "/fast"
+  ],
+  "input_hashes": [
+    "acd5b671cd9b48b51d3cdb1473d16fbca4aa34fe43a97a3b7968982e911075ff",
+    "c771f57a58e39b1a45c3157caba1d59e474ce303198754b6ecf589b2c34017ef",
+    "3541429926eff689c0a0a141fbcfe296a454c1bf0481aa121d7bd644e0fdf493",
+    "280d9ba5d4242e9063f8ef95d29c402abb9beb4f778bece040f429a07886f501"
+  ],
+  "windows": [
+    6501,
+    5968,
+    7100,
+    7100
+  ],
+  "saved_sha256": "a7b701aa43fdb8a5e7fed6f1ae6ab148eeefba4c2485e0f6ff53974b60163a20",
+  "sampled_losses": [
+    [
+      0,
+      0.08182455599308014
+    ],
+    [
+      100,
+      0.03242965415120125
+    ],
+    [
+      200,
+      0.03609296306967735
+    ],
+    [
+      300,
+      0.03650033473968506
+    ],
+    [
+      400,
+      0.02678612992167473
+    ],
+    [
+      499,
+      0.031022515147924423
+    ]
+  ]
+}

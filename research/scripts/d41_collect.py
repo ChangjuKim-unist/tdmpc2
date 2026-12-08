@@ -1,0 +1,93 @@
+"""Label expert- and student-visited Go1 states at the identified torque cap."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from simdist.utils import paths
+
+from d37_eval import install_start_variation
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("arm", choices=["dagger", "expert"])
+    parser.add_argument("round", type=int, choices=[1, 2])
+    parser.add_argument("student")
+    args = parser.parse_args()
+    work = Path("/work")
+    sys.path.insert(0, str(Path(paths.SIMDIST_ROOT_PATH) / "scripts"))
+    sys.argv = [sys.argv[0], "--headless"]
+    import simulate_batch as batch
+    import torch
+    from hydra import compose, initialize_config_dir
+    from omegaconf import OmegaConf
+
+    seed = 4100 + args.round
+    seeds = [seed * 10 + i for i in range(3)]
+    expert_run = (work / "rl_run.txt").read_text().strip()
+    overrides = ["model.checkpoint=d37_final", "model.step=369920", "sim.terrain=plane",
+                 "sim.motor_strength=0.3", f"sim.seed={seed}", "sim.episode_length_s=20",
+                 "batch.speeds=[0.3,0.6]", f"batch.seeds={seeds}", f"policy.rl_run={expert_run}",
+                 "policy.iteration=5238", "policy.use_as=act", "control.prior_only=true",
+                 f"prior.student={args.student}"]
+    with initialize_config_dir(config_dir=paths.get_config_dir(), version_base=None):
+        cfg = compose(config_name="simulate_batch", overrides=overrides)
+    variation = install_start_variation(batch)
+    sim = batch.BatchSim(OmegaConf.to_container(cfg, resolve=True))
+    try:
+        state = sim.env.scene["robot"].data
+        initial = np.concatenate([state.root_state_w.cpu().numpy(), state.joint_pos.cpu().numpy(),
+                                  state.joint_vel.cpu().numpy()], axis=1).copy()
+        np.testing.assert_allclose(sim.env.scene["robot"].actuators["base_legs"].effort_limit.cpu().numpy(),
+                                   23.7 * 0.3, rtol=1e-6)
+        assert sim.N == 6 and sim.controller.T == 25 and abs(sim.env.step_dt - 0.02) < 1e-7
+        quota = 1024
+        count = np.zeros(sim.N, dtype=int)
+        features = np.empty((sim.N, quota, sim.student.cfg["in_dim"]), np.float32)
+        labels = np.empty((sim.N, quota, sim.student.A), np.float32)
+        driven = np.empty_like(labels)
+        ticks = np.empty((sim.N, quota), dtype=np.int32)
+        teacher = sim.rl_policy
+
+        def label_and_drive(obs):
+            x = sim.controller._model_inputs()
+            expert_action = teacher(obs)
+            if args.arm == "dagger":
+                action = torch.from_numpy(np.array(sim.controller.run_control()[:, 0], copy=True)).to(obs.device)
+            else:
+                action = expert_action
+            ids = np.flatnonzero((sim.steps_since_reset >= sim.reset_steps) & (count < quota))
+            if len(ids):
+                features[ids, count[ids]] = np.asarray(sim.student.features(x, sim.student._sc))[ids]
+                labels[ids, count[ids]] = expert_action.cpu().numpy()[ids]
+                driven[ids, count[ids]] = action.cpu().numpy()[ids]
+                ticks[ids, count[ids]] = sim.total
+                count[ids] += 1
+            return action
+
+        sim.rl_policy = label_and_drive
+        while count.min() < quota and sim.total < 8000:
+            previous = count.copy()
+            sim.step()
+            ids = np.flatnonzero(count > previous)
+            np.testing.assert_array_equal(sim.last_action[ids], driven[ids, previous[ids]])
+        assert count.min() == quota and np.isfinite(features).all() and np.isfinite(labels).all()
+        assert np.all(np.diff(ticks, axis=1) > 0)
+        with (work / "labels.partial").open("wb") as f:
+            np.savez(f, features=features, labels=labels, driven=driven, ticks=ticks)
+        (work / "labels.partial").replace(work / "labels.npz")
+        result = dict(arm=args.arm, round=args.round, student=args.student, expert=expert_run,
+                      iteration=5238, cap=0.3, physics_seed=seed, initial=initial.tolist(),
+                      reset_variation=variation, pairs=sim.pairs, count=count.tolist(),
+                      total_ticks=sim.total, falls=sim.num_falls.tolist(),
+                      teacher_driver_rmse=float(np.sqrt(np.mean((labels - driven)**2))))
+        (work / "collection.json").write_text(json.dumps(result, indent=2, allow_nan=False))
+    finally:
+        sim.env.close()
+        batch.simulation_app.close()
+
+
+if __name__ == "__main__":
+    main()
