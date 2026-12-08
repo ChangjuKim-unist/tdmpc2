@@ -40,8 +40,19 @@ def train():
         original_cfg(cfg, condition)
 
     def wrap(env, condition):
-        check_range(env)
-        return original_wrapper(env, condition)
+        # The reset event draws the caps, so check the range after the first reset, not at construction.
+        wrapper = original_wrapper(env, condition)
+        first_reset = wrapper.reset
+        checked = []
+
+        def reset(*args, **kwargs):
+            out = first_reset(*args, **kwargs)
+            if not checked:
+                check_range(env)
+                checked.append(True)
+            return out
+        wrapper.reset = reset
+        return wrapper
 
     conditions.apply_train_cfg = configure
     conditions.ConditionEnvWrapper = wrap

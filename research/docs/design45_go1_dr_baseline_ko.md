@@ -57,3 +57,7 @@
 ## 실행
 
 gpu1. 원자료 `/mnt/newssd/cjkim/td/d45/drs/`, 요약 `research/results/d45_dr/`. 스크립트 `d45_expert.py`, `d45_stage.sh`, `d45_eval.py`, `d45_job.sh`, `d45_run.sh`. `d41_collect.py`에는 `--cap dr`과 `--world-model` 옵션만 추가했고, 기본값은 설계 41·43과 같다.
+
+## 실행 기록
+
+- 2026-12-08 17:04 · DR 교사 학습이 시작 직후 범위 검사에서 멈췄다. 검사가 첫 리셋 전에 실행돼 무작위화 전의 상한(23.7 N·m)을 읽었다. 학습은 시작되지 않았다. 검사를 첫 리셋 직후로 옮겨 다시 실행했다.
