@@ -20,7 +20,8 @@ def check_range(env):
     motor = env.unwrapped.scene["robot"].actuators["base_legs"]
     lim = motor.effort_limit
     lo, hi = float(lim.min()), float(lim.max())
-    spread = hi - lo > 1.0 if RANGE[1] > RANGE[0] else hi - lo < 1e-4
+    # Design 47: a narrow range (width below 0.0844, i.e. under 2 Nm) needs half its width; wider ranges keep the 1 Nm check.
+    spread = hi - lo > min(1.0, 0.5 * 23.7 * (RANGE[1] - RANGE[0])) if RANGE[1] > RANGE[0] else hi - lo < 1e-4
     assert 23.7 * RANGE[0] - 1e-4 <= lo and hi <= 23.7 * RANGE[1] + 1e-4 and spread, (lo, hi)
     print(f"D45 cap range {lo:.3f}-{hi:.3f} Nm over {lim.shape[0]} envs", flush=True)
 

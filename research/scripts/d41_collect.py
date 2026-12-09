@@ -15,10 +15,13 @@ def main():
     parser.add_argument("arm", choices=["dagger", "expert"])
     parser.add_argument("round", type=int, choices=[1, 2])
     parser.add_argument("student")
-    parser.add_argument("--cap", default="0.3", help="Torque cap of the labelling simulator (design 43 adds 1.0 and 0.4; design 45 adds dr = per-reset U(0.3, 1.0)).")
+    parser.add_argument("--cap", default="0.3", help="Torque cap of the labelling simulator (design 43 adds 1.0 and 0.4; design 45 adds dr = per-reset U(0.3, 1.0); design 47 adds dr:lo,hi).")
     parser.add_argument("--world-model", default="d37_final:369920", help="Planner-input model; prior_only never plans with it.")
     args = parser.parse_args()
-    dr = args.cap == "dr"
+    dr = args.cap == "dr" or args.cap.startswith("dr:")
+    # Design 47: "dr:lo,hi" draws the cap from U(lo, hi); plain "dr" keeps design 45's U(0.3, 1.0).
+    dr_range = tuple(float(x) for x in args.cap[3:].split(",")) if args.cap.startswith("dr:") else (0.3, 1.0)
+    assert len(dr_range) == 2 and 0.3 <= dr_range[0] < dr_range[1] <= 1.0, dr_range
     cap = 1.0 if dr else float(args.cap)
     wm, wm_step = args.world_model.split(":")
     work = Path("/work")
@@ -53,7 +56,7 @@ def main():
             nominal = act.effort_limit.clone()
             gen = np.random.default_rng(seed)
             def draw(idx):
-                scale = gen.uniform(0.3, 1.0, size=len(idx))
+                scale = gen.uniform(*dr_range, size=len(idx))
                 rows = torch.as_tensor(idx, dtype=torch.long, device=nominal.device)
                 act.effort_limit[rows] = nominal[rows] * torch.as_tensor(scale, dtype=nominal.dtype, device=nominal.device)[:, None]
                 caps_seen.extend(scale.tolist())
