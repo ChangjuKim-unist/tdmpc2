@@ -65,3 +65,18 @@ gpu1, 원자료 `/mnt/newssd/cjkim/td/d48/run/`, 요약 `research/results/d48_ab
 
 - **새 스크립트:** `d48_distill.sh`(설계 37 증류 명령), `d48_eval.py`, `d48_job.sh`, `d48_run.sh`, `d48_report.py`.
 - **기존 코드:** 바꾸지 않았다.
+
+## 실행 기록
+
+- 2026-12-09 14:41 · 설계 47이 끝난 뒤 driver가 시작했다.
+- 14:44 · world model 2개를 증류했다(각 1,000회).
+- 15:31 · 평가 24개를 마쳤다. PhysX 오류와 실패한 작업은 없다.
+
+## 결과
+
+요약은 [results/d48_abstract_form/summary.md](../results/d48_abstract_form/summary.md)에 있다.
+
+- **통과.** IRG − DR의 첫 return 차이(둘 다 world model + MPPI): 평균 +13.58, 95% 구간 [+7.64, +19.52]. 낙상은 68회 대 232회다.
+- **고장 회복 진단 (실제 100%).** IRG − DR: +4.66, 구간 [+3.79, +5.53]. 낙상은 0회 대 4회다.
+- **형태 비교 (판정 안 함).** IRG world model + MPPI는 같은 expert의 학생 정책보다 낮다. 차이는 −20.60, 구간 [−23.42, −17.79]다.
+- **다음 단계 (규칙).** 형태와 상관없이 식별이 DR보다 나쁘지 않다는 근거가 된다. 논문 Go1 절에 두 형태를 모두 보고한다. 학생 형태에서는 동률이었다(설계 47).
