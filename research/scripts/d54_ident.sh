@@ -14,7 +14,7 @@ for speed in 0.3 0.6; do
     dest="$folder/s${speed/./}"
     if [[ ! -s "$dest/summary.json" ]]; then
         if [[ -e "$dest" ]]; then mv "$dest" "$dest.incomplete$(date +%s)"; fi
-        bash "$root/scripts/d54_go1.sh" collect "$dest" --alpha "$alpha" --speed "$speed" --seed "$seed" --active-seconds 150 \
+        bash "$root/scripts/d54_go1.sh" collect "$dest" --alpha "$alpha" --speed "$speed" --seed "$seed" --active-seconds 150 --steps 40000 \
             > "$folder/collect${speed/./}.log" 2>&1
     fi
 done

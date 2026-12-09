@@ -63,3 +63,5 @@ gpu1, GPU당 Isaac 작업 1개(`d54_slot.sh`가 빈 GPU를 기다린다). 원자
 - **새 스크립트:** `d54_validate.py`(`d36_validate.py`에서 고장 다리의 stiffness만 허용), `d54_collect_log.py`, `d54_go1.sh`(`d36_go1.sh` + 고장), `d54_ident.sh`(`d46_ident.sh` + 다리 격자), `d54_grid.py`, `d54_switch.py`(설계 52 guard의 다리판), `d54_record.py`, `d54_eval.py`, `d54_job.sh`, `d54_slot.sh`, `d54_run.sh`, `d54_report.py`. 교사·학생은 `d53_teacher.sh`, FT는 `d46_job.sh train`을 그대로 쓴다.
 
 ## 실행 기록
+- 2026-12-10 02:07 · driver 시작. 고장 로그 수집에서 로그 36·38·39·41이 "150초 자력 보행에 도달하기 전에 스텝 한도(15,025)를 넘음"으로 실패했다. 미적응 MPPI가 이 고장에서 분당 약 20회 넘어져 리셋 안정화(25스텝)가 쌓였기 때문이다. 실행 오류이며 고장·측정과 무관하다.
+- 02:56 · `d54_ident.sh`의 수집 스텝 한도를 40,000으로 올리고(자력 보행 목표 150초는 그대로) driver를 다시 시작했다. 완료된 로그 37·40은 그대로 쓰고, 불완전한 수집 폴더는 스크립트 규칙대로 이름을 바꿔 보존한다.
