@@ -36,7 +36,8 @@ for i in 0 1 2 3 4; do
 done
 pool 4 "${jobs[@]}" || true
 echo "$(date -Iseconds) finished calibration logs"
-python3 scripts/d55_calibrate.py "$root" | tee stage1.txt
+# The host python has no numpy (execution record 2026-12-10); run the calibration in the simulation image.
+docker run --rm -v "$root:/run" -w /run simdist:latest python scripts/d55_calibrate.py /run | tee stage1.txt
 # Diagnostic: true-fault student on logs 36-41 (runs whatever the stage-1 verdict).
 diag=(); for log in "${LOGS[@]}"; do diag+=("scripts/d55_job.sh eval oracle_student $log"); done
 if ! grep -q "stage 1 PASS" stage1.txt; then
