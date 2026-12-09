@@ -29,7 +29,7 @@ def trips(raw, arm):
             out.append(f"|{log}|기각 (fallback)|—|—|—|")
             continue
         t = np.array(g["trip_tick"])[np.array(g["tripped"], bool)] * 0.02
-        out.append(f"|{log}|{sum(g['decision'])}/{len(g['decision'])}|{int(np.sum(g['tripped']))}/{len(g['tripped'])}|"
+        out.append(f"|{log}|{sum(g['decision'])}/{len(g['decision'])}|{int(np.sum(g['tripped']))}/{len(g['tripped'])}|" +
                    (f"{np.median(t):.1f}|" if len(t) else "—|") + (f"{g['repair_calibration']['kappa']:.4f}|" if "repair_calibration" in g else "—|"))
     return out
 
