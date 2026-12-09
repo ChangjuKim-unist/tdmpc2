@@ -31,6 +31,17 @@ def arm_row(arm, rows):
             f"{m('action_change'):.3f}|{m('torque_abs'):.2f}|{100*m('torque_at_cap'):.1f}|{m('roll_pitch_rate_rms'):.3f}|")
 
 
+def controlled(raw, arms):
+    """Unregistered (execution record): mean first-controlled-episode return; at actual 30% most first episodes end before control."""
+    out = ["", "등록 안 함 · 첫 자력 보행 return (제어 시작 후 첫 에피소드) 과 제어 전 종료 시험 수", "",
+           "|제어기|첫 자력 보행 return|첫 에피소드 return|제어 전에 끝난 첫 에피소드|", "|---|---:|---:|---:|"]
+    for arm in arms:
+        rs = [r for log in LOGS for r in json.loads((raw / "eval" / str(log) / arm / "planner_eval.json").read_text())["rows"]]
+        early = sum(r["first_ticks"] < 30 and abs(r["first_controlled_return"] - r["first_return"]) > 1e-9 for r in rs)
+        out.append(f"|{NAMES[arm]}|{np.mean([r['first_controlled_return'] for r in rs]):.2f}|{np.mean([r['first_return'] for r in rs]):.2f}|{early}/{len(rs)}|")
+    return out
+
+
 def ci(c):
     return ("|" + "|".join(f"{d:+.2f}" for d in c["diff"]) + f"|{c['mean']:+.2f}|[{c['lo']:+.2f}, {c['hi']:+.2f}]|"
             f"{c['falls'][0]} / {c['falls'][1]}|")
@@ -48,7 +59,7 @@ def main():
     head = paired("est30", "dr_student", rows)
     lines = ["# Go1 실제 상한 30% 비교 (설계 49)", "", "## A단계 · 여유 점검 (고정 30% 학생 − DR 학생)", "",
              f"**판정** · {'통과: B단계 진행' if head['passed'] else '미통과: B단계 중단'}.", "", COLS, "|" + "---:|" * 9, ci(head), "",
-             HEAD, SEP] + [arm_row(k, rows) for k in ("est30", "dr_student")]
+             HEAD, SEP] + [arm_row(k, rows) for k in ("est30", "dr_student")] + controlled(a.raw, ("est30", "dr_student"))
     out = dict(stageA=head)
     if (a.raw / "finished.txt").exists():
         rows += load("irg5") + load("irg5_repaired") + load("dr_student_repaired")
@@ -63,7 +74,8 @@ def main():
         retrain = (a.raw / "retrain_jobs.txt").read_text().split("\n")
         lines += ["", "재학습 범위: " + "; ".join(" ".join(j.split()[1:3]) for j in retrain if j.strip()), "",
                   "## B단계 · IRG-v5 − DR 학생 (실제 30%)", "", f"**판정** · {'통과' if main_cmp['passed'] else '미통과'}.", "",
-                  COLS, "|" + "---:|" * 9, ci(main_cmp), "", HEAD, SEP] + [arm_row(k, rows) for k in ("irg5", "dr_student")]
+                  COLS, "|" + "---:|" * 9, ci(main_cmp), "", HEAD, SEP] + [arm_row(k, rows) for k in ("irg5", "dr_student")] + \
+                 controlled(a.raw, ("irg5", "dr_student", "est30"))
         dec = []
         for log in LOGS:
             g = json.loads((a.raw / "eval" / str(log) / "irg5" / "planner_eval.json").read_text())["protocol"]["guard"]
