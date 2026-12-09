@@ -87,6 +87,10 @@ class LegRepairSwitch(LegScore):
     def warm_start(self, rows, directory):
         _, (buf, n) = stream(self, [directory], 50, start_tail=2000)
         if n < 50:
+            # Frequent falls can leave fewer than 50 complete windows in the 2000-tick tail; the registered
+            # quantity is the log's last 50 windows, so search the whole log (identical result when the tail suffices).
+            _, (buf, n) = stream(self, [directory], 50)
+        if n < 50:
             raise ValueError(f"fewer than 50 complete windows in {directory}")
         self.delta[rows] = buf
         return dict(source=str(directory), windows=int(n), initial_sum=float(buf.sum()))
