@@ -21,7 +21,7 @@ def main():
     dr = args.cap == "dr" or args.cap.startswith("dr:")
     # Design 47: "dr:lo,hi" draws the cap from U(lo, hi); plain "dr" keeps design 45's U(0.3, 1.0).
     dr_range = tuple(float(x) for x in args.cap[3:].split(",")) if args.cap.startswith("dr:") else (0.3, 1.0)
-    assert len(dr_range) == 2 and 0.3 <= dr_range[0] < dr_range[1] <= 1.0, dr_range
+    assert len(dr_range) == 2 and 0.1 <= dr_range[0] < dr_range[1] <= 1.0, dr_range  # design 49 allows below 0.3
     cap = 1.0 if dr else float(args.cap)
     wm, wm_step = args.world_model.split(":")
     work = Path("/work")

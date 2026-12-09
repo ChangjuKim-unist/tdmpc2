@@ -12,7 +12,7 @@ import d37_expert
 
 # Design 46 sets D45_RANGE="v,v" to train at one fixed cap with the same code; the default is design 45's range.
 RANGE = tuple(float(x) for x in os.environ.get("D45_RANGE", "0.3,1.0").split(","))
-assert len(RANGE) == 2 and 0.3 <= RANGE[0] <= RANGE[1] <= 1.0, RANGE
+assert len(RANGE) == 2 and 0.1 <= RANGE[0] <= RANGE[1] <= 1.0, RANGE  # design 49: lower edge down to the extended grid (0.1)
 
 
 def check_range(env):
