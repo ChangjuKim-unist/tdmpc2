@@ -56,3 +56,6 @@ gpu1, GPU당 Isaac 작업 1개. GPU 0·1에서 교사 둘, GPU 2·3에서 MPPI �
 - **새 스크립트:** `leg_fault.py`, `d53_legpatch.py`(모든 Isaac 환경에 고장 적용), `d53_expert.py`(설계 37 expert 경로 + 고장), `d53_collect.py`(`d41_collect.py` + 고장), `d53_eval.py`, `d53_stage.sh`·`d53_dagger_job.sh`(`d45_stage.sh`·`d41_job.sh`에서 스크립트 이름과 고장 환경 변수만 바꿈), `d53_teacher.sh`, `d53_job.sh`, `d53_slot.sh`, `d53_run.sh`, `d53_report.py`.
 
 ## 실행 기록
+- 2026-12-10 01:32 · 첫 driver 시작. 교사 두 개가 학습 전에 실패했다(`d53_expert.py`가 `train_rl` import 뒤 sys.argv를 다시 넣어 hydra가 인자를 거부). 고장·설정과 무관한 실행 오류다.
+- 01:34 · `d53_expert.py`를 고치고(설계 37 train과 같은 순서로 import 뒤 바로 학습), 두 번째 driver(`d53_run2.sh`)로 교사를 새 폴더 이름(`teacher_orcv2`, `teacher_drv2`)으로 다시 시작했다. 첫 driver의 MPPI 평가(GPU 2·3)는 그대로 돌게 두고, 첫 driver 프로세스만 멈췄다(docker 컨테이너는 건드리지 않음).
+- 학습 로그에서 고장 적용을 확인했다: 참 고장 교사 128개 환경 모두 FL K_p 배율 0.000, K_d 0.5. DR 교사는 0.001–0.992. MPPI 평가 12개 로봇 모두 FL K_p 0.
