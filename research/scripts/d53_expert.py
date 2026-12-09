@@ -1,6 +1,7 @@
 """Design 53: the design-37 expert pipeline (PPO 240 iterations from the nominal checkpoint, export, record) at the nominal
 torque cap with the one-leg K_p fault of D53_LEG applied in every environment (d53_legpatch)."""
 import argparse
+import json
 import os
 import sys
 from pathlib import Path
@@ -16,11 +17,26 @@ def train():
     argv = ["train_rl.py", "--task", "Go1", "--headless", "--num_envs", "128", "--seed", "1", "--max_iterations", "240",
             "--resume", "True", "--load_run", "2026-10-01_10-38-36", "--checkpoint", "model_4999.pt",
             "--logger", "tensorboard", "agent.save_interval=120"]
+    os.environ["SIMDIST_COND"] = json.dumps({"motor_strength": 1.0})
     sys.argv = list(argv)
-    import train_rl  # starts the Isaac app
+    import train_rl  # starts the Isaac app and leaves only the hydra arguments in sys.argv
     d53_legpatch.install()
-    sys.argv = list(argv)
-    d37_expert.train(1.0)
+    from simdist.rl import conditions
+    original_cfg = conditions.apply_train_cfg
+    original_wrapper = conditions.ConditionEnvWrapper
+
+    def configure(cfg, condition):  # as d37_expert.train(1.0)
+        d37_expert.flat(cfg)
+        original_cfg(cfg, condition)
+
+    def wrap(env, condition):
+        d37_expert.verify_motor(env, 1.0)
+        return original_wrapper(env, condition)
+
+    conditions.apply_train_cfg = configure
+    conditions.ConditionEnvWrapper = wrap
+    train_rl.main()
+    train_rl.simulation_app.close()
 
 
 def record(run, iteration):
