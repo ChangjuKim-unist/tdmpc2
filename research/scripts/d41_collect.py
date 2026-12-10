@@ -14,7 +14,7 @@ from d37_eval import install_start_variation
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("arm", choices=["dagger", "expert"])
-    parser.add_argument("round", type=int, choices=[1, 2])
+    parser.add_argument("round", type=int, choices=range(1, 7))  # design 58 allows rounds 3-6
     parser.add_argument("student")
     parser.add_argument("--cap", default="0.3", help="Torque cap of the labelling simulator (design 43 adds 1.0 and 0.4; design 45 adds dr = per-reset U(0.3, 1.0); design 47 adds dr:lo,hi).")
     parser.add_argument("--world-model", default="d37_final:369920", help="Planner-input model; prior_only never plans with it.")
@@ -69,7 +69,8 @@ def main():
                 return out
             sim.env._reset_idx = reset_with_cap
         assert sim.N == 6 and sim.controller.T == 25 and abs(sim.env.step_dt - 0.02) < 1e-7
-        quota = 1024
+        quota = int(os.environ.get("D58_QUOTA", "1024"))  # design 58: labels per env (default 1024)
+        tick_cap = 8000 * quota // 1024
         count = np.zeros(sim.N, dtype=int)
         features = np.empty((sim.N, quota, sim.student.cfg["in_dim"]), np.float32)
         labels = np.empty((sim.N, quota, sim.student.A), np.float32)
@@ -94,7 +95,7 @@ def main():
             return action
 
         sim.rl_policy = label_and_drive
-        while count.min() < quota and sim.total < 8000:
+        while count.min() < quota and sim.total < tick_cap:
             previous = count.copy()
             sim.step()
             ids = np.flatnonzero(count > previous)

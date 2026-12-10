@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 import pickle
 import shutil
 from pathlib import Path
@@ -60,13 +61,13 @@ def fit(arm, seed, round_no):
     replay = STUDY / "replay"
     x, y, mask = (np.load(replay / (k + ".npy"), mmap_mode="r") for k in ("features", "targets", "masks"))
     name = f"d41_{arm}_{seed}_r{round_no}"
-    parent = "d39_student" if round_no == 1 else f"d41_{arm}_{seed}_r1"
+    parent = "d39_student" if round_no == 1 else f"d41_{arm}_{seed}_r{round_no - 1}"  # design 58: previous round (r1 at round 2)
     prior = StudentPrior(parent)
     model = prior.model
     n = prior.cfg["in_dim"]
     xs, ys, pool = [], [], {}
     for r in range(1, round_no + 1):
-        driver = str(seed) if arm == "dagger" and r == 2 else "shared"
+        driver = str(seed) if arm == "dagger" and r >= 2 else "shared"
         directory = STUDY / "collect" / arm / f"r{r}" / driver
         path = directory / "labels.npz"
         with np.load(path) as data:
@@ -75,8 +76,9 @@ def fit(arm, seed, round_no):
         pool[str(directory.relative_to(STUDY))] = digest(path)
     new_x, new_y = np.concatenate(xs), np.concatenate(ys)
     new_y = (new_y - np.asarray(prior._sc["actions"][0])) / np.asarray(prior._sc["actions"][1])
-    assert len(new_x) == round_no * 6144 and new_x.shape[1] == x.shape[1]
-    steps, half = 1500, 128
+    quota = int(os.environ.get("D58_QUOTA", "1024"))  # design 58: labels per env (default 1024 -> 6144 per round)
+    assert len(new_x) == round_no * 6 * quota and new_x.shape[1] == x.shape[1]
+    steps, half = int(os.environ.get("D58_STEPS", "1500")), 128  # design 58: fit steps per round (default 1500)
     optimizer = nnx.Optimizer(model, optax.adamw(optax.cosine_decay_schedule(1e-4, steps, alpha=0.1), weight_decay=1e-4))
     @nnx.jit
     def train_step(model, optimizer, inputs, target, flags, labels):
@@ -128,7 +130,7 @@ if __name__ == "__main__":
     f = sub.add_parser("fit")
     f.add_argument("arm", choices=["expert", "dagger"])
     f.add_argument("seed", type=int)
-    f.add_argument("round", type=int, choices=[1, 2])
+    f.add_argument("round", type=int, choices=range(1, 7))
     args = p.parse_args()
     if args.job == "prepare":
         prepare(args.dataset)

@@ -19,7 +19,7 @@ case "$kind" in
     collect)
         out="$root/collect/$arm/r$r/$seed"; result=collection.json
         student=d39_student
-        if [[ $r == 2 && $arm == dagger ]]; then student="d41_dagger_${seed}_r1"; fi
+        if [[ $r -ge 2 && $arm == dagger ]]; then student="d41_dagger_${seed}_r$((r - 1))"; fi  # design 58: previous round
         job=(/experiment/d53_collect.py "$arm" "$r" "$student" --cap "$cap" --world-model "${D41_WM:-d37_final:369920}");;
     fit)
         out="$root/fit/$arm/r$r/$seed"; result=training.json
@@ -52,6 +52,7 @@ docker run --rm --init --gpus "device=$gpu" --shm-size=4g \
     -e ACCEPT_EULA=Y -e PRIVACY_CONSENT=Y -e PYTHONUNBUFFERED=1 -e WANDB_MODE=disabled \
     -e PYTHONDONTWRITEBYTECODE=1 -e XLA_PYTHON_CLIENT_PREALLOCATE=false \
     -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=2 -e SIMDIST_RL_DIR=/work/rl -e "D53_LEG=$D53_LEG" -e "D53_SEED=${D53_SEED:-0}" -e "D53_ITERS=${D53_ITERS:-240}" \
+    -e "D58_QUOTA=${D58_QUOTA:-1024}" -e "D58_STEPS=${D58_STEPS:-1500}" \
     -v "$sim:/workspace/simdist:ro" -v "$root/scripts:/experiment:ro" -v "$root:/study:ro" -v "$out:/work" \
     -v "$src/rl:/work/rl:ro" -v "$src/rl_run.txt:/work/rl_run.txt:ro" \
     -v "$src/datasets:/workspace/simdist/datasets:ro" -v "$ckpt:/workspace/simdist/checkpoints:ro" \
