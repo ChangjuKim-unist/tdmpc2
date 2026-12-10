@@ -11,7 +11,7 @@ docker image inspect simdist:latest --format '{{.Id}}' > image-id.txt
 sha256sum scripts/*.py scripts/*.sh > sources.sha256
 src56=/mnt/newssd/cjkim/td/d56/run/teacher_orc
 ret=teacher_orc/dagger
-mkdir -p checkpoints/models checkpoints/students "$ret/scripts" "$ret/checkpoints/students"
+mkdir -p checkpoints/models checkpoints/students "$ret/scripts" "$ret/checkpoints/students" "$ret/checkpoints/models"  # models: mount point inside the read-only checkpoints mount
 dfiles=(d41_collect.py d41_train.py d53_dagger_job.sh d53_collect.py d53_legpatch.py leg_fault.py d37_eval.py)
 cp -n "${dfiles[@]/#/scripts/}" "$ret/scripts/"
 for f in "${dfiles[@]}"; do cmp "scripts/$f" "$ret/scripts/$f"; done

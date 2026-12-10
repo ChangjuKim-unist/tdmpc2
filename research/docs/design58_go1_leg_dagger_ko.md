@@ -92,7 +92,7 @@ gpu1, GPU당 Isaac 작업 1개(`d54_slot.sh`). 원자료는 `/mnt/newssd/cjkim/t
 
 ## 실행 기록
 
-(실행 후 적는다.)
+- 2026-12-10 17:04 · driver 시작 직후 공용 단계가 실패했다(docker가 읽기 전용 `dagger/checkpoints` 안에 `models` 마운트 지점을 만들지 못함). 설계 53에서는 stage 스크립트가 이 폴더를 만들어 두었다. `d58_run.sh`에 폴더 생성을 더하고 다시 시작했다. 설정과 기준은 그대로다.
 
 ## 결과
 
