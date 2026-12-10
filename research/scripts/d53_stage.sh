@@ -2,6 +2,7 @@
 # Design 53: one stage of the one-leg-fault expert -> BC student pipeline (fault from D53_LEG, d53_legpatch).
 set -euo pipefail
 gpu=$1; stage=$2
+last=$((4998 + ${D53_ITERS:-240}))  # last PPO iteration (D53_ITERS iterations from model_4999; default 240 -> 5238)
 root=$(cd "$(dirname "$0")/.." && pwd)
 arm="$root/dr"
 ckpt="$root/dagger/checkpoints"
@@ -22,7 +23,7 @@ run() {
         --security-opt "seccomp=$HOME/simdist-docker/seccomp-clone3.json" \
         -e ACCEPT_EULA=Y -e PRIVACY_CONSENT=Y -e PYTHONUNBUFFERED=1 -e WANDB_MODE=disabled \
         -e PYTHONDONTWRITEBYTECODE=1 -e XLA_PYTHON_CLIENT_PREALLOCATE=false \
-        -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=2 -e SIMDIST_RL_DIR=/work/rl -e "D53_LEG=$D53_LEG" -e "D53_SEED=${D53_SEED:-0}" \
+        -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=2 -e SIMDIST_RL_DIR=/work/rl -e "D53_LEG=$D53_LEG" -e "D53_SEED=${D53_SEED:-0}" -e "D53_ITERS=${D53_ITERS:-240}" \
         -v "$sim:/workspace/simdist:ro" -v "$root/scripts:/experiment:ro" -v "$arm:/work" \
         -v "/mnt/newssd/cjkim/simdist/rl/$paper:/work/rl/$paper:ro" -v "$arm/datasets:/workspace/simdist/datasets" \
         -v "$arm/models:/workspace/simdist/checkpoints/models" -v "$sim/checkpoints/models/go1_paper:/workspace/simdist/checkpoints/models/go1_paper:ro" \
@@ -32,14 +33,14 @@ log="$arm/$stage.$(date +%s).log"
 case "$stage" in
     train)
         run -w /work simdist:latest python /experiment/d53_expert.py train > "$log" 2>&1
-        model=$(find "$arm/rl" -mindepth 2 -maxdepth 2 -name model_5238.pt | sort | tail -1)
+        model=$(find "$arm/rl" -mindepth 2 -maxdepth 2 -name model_$last.pt | sort | tail -1)
         test -s "$model"
         basename "$(dirname "$model")" > "$arm/rl_run.txt";;
     export)
         run -w /work simdist:latest python /experiment/d53_expert.py export --run "$(cat "$arm/rl_run.txt")" > "$log" 2>&1
-        test -s "$arm/rl/$(cat "$arm/rl_run.txt")/policies/policy_5238.pt";;
+        test -s "$arm/rl/$(cat "$arm/rl_run.txt")/policies/policy_$last.pt";;
     record)
-        run -w /work simdist:latest python /experiment/d53_expert.py record --run "$(cat "$arm/rl_run.txt")" --iteration 5238 > "$log" 2>&1
+        run -w /work simdist:latest python /experiment/d53_expert.py record --run "$(cat "$arm/rl_run.txt")" --iteration $last > "$log" 2>&1
         raw=$(find "$arm/datasets/sim" -name raw_data.hdf5 | sort | tail -1)
         test -s "$raw"
         basename "$(dirname "$raw")" > "$arm/dataset.txt";;

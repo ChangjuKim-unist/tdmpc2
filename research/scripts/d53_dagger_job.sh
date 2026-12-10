@@ -51,7 +51,7 @@ docker run --rm --init --gpus "device=$gpu" --shm-size=4g \
     --security-opt "seccomp=$HOME/simdist-docker/seccomp-clone3.json" \
     -e ACCEPT_EULA=Y -e PRIVACY_CONSENT=Y -e PYTHONUNBUFFERED=1 -e WANDB_MODE=disabled \
     -e PYTHONDONTWRITEBYTECODE=1 -e XLA_PYTHON_CLIENT_PREALLOCATE=false \
-    -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=2 -e SIMDIST_RL_DIR=/work/rl -e "D53_LEG=$D53_LEG" -e "D53_SEED=${D53_SEED:-0}" \
+    -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=2 -e SIMDIST_RL_DIR=/work/rl -e "D53_LEG=$D53_LEG" -e "D53_SEED=${D53_SEED:-0}" -e "D53_ITERS=${D53_ITERS:-240}" \
     -v "$sim:/workspace/simdist:ro" -v "$root/scripts:/experiment:ro" -v "$root:/study:ro" -v "$out:/work" \
     -v "$src/rl:/work/rl:ro" -v "$src/rl_run.txt:/work/rl_run.txt:ro" \
     -v "$src/datasets:/workspace/simdist/datasets:ro" -v "$ckpt:/workspace/simdist/checkpoints:ro" \

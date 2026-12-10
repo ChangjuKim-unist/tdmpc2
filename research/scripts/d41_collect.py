@@ -1,6 +1,7 @@
 """Label expert- and student-visited Go1 states at the identified torque cap."""
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -38,7 +39,7 @@ def main():
     overrides = [f"model.checkpoint={wm}", f"model.step={wm_step}", "sim.terrain=plane",
                  f"sim.motor_strength={cap}", f"sim.seed={seed}", "sim.episode_length_s=20",
                  "batch.speeds=[0.3,0.6]", f"batch.seeds={seeds}", f"policy.rl_run={expert_run}",
-                 "policy.iteration=5238", "policy.use_as=act", "control.prior_only=true",
+                 f"policy.iteration={4998 + int(os.environ.get('D53_ITERS', '240'))}", "policy.use_as=act", "control.prior_only=true",
                  f"prior.student={args.student}"]
     with initialize_config_dir(config_dir=paths.get_config_dir(), version_base=None):
         cfg = compose(config_name="simulate_batch", overrides=overrides)
@@ -104,7 +105,7 @@ def main():
             np.savez(f, features=features, labels=labels, driven=driven, ticks=ticks)
         (work / "labels.partial").replace(work / "labels.npz")
         result = dict(arm=args.arm, round=args.round, student=args.student, expert=expert_run,
-                      iteration=5238, cap=args.cap, world_model=args.world_model, dr_caps=caps_seen, physics_seed=seed, initial=initial.tolist(),
+                      iteration=4998 + int(os.environ.get('D53_ITERS', '240')), cap=args.cap, world_model=args.world_model, dr_caps=caps_seen, physics_seed=seed, initial=initial.tolist(),
                       reset_variation=variation, pairs=sim.pairs, count=count.tolist(),
                       total_ticks=sim.total, falls=sim.num_falls.tolist(),
                       teacher_driver_rmse=float(np.sqrt(np.mean((labels - driven)**2))))

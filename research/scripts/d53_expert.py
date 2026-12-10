@@ -14,7 +14,7 @@ import d53_legpatch
 
 def train():
     assert os.environ.get("D53_LEG")
-    argv = ["train_rl.py", "--task", "Go1", "--headless", "--num_envs", "128", "--seed", "1", "--max_iterations", "240",
+    argv = ["train_rl.py", "--task", "Go1", "--headless", "--num_envs", "128", "--seed", "1", "--max_iterations", os.environ.get("D53_ITERS", "240"),
             "--resume", "True", "--load_run", "2026-10-01_10-38-36", "--checkpoint", "model_4999.pt",
             "--logger", "tensorboard", "agent.save_interval=120"]
     os.environ["SIMDIST_COND"] = json.dumps({"motor_strength": 1.0})
