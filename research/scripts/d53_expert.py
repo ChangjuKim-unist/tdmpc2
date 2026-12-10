@@ -12,6 +12,14 @@ import d37_expert
 import d53_legpatch
 
 
+def task_matched(cfg):
+    """Design 61 option (D61_TASK=1): the evaluation's straight feedback command in training and recording; off by default."""
+    if os.environ.get("D61_TASK", "0") == "1":
+        import d61_task
+        d61_task.apply(cfg)
+    return cfg
+
+
 def train():
     assert os.environ.get("D53_LEG")
     argv = ["train_rl.py", "--task", "Go1", "--headless", "--num_envs", "128", "--seed", "1", "--max_iterations", os.environ.get("D53_ITERS", "240"),
@@ -28,6 +36,7 @@ def train():
     def configure(cfg, condition):  # as d37_expert.train(1.0)
         d37_expert.flat(cfg)
         original_cfg(cfg, condition)
+        task_matched(cfg)
 
     def wrap(env, condition):
         d37_expert.verify_motor(env, 1.0)
@@ -53,7 +62,7 @@ def record(run, iteration):
     def configure(system):
         cfg = d37_expert.flat(original(system))
         conditions.apply_train_cfg(cfg, {"motor_strength": 1.0})
-        return cfg
+        return task_matched(cfg)
 
     data_recorder.get_record_env_cfg = configure
     with initialize_config_dir(config_dir=paths.get_config_dir(), version_base=None):
