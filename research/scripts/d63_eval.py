@@ -19,6 +19,7 @@ else:
     import d62_eval as source  # noqa: E402  (patches d54_eval: plan, configure, ARMS)
     import d54_eval as base
 ARMS = ("d63_irg", "d63_keep", "d63_dr")
+_plan, _configure = source.plan, source.configure  # kept before base is patched (for the cap, source is base)
 
 
 def plan(arm, log):
@@ -26,12 +27,12 @@ def plan(arm, log):
     if arm == "d63_dr":
         if FAULT == "cap":
             return False, f"d43_dr_{base.SEED[log]}", None
-        return source.plan("dr_student", log)
-    return source.plan("irg7" if FAULT == "cap" else "irg7c", log)
+        return _plan("dr_student", log)
+    return _plan("irg7" if FAULT == "cap" else "irg7c", log)
 
 
 def configure(arm, log, *planned):
-    inner0 = source.configure(arm, log, *planned)
+    inner0 = _configure(arm, log, *planned)
     keep = arm == "d63_keep"
 
     def inner(batch, cfg):
