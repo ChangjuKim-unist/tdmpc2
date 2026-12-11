@@ -29,6 +29,9 @@ def train():
     sys.argv = list(argv)
     import train_rl  # starts the Isaac app and leaves only the hydra arguments in sys.argv
     d53_legpatch.install()
+    if os.environ.get("D62_HOLD", "0") == "1":  # design 62 option: the evaluation's 25-step zero-action hold after resets (training only)
+        import d62_hold
+        d62_hold.install()
     from simdist.rl import conditions
     original_cfg = conditions.apply_train_cfg
     original_wrapper = conditions.ConditionEnvWrapper

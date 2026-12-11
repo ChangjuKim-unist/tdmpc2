@@ -23,7 +23,7 @@ run() {
         --security-opt "seccomp=$HOME/simdist-docker/seccomp-clone3.json" \
         -e ACCEPT_EULA=Y -e PRIVACY_CONSENT=Y -e PYTHONUNBUFFERED=1 -e WANDB_MODE=disabled \
         -e PYTHONDONTWRITEBYTECODE=1 -e XLA_PYTHON_CLIENT_PREALLOCATE=false \
-        -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=2 -e SIMDIST_RL_DIR=/work/rl -e "D53_LEG=$D53_LEG" -e "D53_SEED=${D53_SEED:-0}" -e "D53_ITERS=${D53_ITERS:-240}" -e "D61_TASK=${D61_TASK:-0}" \
+        -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=2 -e SIMDIST_RL_DIR=/work/rl -e "D53_LEG=$D53_LEG" -e "D53_SEED=${D53_SEED:-0}" -e "D53_ITERS=${D53_ITERS:-240}" -e "D61_TASK=${D61_TASK:-0}" -e "D62_HOLD=${D62_HOLD:-0}" \
         -v "$sim:/workspace/simdist:ro" -v "$root/scripts:/experiment:ro" -v "$arm:/work" \
         -v "/mnt/newssd/cjkim/simdist/rl/$paper:/work/rl/$paper:ro" -v "$arm/datasets:/workspace/simdist/datasets" \
         -v "$arm/models:/workspace/simdist/checkpoints/models" -v "$sim/checkpoints/models/go1_paper:/workspace/simdist/checkpoints/models/go1_paper:ro" \
