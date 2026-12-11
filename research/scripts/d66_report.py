@@ -10,7 +10,7 @@ import numpy as np
 import d49_report
 import d53_report
 
-FAULTS = {"cap": ((24, 25, 26, 27, 28, 29), "토크 상한 30%", "irg7", "d43_dr"), "leg": ((36, 37, 38, 39, 40, 41), "FL K_p = 0", "irg7c", "dr_student")}
+FAULTS = {"cap": ((24, 25, 26, 27, 28, 29), "토크 상한 30%", "irg7", "d43_dr"), "leg": ((36, 37, 38, 39, 40, 41), "FL K_p = 0", "d65_irg", "dr_student")}  # leg reference: design 65 IRG (new kappa), as registered
 COMP = ("d66_ft", "d66_fallback", "d66_dr")
 NAMES = {"d66_irg": "IRG", "d66_ft": "FT", "d66_fallback": "consensus fallback", "d66_dr": "DR 학생",
          "ref_irg": "IRG (교란 없음)", "ref_dr": "DR 학생 (교란 없음)"}
