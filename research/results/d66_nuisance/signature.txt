@@ -1,0 +1,8 @@
+cap cap30_6511 -> ALL0.2 d 0.0653 d_nominal 0.1378
+cap cap30_6512 -> ALL0.2 d 0.0579 d_nominal 0.1376
+cap cap30_6513 -> ALL0.2 d 0.0565 d_nominal 0.1348
+nominal nominal_6501 -> ALL0.75 d 0.0394 d_nominal 0.0634
+nominal nominal_6502 -> ALL0.75 d 0.0409 d_nominal 0.0634
+nominal nominal_6503 -> ALL0.75 d 0.0403 d_nominal 0.0668
+nominal nominal_6504 -> ALL0.75 d 0.0394 d_nominal 0.0657
+A'1 no false fault: False; A'2 leg found: False (0/3); templates {'FL0.0': 8, 'FL0.25': 2, 'FL0.5': 2, 'FL0.75': 2, 'nominal': 4, 'ALL0.2': 2, 'ALL0.35': 8, 'ALL0.5': 2, 'ALL0.75': 2}

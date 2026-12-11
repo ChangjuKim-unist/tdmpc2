@@ -1,0 +1,269 @@
+{
+  "identification": {
+    "rows": [
+      {
+        "name": "cap30_6511",
+        "alpha": 0.3,
+        "fault": "ALL:1.0",
+        "nuisance": "friction=0.5,add_mass=1.5,delay=1",
+        "seed": 6511,
+        "cap_accepted": true,
+        "cap_heldout_ratio": 0.8761022562510348,
+        "cap_estimate": 0.38,
+        "kp_family": "ALL",
+        "kp_accepted": true,
+        "kp_heldout_ratio": 0.9453919018533482,
+        "kp_estimate": 0.2
+      },
+      {
+        "name": "cap30_6512",
+        "alpha": 0.3,
+        "fault": "ALL:1.0",
+        "nuisance": "friction=0.5,add_mass=1.5,delay=1",
+        "seed": 6512,
+        "cap_accepted": true,
+        "cap_heldout_ratio": 0.8780764527973012,
+        "cap_estimate": 0.38,
+        "kp_family": "ALL",
+        "kp_accepted": true,
+        "kp_heldout_ratio": 0.947420724252413,
+        "kp_estimate": 0.2
+      },
+      {
+        "name": "cap30_6513",
+        "alpha": 0.3,
+        "fault": "ALL:1.0",
+        "nuisance": "friction=0.5,add_mass=1.5,delay=1",
+        "seed": 6513,
+        "cap_accepted": true,
+        "cap_heldout_ratio": 0.9091171598704869,
+        "cap_estimate": 0.41,
+        "kp_family": "ALL",
+        "kp_accepted": true,
+        "kp_heldout_ratio": 0.9632972617435995,
+        "kp_estimate": 0.2
+      },
+      {
+        "name": "nominal_6501",
+        "alpha": 1.0,
+        "fault": "ALL:1.0",
+        "nuisance": "friction=0.5,add_mass=1.5,delay=1",
+        "seed": 6501,
+        "cap_accepted": false,
+        "cap_heldout_ratio": 1.0,
+        "cap_estimate": 0.59,
+        "kp_family": "RR",
+        "kp_accepted": true,
+        "kp_heldout_ratio": 0.9637040893605843,
+        "kp_estimate": 0.0
+      },
+      {
+        "name": "nominal_6502",
+        "alpha": 1.0,
+        "fault": "ALL:1.0",
+        "nuisance": "friction=0.5,add_mass=1.5,delay=1",
+        "seed": 6502,
+        "cap_accepted": false,
+        "cap_heldout_ratio": 1.0,
+        "cap_estimate": 0.59,
+        "kp_family": "RR",
+        "kp_accepted": true,
+        "kp_heldout_ratio": 0.9675087363065448,
+        "kp_estimate": 0.0
+      },
+      {
+        "name": "nominal_6503",
+        "alpha": 1.0,
+        "fault": "ALL:1.0",
+        "nuisance": "friction=0.5,add_mass=1.5,delay=1",
+        "seed": 6503,
+        "cap_accepted": false,
+        "cap_heldout_ratio": 1.0,
+        "cap_estimate": 0.59,
+        "kp_family": "RR",
+        "kp_accepted": true,
+        "kp_heldout_ratio": 0.9677260769746313,
+        "kp_estimate": 0.0
+      },
+      {
+        "name": "nominal_6504",
+        "alpha": 1.0,
+        "fault": "ALL:1.0",
+        "nuisance": "friction=0.5,add_mass=1.5,delay=1",
+        "seed": 6504,
+        "cap_accepted": false,
+        "cap_heldout_ratio": 1.0,
+        "cap_estimate": 0.59,
+        "kp_family": "RR",
+        "kp_accepted": true,
+        "kp_heldout_ratio": 0.9658529235539448,
+        "kp_estimate": 0.0
+      }
+    ],
+    "A1_no_false_fault": false,
+    "A2_fault_found": false,
+    "cap_ok": 2,
+    "leg_ok": 0
+  },
+  "cap": {
+    "comparisons": {
+      "d66_ft": {
+        "diff": [
+          3.5716714285432163,
+          5.089559818279743,
+          4.493235566839265,
+          2.5937266257751617,
+          3.3092979354295644,
+          4.589490448529735
+        ],
+        "mean": 3.941163637232781,
+        "lo": 2.957225828535873,
+        "hi": 4.925101445929689,
+        "falls": [
+          196,
+          184
+        ],
+        "passed": false
+      },
+      "d66_fallback": {
+        "diff": [
+          2.569488143121892,
+          4.652733444788471,
+          2.0650006126502376,
+          2.27242693015675,
+          2.216328184066318,
+          3.5921077171539464
+        ],
+        "mean": 2.894680838656269,
+        "lo": 1.822538766515105,
+        "hi": 3.966822910797433,
+        "falls": [
+          196,
+          274
+        ],
+        "passed": true
+      },
+      "d66_dr": {
+        "diff": [
+          2.564277789552714,
+          1.690134111109728,
+          1.3203356194476328,
+          2.0864242982315773,
+          1.0255190234402107,
+          1.207494405226991
+        ],
+        "mean": 1.6490308745014755,
+        "lo": 1.0330799518749503,
+        "hi": 2.2649817971280006,
+        "falls": [
+          196,
+          324
+        ],
+        "passed": true
+      }
+    },
+    "falls": {
+      "d66_fallback": 274,
+      "d66_irg": 196,
+      "ref_dr": 315,
+      "d66_dr": 324,
+      "d66_ft": 184,
+      "ref_irg": 29
+    },
+    "nuisance_effect": {
+      "diff": [
+        -30.14668555505591,
+        -21.771501226804187,
+        -28.25572490829486,
+        -25.33547765424252,
+        -22.4960994596532,
+        -24.309490312048034
+      ],
+      "mean": -25.38582985268312,
+      "lo": -28.8179097825741,
+      "hi": -21.953749922792138
+    },
+    "passed": false
+  },
+  "leg": {
+    "comparisons": {
+      "d66_ft": {
+        "diff": [
+          22.60666091336801,
+          16.810692744015494,
+          4.59950890192537,
+          27.717419138723017,
+          32.14174538452805,
+          34.58154999497916
+        ],
+        "mean": 23.076262846256515,
+        "lo": 11.418813681811441,
+        "hi": 34.73371201070159,
+        "falls": [
+          154,
+          721
+        ],
+        "passed": true
+      },
+      "d66_fallback": {
+        "diff": [
+          22.383736742817142,
+          16.04794363936283,
+          3.938537868041446,
+          27.767955970576015,
+          31.885850936909417,
+          35.73134230881502
+        ],
+        "mean": 22.95922791108698,
+        "lo": 10.75840583256167,
+        "hi": 35.16004998961229,
+        "falls": [
+          154,
+          677
+        ],
+        "passed": true
+      },
+      "d66_dr": {
+        "diff": [
+          21.893261015280284,
+          15.356185047005662,
+          2.714435300446894,
+          25.272814822210115,
+          31.391730236254414,
+          33.800114839347465
+        ],
+        "mean": 21.738090210090807,
+        "lo": 9.73738220705166,
+        "hi": 33.738798213129954,
+        "falls": [
+          154,
+          1081
+        ],
+        "passed": true
+      }
+    },
+    "falls": {
+      "d66_fallback": 677,
+      "d66_irg": 154,
+      "ref_dr": 579,
+      "d66_dr": 1081,
+      "d66_ft": 721,
+      "ref_irg": 116
+    },
+    "nuisance_effect": {
+      "diff": [
+        -9.518717808109006,
+        -16.53202246062453,
+        -14.112837698907395,
+        -5.801454001189693,
+        -1.7390637732188843,
+        5.376663621665404
+      ],
+      "mean": -7.054572020064019,
+      "lo": -15.581240311015218,
+      "hi": 1.4720962708871808
+    },
+    "passed": true
+  },
+  "passed": false
+}

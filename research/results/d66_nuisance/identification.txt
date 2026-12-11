@@ -1,0 +1,8 @@
+cap cap30_6511 cap acc True ratio 0.8761 est 0.38 | kp ALL acc True ratio 0.9454 est 0.20
+cap cap30_6512 cap acc True ratio 0.8781 est 0.38 | kp ALL acc True ratio 0.9474 est 0.20
+cap cap30_6513 cap acc True ratio 0.9091 est 0.41 | kp ALL acc True ratio 0.9633 est 0.20
+nominal nominal_6501 cap acc False ratio 1.0000 est 0.59 | kp RR acc True ratio 0.9637 est 0.00
+nominal nominal_6502 cap acc False ratio 1.0000 est 0.59 | kp RR acc True ratio 0.9675 est 0.00
+nominal nominal_6503 cap acc False ratio 1.0000 est 0.59 | kp RR acc True ratio 0.9677 est 0.00
+nominal nominal_6504 cap acc False ratio 1.0000 est 0.59 | kp RR acc True ratio 0.9659 est 0.00
+A1 no false fault: False; A2 fault found: False (cap 2/3, leg 0/3)
