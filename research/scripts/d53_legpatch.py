@@ -4,6 +4,10 @@ D53_LEG selects the fault (unset = no change):
   "FL:0"           fixed: leg FL at K_p = 25 * 0 (K_d fixed), all environments, re-applied after every reset
   "dr"             per reset: one leg drawn uniformly from FR, FL, RR, RL, its K_p scale from U(0, 1)
   "dr:FL:0,0.05"   per reset: leg FL, K_p scale from U(0, 0.05) (narrow, around an identified value)
+  "ALL:0.35"       design 64: fixed uniform gain loss, every joint at K_p = 25 * 0.35
+  "dr:ALL:0.3,0.4" design 64: per reset, every joint at one K_p scale drawn from U(0.3, 0.4)
+  "drmix"          design 64: the abstract's gain randomization; per reset with probability 1/2 every joint at U(0.2, 1),
+                   otherwise one leg drawn from FR, FL, RR, RL at U(0, 1)
 D53_SEED seeds the per-reset draws. Call install() after the Isaac app has started and before the env is built."""
 import os
 
@@ -14,16 +18,21 @@ import leg_fault
 LOG = []
 
 
+MIX_ALL = (0.2, 1.0)
+
+
 def parse(spec):
+    if spec == "drmix":
+        return "mix", leg_fault.LEGS, (0.0, 1.0)
     if spec.startswith("dr"):
         parts = spec.split(":")
         if len(parts) == 1:
             return "dr", leg_fault.LEGS, (0.0, 1.0)
         lo, hi = (float(x) for x in parts[2].split(","))
-        assert parts[1] in leg_fault.LEGS and 0.0 <= lo <= hi <= 1.0, spec
+        assert parts[1] in leg_fault.LEGS + ("ALL",) and 0.0 <= lo <= hi <= 1.0, spec
         return "dr", (parts[1],), (lo, hi)
     leg, k = spec.split(":")
-    assert leg in leg_fault.LEGS and 0.0 <= float(k) <= 1.0, spec
+    assert leg in leg_fault.LEGS + ("ALL",) and 0.0 <= float(k) <= 1.0, spec
     return "fixed", (leg,), (float(k), float(k))
 
 
@@ -40,6 +49,18 @@ def attach(env, spec, seed):
         if len(rows) == 0:
             return
         act.stiffness[torch.as_tensor(rows, device=act.stiffness.device)] = leg_fault.KP
+        if mode == "mix":  # design 64: all joints U(0.2, 1) or one leg U(0, 1), each with probability 1/2
+            uniform = gen.random(len(rows)) < 0.5
+            which = gen.integers(len(legs), size=len(rows))
+            ks = np.where(uniform, gen.uniform(*MIX_ALL, size=len(rows)), gen.uniform(lo, hi, size=len(rows)))
+            if uniform.any():
+                leg_fault.set_leg_kp(act, "ALL", ks[uniform], rows[uniform])
+            for j, leg in enumerate(legs):
+                sel = ~uniform & (which == j)
+                if sel.any():
+                    leg_fault.set_leg_kp(act, leg, ks[sel], rows[sel])
+            LOG.extend(zip(np.where(uniform, "ALL", np.array(legs)[which]).tolist(), ks.tolist()))
+            return
         which = gen.integers(len(legs), size=len(rows)) if len(legs) > 1 else np.zeros(len(rows), int)
         ks = gen.uniform(lo, hi, size=len(rows)) if hi > lo else np.full(len(rows), lo)
         for j, leg in enumerate(legs):
