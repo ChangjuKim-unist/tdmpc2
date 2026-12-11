@@ -17,8 +17,10 @@ def main():
     assert d53_legpatch.install()
     assert d66_nuisance.install(simulate_batch)
     import d36_validate
-    import d54_validate
-    d36_validate.validate = d54_validate.validate
+    import os
+    import d66_validate
+    os.environ["D66_DELAY"] = str(d66_nuisance.parse(os.environ.get("D66_NUISANCE")).get("act_delay_steps", 0))
+    d36_validate.validate = d66_validate.validate
     sys.argv = argv
     import d36_collect
     d36_collect.run(d36_collect.parse_args())
