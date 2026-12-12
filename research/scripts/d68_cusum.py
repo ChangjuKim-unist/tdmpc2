@@ -47,6 +47,15 @@ def first_crossing(x, drift, h):
 def calibrate(guard, directories, scores):
     fault_dirs = [Path(d) for d in directories]
     free_dirs = [FREE / d.name for d in fault_dirs]
+    if not all((d / "observations.npz").exists() for d in free_dirs):
+        # leg records are named SPEED_SEED and the fault-free records use other seeds (7600+log vs 7500+log): use the
+        # same number of fault-free records per speed, in seed order
+        free_dirs = []
+        for prefix in sorted({d.name.split("_")[0] for d in fault_dirs}):
+            n = sum(d.name.split("_")[0] == prefix for d in fault_dirs)
+            found = sorted(FREE.glob(f"{prefix}_*"))
+            assert len(found) == n, (prefix, found)
+            free_dirs += found
     missing = [str(d) for d in free_dirs if not (d / "observations.npz").exists()]
     assert not missing, missing
     fault = [np.asarray(scores(guard, d), np.float64) for d in fault_dirs]
