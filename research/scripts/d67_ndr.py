@@ -143,6 +143,9 @@ class BatchNDR:
         self.flag[ids] = d
         if self.prev is not None:
             self.prev[t_ids.to(self.prev.device)] = 0.0
+        if self.draws:
+            print(f"D67 NDR reset draw: robots {ids.tolist()} friction {np.round(f, 3).tolist() if f is not None else None} "
+                  f"mass {np.round(m, 3).tolist() if m is not None else None} delayed {d.astype(int).tolist()}", flush=True)
         self.draws.append(dict(n=k, fric=None if f is None else [float(f.min()), float(f.max())],
                                mass=None if m is None else [float(m.min()), float(m.max())], delayed=int(d.sum())))
 
