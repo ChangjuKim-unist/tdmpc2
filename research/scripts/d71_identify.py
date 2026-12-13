@@ -2,7 +2,8 @@
 
 Joint model: per joint and gait-phase bin (4 bins over the leg's clock), v[t+1] = w . [tau_applied, q, v, 1], fitted by least
 squares on simulation calibration logs without nuisance using the true applied torque of their known condition
-(design 46/49 torque-cap calibration cal_CCC_*, design 55 FL K_p calib_FLKKK_*, design 64 all-joint K_p calib_ALLKKK_*).
+(design 55 FL K_p calib_FLKKK_*, design 64 all-joint K_p calib_ALLKKK_*; the design-49 cal_* folders hold no observations,
+so the torque cap enters only through the physical hypothesis, as in the pilot).
 Hypotheses (d71_pilot.hypotheses): none; cap 0.30..0.90 (0.05 steps); K_p 0, 0.25, 0.5, 0.75 on one leg (FR, FL, RR, RL);
 K_p 0.2, 0.35, 0.5, 0.75 on all joints. tau = clip(k_j 25 (0.25 a - q) - 0.5 v, +-23.7 c).
 Scored ticks: t inside an episode with at least 3 consecutive non-settling ticks ending at t and t+1 in the same episode
