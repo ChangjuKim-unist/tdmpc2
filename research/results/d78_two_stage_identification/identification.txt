@@ -1,0 +1,86 @@
+A all45_0_8551     ALL0.20  ticks   150 | coarse ALL0.35 fine ALL0.35 [0.3, 0.45] err -0.10000000000000003
+A all45_0_8552     ALL0.20  ticks   150 | coarse ALL0.35 fine ALL0.35 [0.3, 0.45] err -0.10000000000000003
+A all45_0_8553     ALL0.20  ticks   150 | coarse ALL0.35 fine ALL0.40 [0.35, 0.45] err -0.04999999999999999
+A all45_n_8451     ALL0.20  ticks   150 | coarse ALL0.35 fine ALL0.40 [0.3, 0.45] err -0.04999999999999999
+A all45_n_8452     ALL0.20  ticks   150 | coarse ALL0.35 fine ALL0.35 [0.3, 0.4] err -0.10000000000000003
+A all45_n_8453     ALL0.35  ticks   150 | coarse ALL0.35 fine ALL0.35 [0.3, 0.45] err -0.10000000000000003
+A cap37_0_8511     cap0.30  ticks   250 | coarse cap0.30 fine cap0.25 [0.22, 0.29] err -0.12
+A cap37_0_8512     cap0.30  ticks   150 | coarse cap0.30 fine cap0.26 [0.23975000000000002, 0.29] err -0.10999999999999999
+A cap37_0_8513     cap0.30  ticks   150 | coarse cap0.30 fine cap0.25 [0.21, 0.29] err -0.12
+A cap37_n_8411     cap0.30  ticks   150 | coarse cap0.40 fine cap0.41 [0.36975, 0.45024999999999976] err 0.03999999999999998
+A cap37_n_8412     cap0.30  ticks   150 | coarse cap0.40 fine cap0.38 [0.31, 0.45] err 0.010000000000000009
+A cap37_n_8413     cap0.30  ticks   150 | coarse cap0.30 fine cap0.30 [0.2, 0.4] err -0.07
+A cap43_0_8521     cap0.30  ticks   150 | coarse cap0.30 fine cap0.31 [0.28, 0.34] err -0.12
+A cap43_0_8522     cap0.30  ticks   150 | coarse cap0.35 fine cap0.33 [0.28975, 0.38024999999999975] err -0.09999999999999998
+A cap43_0_8523     cap0.30  ticks   150 | coarse cap0.30 fine cap0.30 [0.27, 0.33] err -0.13
+A cap43_n_8421     cap0.40  ticks   150 | coarse cap0.45 fine cap0.44 [0.4, 0.48024999999999973] err 0.010000000000000009
+A cap43_n_8422     cap0.35  ticks   150 | coarse cap0.45 fine cap0.44 [0.39, 0.5002499999999998] err 0.010000000000000009
+A cap43_n_8423     cap0.45  ticks   150 | coarse cap0.50 fine cap0.48 [0.44, 0.52] err 0.04999999999999999
+A legFL15_0_8531   FL0.00   ticks   150 | coarse FL0.00 fine FL0.00 [0.0, 0.0] err -0.15
+A legFL15_0_8532   FL0.00   ticks   150 | coarse FL0.00 fine FL0.00 [0.0, 0.0] err -0.15
+A legFL15_0_8533   FL0.00   ticks   150 | coarse FL0.00 fine FL0.00 [0.0, 0.0] err -0.15
+A legFL15_n_8431   FL0.00   ticks   150 | coarse FL0.00 fine FL0.00 [0.0, 0.0] err -0.15
+A legFL15_n_8432   FL0.00   ticks   150 | coarse FL0.00 fine FL0.00 [0.0, 0.0] err -0.15
+A legFL15_n_8433   FL0.00   ticks   150 | coarse FL0.00 fine FL0.00 [0.0, 0.0] err -0.15
+A legRR35_0_8541   RR0.25   ticks   150 | coarse RR0.25 fine RR0.25 [0.2, 0.25] err -0.09999999999999998
+A legRR35_0_8542   RR0.25   ticks   150 | coarse RR0.25 fine RR0.20 [0.15, 0.25] err -0.14999999999999997
+A legRR35_0_8543   RR0.25   ticks   150 | coarse RR0.25 fine RR0.25 [0.2, 0.3] err -0.09999999999999998
+A legRR35_n_8441   RR0.25   ticks   150 | coarse RR0.25 fine RR0.25 [0.2, 0.3] err -0.09999999999999998
+A legRR35_n_8442   RR0.00   ticks   150 | coarse RR0.25 fine RR0.20 [0.2, 0.25] err -0.14999999999999997
+A legRR35_n_8443   RR0.25   ticks   150 | coarse RR0.25 fine RR0.25 [0.2, 0.3] err -0.09999999999999998
+A nominal_0_8501   none     ticks   250 | coarse None fine None [None, None] err None
+A nominal_0_8502   none     ticks   250 | coarse None fine None [None, None] err None
+A nominal_0_8503   none     ticks   250 | coarse None fine None [None, None] err None
+A nominal_n_8401   none     ticks   250 | coarse None fine None [None, None] err None
+A nominal_n_8402   none     ticks   250 | coarse None fine None [None, None] err None
+A nominal_n_8403   none     ticks   250 | coarse None fine None [None, None] err None
+replicate A: passed False E1 True E2 False E3 False (within 0.77, cover 0.33, 30/30 class-correct)
+   nominal  ['none', 'none', 'none', 'none', 'none', 'none'] sizes []
+   cap37    ['cap0.30', 'cap0.30', 'cap0.30', 'cap0.30', 'cap0.30', 'cap0.30'] sizes [0.25, 0.25, 0.26, 0.3, 0.38, 0.41]
+   cap43    ['cap0.30', 'cap0.30', 'cap0.30', 'cap0.35', 'cap0.40', 'cap0.45'] sizes [0.3, 0.31, 0.33, 0.44, 0.44, 0.48]
+   legFL15  ['FL0.00', 'FL0.00', 'FL0.00', 'FL0.00', 'FL0.00', 'FL0.00'] sizes [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   legRR35  ['RR0.00', 'RR0.25', 'RR0.25', 'RR0.25', 'RR0.25', 'RR0.25'] sizes [0.2, 0.2, 0.25, 0.25, 0.25, 0.25]
+   all45    ['ALL0.20', 'ALL0.20', 'ALL0.20', 'ALL0.20', 'ALL0.20', 'ALL0.35'] sizes [0.35, 0.35, 0.35, 0.35, 0.4, 0.4]
+B all45_0_8551     ALL0.20  ticks   150 | coarse ALL0.35 fine ALL0.35 [0.3, 0.45] err -0.10000000000000003
+B all45_0_8552     ALL0.20  ticks   150 | coarse ALL0.35 fine ALL0.40 [0.34875000000000006, 0.45] err -0.04999999999999999
+B all45_0_8553     ALL0.20  ticks   150 | coarse ALL0.35 fine ALL0.40 [0.35, 0.45] err -0.04999999999999999
+B all45_n_8451     ALL0.20  ticks   150 | coarse ALL0.35 fine ALL0.40 [0.3, 0.45] err -0.04999999999999999
+B all45_n_8452     ALL0.20  ticks   150 | coarse ALL0.35 fine ALL0.35 [0.3, 0.4] err -0.10000000000000003
+B all45_n_8453     ALL0.35  ticks   150 | coarse ALL0.35 fine ALL0.35 [0.3, 0.45] err -0.10000000000000003
+B cap37_0_8511     cap0.30  ticks   300 | coarse cap0.30 fine cap0.25 [0.23, 0.29024999999999973] err -0.12
+B cap37_0_8512     cap0.30  ticks   150 | coarse cap0.30 fine cap0.27 [0.24, 0.29] err -0.09999999999999998
+B cap37_0_8513     cap0.30  ticks   150 | coarse cap0.30 fine cap0.26 [0.22, 0.3] err -0.10999999999999999
+B cap37_n_8411     cap0.30  ticks   150 | coarse cap0.40 fine cap0.40 [0.36, 0.45] err 0.030000000000000027
+B cap37_n_8412     cap0.30  ticks   150 | coarse cap0.35 fine cap0.37 [0.3, 0.45] err 0.0
+B cap37_n_8413     cap0.30  ticks   150 | coarse cap0.30 fine cap0.29 [0.2, 0.4] err -0.08000000000000002
+B cap43_0_8521     cap0.30  ticks   150 | coarse cap0.30 fine cap0.32 [0.29, 0.35] err -0.10999999999999999
+B cap43_0_8522     cap0.30  ticks   150 | coarse cap0.35 fine cap0.33 [0.29, 0.4] err -0.09999999999999998
+B cap43_0_8523     cap0.30  ticks   150 | coarse cap0.30 fine cap0.31 [0.27, 0.34] err -0.12
+B cap43_n_8421     cap0.40  ticks   150 | coarse cap0.45 fine cap0.44 [0.39, 0.48] err 0.010000000000000009
+B cap43_n_8422     cap0.35  ticks   150 | coarse cap0.45 fine cap0.44 [0.38, 0.5] err 0.010000000000000009
+B cap43_n_8423     cap0.45  ticks   150 | coarse cap0.50 fine cap0.48 [0.44, 0.52] err 0.04999999999999999
+B legFL15_0_8531   FL0.00   ticks   150 | coarse FL0.00 fine FL0.00 [0.0, 0.0] err -0.15
+B legFL15_0_8532   FL0.00   ticks   150 | coarse FL0.00 fine FL0.00 [0.0, 0.0] err -0.15
+B legFL15_0_8533   FL0.00   ticks   150 | coarse FL0.00 fine FL0.00 [0.0, 0.0] err -0.15
+B legFL15_n_8431   FL0.00   ticks   150 | coarse FL0.00 fine FL0.00 [0.0, 0.0] err -0.15
+B legFL15_n_8432   FL0.00   ticks   150 | coarse FL0.00 fine FL0.00 [0.0, 0.0] err -0.15
+B legFL15_n_8433   FL0.00   ticks   150 | coarse FL0.00 fine FL0.00 [0.0, 0.0] err -0.15
+B legRR35_0_8541   RR0.25   ticks   150 | coarse RR0.25 fine RR0.25 [0.25, 0.3] err -0.09999999999999998
+B legRR35_0_8542   RR0.25   ticks   150 | coarse RR0.25 fine RR0.25 [0.2, 0.25] err -0.09999999999999998
+B legRR35_0_8543   RR0.25   ticks   150 | coarse RR0.25 fine RR0.25 [0.2, 0.3] err -0.09999999999999998
+B legRR35_n_8441   RR0.25   ticks   150 | coarse RR0.25 fine RR0.20 [0.2, 0.25] err -0.14999999999999997
+B legRR35_n_8442   RR0.00   ticks   150 | coarse RR0.25 fine RR0.20 [0.15, 0.25] err -0.14999999999999997
+B legRR35_n_8443   RR0.25   ticks   150 | coarse RR0.25 fine RR0.25 [0.2, 0.25] err -0.09999999999999998
+B nominal_0_8501   none     ticks   250 | coarse None fine None [None, None] err None
+B nominal_0_8502   none     ticks   250 | coarse None fine None [None, None] err None
+B nominal_0_8503   none     ticks   250 | coarse None fine None [None, None] err None
+B nominal_n_8401   none     ticks   250 | coarse None fine None [None, None] err None
+B nominal_n_8402   none     ticks   250 | coarse None fine None [None, None] err None
+B nominal_n_8403   none     ticks   250 | coarse None fine None [None, None] err None
+replicate B: passed False E1 True E2 False E3 False (within 0.77, cover 0.33, 30/30 class-correct)
+   nominal  ['none', 'none', 'none', 'none', 'none', 'none'] sizes []
+   cap37    ['cap0.30', 'cap0.30', 'cap0.30', 'cap0.30', 'cap0.30', 'cap0.30'] sizes [0.25, 0.26, 0.27, 0.29, 0.37, 0.4]
+   cap43    ['cap0.30', 'cap0.30', 'cap0.30', 'cap0.35', 'cap0.40', 'cap0.45'] sizes [0.31, 0.32, 0.33, 0.44, 0.44, 0.48]
+   legFL15  ['FL0.00', 'FL0.00', 'FL0.00', 'FL0.00', 'FL0.00', 'FL0.00'] sizes [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   legRR35  ['RR0.00', 'RR0.25', 'RR0.25', 'RR0.25', 'RR0.25', 'RR0.25'] sizes [0.2, 0.2, 0.25, 0.25, 0.25, 0.25]
+   all45    ['ALL0.20', 'ALL0.20', 'ALL0.20', 'ALL0.20', 'ALL0.20', 'ALL0.35'] sizes [0.35, 0.35, 0.35, 0.4, 0.4, 0.4]
