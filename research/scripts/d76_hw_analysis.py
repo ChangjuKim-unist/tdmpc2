@@ -4,6 +4,7 @@ ROOT holds one folder per condition with the episode files (*.hdf5, searched rec
   cap30 (test fault), kp50 (test fault), nomB (test, no fault).
 Q1: R^2 (joint median) of the design-71 simulation calibration model on nomA.
 Q2: joint model fitted on nomA + cap40 (+ kp75) with the known applied torque; design-72 sequential rule on cap30, kp50, nomB.
+Q2b (secondary, registered): the same with the model fitted on nomA + cap40 only (no K_p change in the calibration).
 Q3: cap-0.3 hypothesis step score (design-70 formula, CUT 5) with the real model; faulty-looking fraction of informative
     ticks per 250-tick block in cap30 vs nomB.
 Usage: d76_hw_analysis.py ROOT CALIB OUT.json"""
@@ -58,19 +59,7 @@ def blocks(W, S, eps):
     return out
 
 
-def main():
-    root, calib, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
-    ones = np.ones(12)
-    ktest = "kp50"
-    has75 = (root / "kp75").is_dir()
-    E = {k: episodes(root / k) for k in ("nomA", "cap40", "cap30", ktest, "nomB") + (("kp75",) if has75 else ())}
-    Ws, Ss = D.fit_applied(I.calibration(calib))
-    q1 = r2(Ws, Ss, E["nomA"])
-    items = walk_items(E["nomA"], (ones, 1.0)) + walk_items(E["cap40"], (ones, 0.4))
-    if has75:
-        items += walk_items(E["kp75"], (np.full(12, 0.75), 1.0))
-    W, S = D.fit_applied(items)
-    H = D.hypotheses()
+def identify_walks(W, S, H, E, ktest):
     truth = {"cap30": "cap", ktest: "ALL", "nomB": "none"}
     q2 = {}
     for k, want in truth.items():
@@ -80,13 +69,33 @@ def main():
                                        want == "ALL" and r["decision"] in ("ALL0.50", "ALL0.35"))
         r["ok"] = bool(Q.cls(r["decision"]) == want and size_ok and not r["undecided"])
         q2[k] = r
+    return q2
+
+
+def main():
+    root, calib, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+    ones = np.ones(12)
+    ktest = "kp50"
+    has75 = (root / "kp75").is_dir()
+    E = {k: episodes(root / k) for k in ("nomA", "cap40", "cap30", ktest, "nomB") + (("kp75",) if has75 else ())}
+    Ws, Ss = D.fit_applied(I.calibration(calib))
+    q1 = r2(Ws, Ss, E["nomA"])
+    H = D.hypotheses()
+    base = walk_items(E["nomA"], (ones, 1.0)) + walk_items(E["cap40"], (ones, 0.4))
+    W2, S2 = D.fit_applied(base)  # Q2b: no K_p walk in the calibration (the K_p test fault is a knob it never saw)
+    if has75:
+        W, S = D.fit_applied(base + walk_items(E["kp75"], (np.full(12, 0.75), 1.0)))
+    else:
+        W, S = W2, S2
+    q2, q2b = identify_walks(W, S, H, E, ktest), identify_walks(W2, S2, H, E, ktest)
     b30, bnom = blocks(W, S, E["cap30"]), blocks(W, S, E["nomB"])
     q3 = dict(cap30=b30, nomB=bnom, passed=bool(b30 and bnom and np.nanmin(b30) > np.nanmax(bnom)))
     res = dict(kp75_used=has75, Q1=dict(r2_median=q1[0], r2_joint=q1[1], usable=q1[0] >= 0.34),
                Q2=dict(passed=all(v["ok"] for v in q2.values()), walks=q2, r2_real_model_nomB=r2(W, S, E["nomB"])[0]),
+               Q2b=dict(passed=all(v["ok"] for v in q2b.values()), walks=q2b),
                Q3=q3, ticks={k: int(sum(len(e[2]) for e in v)) for k, v in E.items()})
     out.write_text(json.dumps(res, indent=1, default=float) + "\n")
-    print(json.dumps({k: (v if k != "Q2" else {kk: (vv if kk != "walks" else {w: (x["decision"], x["ok"], x["ticks"]) for w, x in vv.items()}) for kk, vv in v.items()}) for k, v in res.items() if k != "Q3"}, default=float))
+    print(json.dumps({k: (v if k not in ("Q2", "Q2b") else {kk: (vv if kk != "walks" else {w: (x["decision"], x["ok"], x["ticks"]) for w, x in vv.items()}) for kk, vv in v.items()}) for k, v in res.items() if k != "Q3"}, default=float))
     print("Q3 passed", q3["passed"], "cap30 min", np.nanmin(b30) if b30 else None, "nomB max", np.nanmax(bnom) if bnom else None)
 
 
