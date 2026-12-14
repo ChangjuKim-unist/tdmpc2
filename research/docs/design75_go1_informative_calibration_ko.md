@@ -38,3 +38,7 @@
 ## 실행
 
 gpu1, 드라이버 `/mnt/newssd/cjkim/td/d75/run/`. 요약은 `research/results/d75_informative_calibration/`. 기존 코드 변경은 없다.
+
+## 실행 기록
+
+- 등록 commit(4ad2238)은 실행 전에 했다. 첫 push는 네트워크 오류(github.com 이름 확인 실패)로 실패했고, 그 사이 드라이버가 19:04:48에 시작됐다. push는 약 1분 뒤 다시 해서 성공했다. 등록 내용은 commit 그대로이고 바뀌지 않았다.
