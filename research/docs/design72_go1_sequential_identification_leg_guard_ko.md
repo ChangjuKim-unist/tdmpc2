@@ -150,3 +150,9 @@ gpu1, GPU당 Isaac 작업 1개(`d54_slot.sh`). 드라이버 `/mnt/newssd/cjkim/t
 - 요약은 `research/results/d72_seq_identification_leg_guard/`.
 - 새 스크립트: `d72_identify.py`, `d72_cusum.py`(관절 모델 맞춤 포함), `d72_joint_model.json`, `d72_eval.py`, `d72_ev_job.sh`(`d70_ev_job.sh`에서 평가 스크립트만 바꿈), `d72_run.sh`, `d72_report.py`(실행 중 작성, 결과 전 commit). 파일럿은 `d72_seq_pilot.py`, `d72_leg_pilot.py`.
 - 기존 코드 변경 없음.
+
+## 실행 기록
+
+- 2026-12-14 14:42 시작. 15:40에 식별 로그 24개 수집과 식별이 끝났다(실패 없음).
+- 다리 평가 24개는 모두 첫 보정 직후 멈췄다. 설계 65의 감싸는 코드(`d65_eval.py`)가 보정 결과의 `sums`(보정 스텝 수)를 출력하는데, `d72_cusum.calibrate`가 이 항목을 돌려주지 않았다. 보정 값은 등록 전 계산과 같았다(로그 36 h 3.00).
+- 고친 것: 보정 결과에 `sums` = 고장 기록 채점 스텝 합을 더했다. 판정, 점수, 문턱은 바뀌지 않는다. 15:41에 드라이버를 다시 시작했다. 수집이 끝난 로그는 건너뛰고 다리 평가만 새로 돈다. 다시 시작하려고 드라이버 완료 표시 파일 `finished.txt`(내가 만든 표시 파일)를 지웠다. 멈춘 평가 폴더의 실행 기록은 남겨 두었다.

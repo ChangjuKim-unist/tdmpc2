@@ -95,7 +95,8 @@ def calibrate(guard, directories):
     r_fault = float(np.concatenate(fault).mean())
     r_free = float(np.concatenate(free).mean())
     out = dict(rule="joint-residual two-hypothesis CUSUM (leg)", cut=CUT, gains=g.tolist(), r_fault=r_fault, r_free=r_free,
-               ticks_fault=[len(x) for x in fault], ticks_free=[len(x) for x in free], records=[d.name for d in fault_dirs],
+               ticks_fault=[len(x) for x in fault], ticks_free=[len(x) for x in free], sums=int(sum(len(x) for x in fault)),
+               records=[d.name for d in fault_dirs],
                free_records=[d.name for d in free_dirs])
     if r_free >= r_fault or not (g < 1).any():
         guard.drift, guard.h = 0.0, float("inf")
