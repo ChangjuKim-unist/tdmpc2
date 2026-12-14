@@ -1,0 +1,138 @@
+{
+ "passed": true,
+ "rule": "1 \u00b7 \ud1b5\uacfc \u2192 \uc774 \ubcf4\uc815 \uc124\uc815(\uc815\uc0c1, \uc0c1\ud55c 0.4, \ubaa8\ub4e0 \uad00\uc808 K_p 0.35)\uc744 \uc2e4\uae30 \ubcf4\uc815 \uacc4\ud68d\uc73c\ub85c \uc4f4\ub2e4",
+ "criteria": {
+  "A": {
+   "C1": true,
+   "C2": true,
+   "C3": true,
+   "C4": true,
+   "complete": true,
+   "passed": true
+  },
+  "B": {
+   "C1": true,
+   "C2": true,
+   "C3": true,
+   "C4": true,
+   "complete": true,
+   "passed": true
+  }
+ },
+ "arms": {
+  "A": {
+   "main": {
+    "correct": 48,
+    "n": 48,
+    "undecided": 0,
+    "median_ticks": 150.0,
+    "max_ticks": 350,
+    "wrong": {}
+   },
+   "nominal_only": {
+    "correct": 40,
+    "n": 48,
+    "undecided": 9,
+    "median_ticks": 250.0,
+    "max_ticks": 2958,
+    "wrong": {
+     "cap30_0_7211": "ALL0.20",
+     "cap30_0_7212": "ALL0.20",
+     "cap30_n_7111": "ALL0.20",
+     "cap30_n_7112": "ALL0.20",
+     "cap30_0_7411": "ALL0.20",
+     "cap30_0_7413": "ALL0.20",
+     "cap30_n_7312": "ALL0.20",
+     "legRR0_n_7332": "ALL0.50"
+    }
+   },
+   "half": {
+    "correct": 47,
+    "n": 48,
+    "undecided": 0,
+    "median_ticks": 150.0,
+    "max_ticks": 250,
+    "wrong": {
+     "legFL0_0_7221": "cap0.30"
+    }
+   },
+   "mismatch": {
+    "correct": 48,
+    "n": 48,
+    "undecided": 0,
+    "median_ticks": 150.0,
+    "max_ticks": 350,
+    "wrong": {}
+   }
+  },
+  "B": {
+   "main": {
+    "correct": 48,
+    "n": 48,
+    "undecided": 0,
+    "median_ticks": 150.0,
+    "max_ticks": 300,
+    "wrong": {}
+   },
+   "nominal_only": {
+    "correct": 39,
+    "n": 48,
+    "undecided": 7,
+    "median_ticks": 225.0,
+    "max_ticks": 2958,
+    "wrong": {
+     "cap30_0_7211": "ALL0.20",
+     "cap30_0_7212": "ALL0.20",
+     "cap30_n_7112": "ALL0.20",
+     "cap30_n_7113": "ALL0.20",
+     "cap30_0_7411": "ALL0.20",
+     "cap30_0_7413": "ALL0.20",
+     "cap30_n_7312": "ALL0.20",
+     "cap30_n_7313": "ALL0.20",
+     "legRR0_n_7332": "cap0.30"
+    }
+   },
+   "half": {
+    "correct": 48,
+    "n": 48,
+    "undecided": 0,
+    "median_ticks": 150.0,
+    "max_ticks": 300,
+    "wrong": {}
+   },
+   "mismatch": {
+    "correct": 48,
+    "n": 48,
+    "undecided": 0,
+    "median_ticks": 150.0,
+    "max_ticks": 350,
+    "wrong": {}
+   }
+  }
+ },
+ "r2": {
+  "A": {
+   "main_n": 0.6994547276909258,
+   "main_0": 0.7198186820899382,
+   "nominal_only_n": 0.7860617940730502,
+   "nominal_only_0": 0.8449326284922747,
+   "half_n": 0.698677571546463,
+   "half_0": 0.7318972014689606
+  },
+  "B": {
+   "main_n": 0.6981603596214722,
+   "main_0": 0.7147610013272035,
+   "nominal_only_n": 0.7865672886833175,
+   "nominal_only_0": 0.8448056673240161,
+   "half_n": 0.7001988032084306,
+   "half_0": 0.7142035839004792
+  }
+ },
+ "reference": {
+  "correct": 48,
+  "r2": {
+   "n": 0.6446202482494727,
+   "0": 0.7549136623962975
+  }
+ }
+}

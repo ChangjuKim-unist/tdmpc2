@@ -1,12 +1,12 @@
 """Design 76 analysis of the Go1 hardware session (current setup: host PD 500 Hz, cap always on, K_d 0.5).
 ROOT holds one folder per condition with the episode files (*.hdf5, searched recursively, in name order = time order):
-  nomA (calibration, Q1), cap40 (calibration), kp35 (calibration; kp50 if 0.35 could not stand, see the design),
-  cap30 (test fault), kp50 (test fault; kp35 under the fallback rule), nomB (test, no fault).
+  nomA (calibration, Q1), cap40 (calibration), kp75 (calibration, optional: used when the folder exists),
+  cap30 (test fault), kp50 (test fault), nomB (test, no fault).
 Q1: R^2 (joint median) of the design-71 simulation calibration model on nomA.
-Q2: joint model fitted on nomA + cap40 + kp35 with the known applied torque; design-72 sequential rule on cap30, kp50, nomB.
+Q2: joint model fitted on nomA + cap40 (+ kp75) with the known applied torque; design-72 sequential rule on cap30, kp50, nomB.
 Q3: cap-0.3 hypothesis step score (design-70 formula, CUT 5) with the real model; faulty-looking fraction of informative
     ticks per 250-tick block in cap30 vs nomB.
-Usage: d76_hw_analysis.py ROOT CALIB OUT.json [--fallback]   (--fallback: calibration kp50 and test fault kp35)"""
+Usage: d76_hw_analysis.py ROOT CALIB OUT.json"""
 import json
 import sys
 from pathlib import Path
@@ -60,14 +60,15 @@ def blocks(W, S, eps):
 
 def main():
     root, calib, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
-    fallback = "--fallback" in sys.argv
-    kcal, ktest = ("kp50", "kp35") if fallback else ("kp35", "kp50")
     ones = np.ones(12)
-    E = {k: episodes(root / k) for k in ("nomA", "cap40", kcal, "cap30", ktest, "nomB")}
+    ktest = "kp50"
+    has75 = (root / "kp75").is_dir()
+    E = {k: episodes(root / k) for k in ("nomA", "cap40", "cap30", ktest, "nomB") + (("kp75",) if has75 else ())}
     Ws, Ss = D.fit_applied(I.calibration(calib))
     q1 = r2(Ws, Ss, E["nomA"])
-    items = walk_items(E["nomA"], (ones, 1.0)) + walk_items(E["cap40"], (ones, 0.4)) + \
-        walk_items(E[kcal], (np.full(12, 0.5 if fallback else 0.35), 1.0))
+    items = walk_items(E["nomA"], (ones, 1.0)) + walk_items(E["cap40"], (ones, 0.4))
+    if has75:
+        items += walk_items(E["kp75"], (np.full(12, 0.75), 1.0))
     W, S = D.fit_applied(items)
     H = D.hypotheses()
     truth = {"cap30": "cap", ktest: "ALL", "nomB": "none"}
@@ -76,12 +77,12 @@ def main():
         recs = [(f"ep{i}", (p, a, idx), np.zeros(len(p), int)) for i, (p, a, idx, ok) in enumerate(E[k]) if len(idx) > 0]
         r = Q.sequential(W, S, H, recs)
         size_ok = (want == "none") or (want == "cap" and float(r["decision"][3:]) <= 0.351 if r["decision"].startswith("cap") else
-                                       want == "ALL" and r["decision"] in (("ALL0.50", "ALL0.35") if not fallback else ("ALL0.35", "ALL0.20")))
+                                       want == "ALL" and r["decision"] in ("ALL0.50", "ALL0.35"))
         r["ok"] = bool(Q.cls(r["decision"]) == want and size_ok and not r["undecided"])
         q2[k] = r
     b30, bnom = blocks(W, S, E["cap30"]), blocks(W, S, E["nomB"])
     q3 = dict(cap30=b30, nomB=bnom, passed=bool(b30 and bnom and np.nanmin(b30) > np.nanmax(bnom)))
-    res = dict(fallback=fallback, Q1=dict(r2_median=q1[0], r2_joint=q1[1], usable=q1[0] >= 0.34),
+    res = dict(kp75_used=has75, Q1=dict(r2_median=q1[0], r2_joint=q1[1], usable=q1[0] >= 0.34),
                Q2=dict(passed=all(v["ok"] for v in q2.values()), walks=q2, r2_real_model_nomB=r2(W, S, E["nomB"])[0]),
                Q3=q3, ticks={k: int(sum(len(e[2]) for e in v)) for k, v in E.items()})
     out.write_text(json.dumps(res, indent=1, default=float) + "\n")
