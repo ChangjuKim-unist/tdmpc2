@@ -1,0 +1,2 @@
+test friction=0.5,add_mass=1.5,delay=1
+validation friction=0.7,add_mass=1.0,delay=0
