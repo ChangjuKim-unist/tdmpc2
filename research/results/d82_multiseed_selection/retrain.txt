@@ -1,0 +1,15 @@
+scripts/d81_retrain_seed.sh 2 0.28 0.38 d82_k028_p2 71 72 73 74 75 76
+scripts/d81_retrain_seed.sh 3 0.28 0.38 d82_k028_p3 71 72 73 74 75 76
+scripts/d81_retrain_seed.sh 4 0.28 0.38 d82_k028_p4 71 72 73 74 75 76
+scripts/d81_retrain_seed.sh 2 0.33 0.43 d82_k033_p2 71 72 73 74 75 76
+scripts/d81_retrain_seed.sh 3 0.33 0.43 d82_k033_p3 71 72 73 74 75 76
+scripts/d81_retrain_seed.sh 4 0.33 0.43 d82_k033_p4 71 72 73 74 75 76
+scripts/d81_retrain_seed.sh 2 0.34 0.44 d82_k034_p2 71 72 73 74 75 76
+scripts/d81_retrain_seed.sh 3 0.34 0.44 d82_k034_p3 71 72 73 74 75 76
+scripts/d81_retrain_seed.sh 4 0.34 0.44 d82_k034_p4 71 72 73 74 75 76
+scripts/d81_retrain_seed.sh 2 0.35 0.45 d82_k035_p2 71 72 73 74 75 76
+scripts/d81_retrain_seed.sh 3 0.35 0.45 d82_k035_p3 71 72 73 74 75 76
+scripts/d81_retrain_seed.sh 4 0.35 0.45 d82_k035_p4 71 72 73 74 75 76
+scripts/d81_retrain_seed.sh 2 0.36 0.46 d82_k036_p2 71 72 73 74 75 76
+scripts/d81_retrain_seed.sh 3 0.36 0.46 d82_k036_p3 71 72 73 74 75 76
+scripts/d81_retrain_seed.sh 4 0.36 0.46 d82_k036_p4 71 72 73 74 75 76
