@@ -27,12 +27,14 @@ def check_range(env):
 
 
 def train():
+    # Design 81: D81_PPO_SEED changes the PPO seed for a replicate teacher (default 1 = every earlier design).
     os.environ["GO1_MOTOR_DR"] = f"{RANGE[0]},{RANGE[1]}"
     os.environ["SIMDIST_COND"] = json.dumps({"motor_strength": 1.0})
     sys.argv = ["train_rl.py", "--task", "Go1DR", "--headless", "--num_envs", "128",
-                "--seed", "1", "--max_iterations", "240", "--resume", "True",
+                "--seed", os.environ.get("D81_PPO_SEED", "1"), "--max_iterations", "240", "--resume", "True",
                 "--load_run", "2026-10-01_10-38-36", "--checkpoint", "model_4999.pt",
                 "--logger", "tensorboard", "agent.save_interval=120"]
+    print(f"D81 PPO seed {sys.argv[sys.argv.index('--seed') + 1]}", flush=True)
     import train_rl
     from simdist.rl import conditions
     original_cfg = conditions.apply_train_cfg
