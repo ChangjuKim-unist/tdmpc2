@@ -1,0 +1,20 @@
+A n cap33 logs +0.01 -0.01 -0.05 | per speed (s03/s06) +0.05/-0.02 +0.01/-0.03 +0.00/-0.10 | pooled -0.01
+A n cap37 logs +0.04 +0.01 -0.07 | per speed (s03/s06) -0.02/+0.09 -0.04/+0.04 -0.04/-0.11 | pooled +0.00
+A n cap43 logs +0.01 +0.01 +0.05 | per speed (s03/s06) -0.06/+0.08 -0.06/+0.08 +0.00/+0.08 | pooled +0.02
+A n cap48 logs +0.06 +0.01 +0.04 | per speed (s03/s06) -0.02/+0.13 -0.06/+0.10 +0.01/+0.06 | pooled +0.04
+A n pooled corrected (pooled cap48 offset +0.04): cap33 -0.05 cap37 -0.04 cap43 -0.02
+A 0 cap33 logs -0.12 -0.10 -0.11 | per speed (s03/s06) -0.13/-0.10 -0.13/-0.07 -0.11/-0.11 | pooled -0.11
+A 0 cap37 logs -0.12 -0.11 -0.12 | per speed (s03/s06) -0.13/-0.12 -0.14/-0.07 -0.16/-0.08 | pooled -0.12
+A 0 cap43 logs -0.12 -0.10 -0.13 | per speed (s03/s06) -0.17/-0.08 -0.16/-0.05 -0.18/-0.09 | pooled -0.12
+A 0 cap48 logs -0.08 -0.12 -0.11 | per speed (s03/s06) -0.13/-0.05 -0.17/-0.07 -0.14/-0.07 | pooled -0.11
+A 0 pooled corrected (pooled cap48 offset -0.11): cap33 -0.00 cap37 -0.01 cap43 -0.01
+B n cap33 logs +0.01 -0.02 -0.07 | per speed (s03/s06) +0.05/-0.03 +0.00/-0.04 -0.01/-0.12 | pooled -0.02
+B n cap37 logs +0.03 +0.00 -0.08 | per speed (s03/s06) -0.02/+0.08 -0.05/+0.04 -0.04/-0.13 | pooled -0.01
+B n cap43 logs +0.01 +0.01 +0.05 | per speed (s03/s06) -0.06/+0.08 -0.07/+0.08 +0.00/+0.08 | pooled +0.02
+B n cap48 logs +0.05 +0.01 +0.04 | per speed (s03/s06) -0.03/+0.13 -0.07/+0.10 +0.01/+0.06 | pooled +0.03
+B n pooled corrected (pooled cap48 offset +0.03): cap33 -0.05 cap37 -0.04 cap43 -0.01
+B 0 cap33 logs -0.11 -0.09 -0.10 | per speed (s03/s06) -0.13/-0.09 -0.13/-0.06 -0.10/-0.10 | pooled -0.10
+B 0 cap37 logs -0.12 -0.10 -0.11 | per speed (s03/s06) -0.12/-0.11 -0.13/-0.07 -0.15/-0.08 | pooled -0.11
+B 0 cap43 logs -0.11 -0.10 -0.12 | per speed (s03/s06) -0.16/-0.07 -0.16/-0.04 -0.18/-0.07 | pooled -0.11
+B 0 cap48 logs -0.09 -0.12 -0.11 | per speed (s03/s06) -0.14/-0.05 -0.16/-0.08 -0.14/-0.08 | pooled -0.11
+B 0 pooled corrected (pooled cap48 offset -0.11): cap33 +0.01 cap37 +0.00 cap43 +0.00
