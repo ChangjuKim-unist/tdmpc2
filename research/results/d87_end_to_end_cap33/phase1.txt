@@ -1,0 +1,39 @@
+scripts/d81_retrain_seed.sh 1 0.31 0.35 d87_t_p1 71 72 73 74 75 76
+scripts/d81_retrain_seed.sh 2 0.31 0.35 d87_t_p2 71 72 73 74 75 76
+scripts/d81_retrain_seed.sh 3 0.31 0.35 d87_t_p3 71 72 73 74 75 76
+scripts/d71_ident_job.sh cap33_n_9411 0.33 9411 ALL:1.0 n
+scripts/d71_ident_job.sh cap48_n_9451 0.48 9451 ALL:1.0 n
+scripts/d71_ident_job.sh cap33_n_9412 0.33 9412 ALL:1.0 n
+scripts/d71_ident_job.sh cap48_n_9452 0.48 9452 ALL:1.0 n
+scripts/d71_ident_job.sh cap33_n_9413 0.33 9413 ALL:1.0 n
+scripts/d71_ident_job.sh cap48_n_9453 0.48 9453 ALL:1.0 n
+scripts/d71_ident_job.sh cap33_n_9421 0.33 9421 ALL:1.0 n
+scripts/d71_ident_job.sh cap48_n_9461 0.48 9461 ALL:1.0 n
+scripts/d71_ident_job.sh cap33_n_9422 0.33 9422 ALL:1.0 n
+scripts/d71_ident_job.sh cap48_n_9462 0.48 9462 ALL:1.0 n
+scripts/d71_ident_job.sh cap33_n_9423 0.33 9423 ALL:1.0 n
+scripts/d71_ident_job.sh cap48_n_9463 0.48 9463 ALL:1.0 n
+scripts/d71_ident_job.sh cap33_n_9431 0.33 9431 ALL:1.0 n
+scripts/d71_ident_job.sh cap48_n_9471 0.48 9471 ALL:1.0 n
+scripts/d71_ident_job.sh cap33_n_9432 0.33 9432 ALL:1.0 n
+scripts/d71_ident_job.sh cap48_n_9472 0.48 9472 ALL:1.0 n
+scripts/d71_ident_job.sh cap33_n_9433 0.33 9433 ALL:1.0 n
+scripts/d71_ident_job.sh cap48_n_9473 0.48 9473 ALL:1.0 n
+scripts/d71_ident_job.sh cap33_0_9511 0.33 9511 ALL:1.0 0
+scripts/d71_ident_job.sh cap48_0_9551 0.48 9551 ALL:1.0 0
+scripts/d71_ident_job.sh cap33_0_9512 0.33 9512 ALL:1.0 0
+scripts/d71_ident_job.sh cap48_0_9552 0.48 9552 ALL:1.0 0
+scripts/d71_ident_job.sh cap33_0_9513 0.33 9513 ALL:1.0 0
+scripts/d71_ident_job.sh cap48_0_9553 0.48 9553 ALL:1.0 0
+scripts/d71_ident_job.sh cap33_0_9521 0.33 9521 ALL:1.0 0
+scripts/d71_ident_job.sh cap48_0_9561 0.48 9561 ALL:1.0 0
+scripts/d71_ident_job.sh cap33_0_9522 0.33 9522 ALL:1.0 0
+scripts/d71_ident_job.sh cap48_0_9562 0.48 9562 ALL:1.0 0
+scripts/d71_ident_job.sh cap33_0_9523 0.33 9523 ALL:1.0 0
+scripts/d71_ident_job.sh cap48_0_9563 0.48 9563 ALL:1.0 0
+scripts/d71_ident_job.sh cap33_0_9531 0.33 9531 ALL:1.0 0
+scripts/d71_ident_job.sh cap48_0_9571 0.48 9571 ALL:1.0 0
+scripts/d71_ident_job.sh cap33_0_9532 0.33 9532 ALL:1.0 0
+scripts/d71_ident_job.sh cap48_0_9572 0.48 9572 ALL:1.0 0
+scripts/d71_ident_job.sh cap33_0_9533 0.33 9533 ALL:1.0 0
+scripts/d71_ident_job.sh cap48_0_9573 0.48 9573 ALL:1.0 0
