@@ -1,0 +1,1 @@
+true 0.36 base_n 9800 base_0 9900 prefix d89 reference U(0.34, 0.38)
