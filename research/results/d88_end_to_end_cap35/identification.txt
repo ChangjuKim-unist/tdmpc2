@@ -1,0 +1,6 @@
+session n1: A cap0.30 (150 ticks) raw 0.35 offset +0.02 -> 0.33 (err -0.02) | B cap0.30 0.33 | falls tests [79, 120, 45] offsets [4, 5, 3]
+session n2: A cap0.35 (150 ticks) raw 0.35 offset +0.02 -> 0.33 (err -0.02) | B cap0.35 0.32 | falls tests [82, 90, 28] offsets [4, 4, 5]
+session n3: A cap0.35 (150 ticks) raw 0.33 offset +0.04 -> 0.29 (err -0.06) | B cap0.30 0.29 | falls tests [94, 47, 52] offsets [5, 3, 4]
+session 01: A cap0.30 (150 ticks) raw 0.23 offset -0.08 -> 0.31 (err -0.04) | B cap0.30 0.33 | falls tests [16, 24, 10] offsets [2, 2, 2]
+session 02: A cap0.30 (150 ticks) raw 0.23 offset -0.09 -> 0.32 (err -0.03) | B cap0.30 0.32 | falls tests [24, 27, 20] offsets [2, 4, 3]
+session 03: A cap0.30 (150 ticks) raw 0.24 offset -0.09 -> 0.33 (err -0.02) | B cap0.30 0.34 | falls tests [23, 29, 18] offsets [5, 2, 2]
