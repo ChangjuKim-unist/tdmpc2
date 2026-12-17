@@ -1,0 +1,60 @@
+scripts/d84_job.sh D84_MEMBERS=d93_t_p1,d93_t_p2,d93_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_t_ens3 n 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d93_t_p1,d93_t_p2,d93_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_t_ens3 n 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d93_t_p1,d93_t_p2,d93_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_t_ens3 n 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d93_t_p1,d93_t_p2,d93_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_t_ens3 n 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d93_t_p1,d93_t_p2,d93_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_t_ens3 n 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d93_t_p1,d93_t_p2,d93_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_t_ens3 n 0.33 5 0
+scripts/d84_job.sh D84_MEMBERS=d93_t_p1,d93_t_p2,d93_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_t_ens3 0 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d93_t_p1,d93_t_p2,d93_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_t_ens3 0 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d93_t_p1,d93_t_p2,d93_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_t_ens3 0 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d93_t_p1,d93_t_p2,d93_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_t_ens3 0 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d93_t_p1,d93_t_p2,d93_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_t_ens3 0 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d93_t_p1,d93_t_p2,d93_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_t_ens3 0 0.33 5 0
+scripts/d79_ev_job.sh d93_t_p1 n 0.33 0
+scripts/d79_ev_job.sh d93_t_p1 n 0.33 1
+scripts/d79_ev_job.sh d93_t_p1 n 0.33 2
+scripts/d79_ev_job.sh d93_t_p1 n 0.33 3
+scripts/d79_ev_job.sh d93_t_p1 n 0.33 4
+scripts/d79_ev_job.sh d93_t_p1 n 0.33 5
+scripts/d79_ev_job.sh d93_t_p2 n 0.33 0
+scripts/d79_ev_job.sh d93_t_p2 n 0.33 1
+scripts/d79_ev_job.sh d93_t_p2 n 0.33 2
+scripts/d79_ev_job.sh d93_t_p2 n 0.33 3
+scripts/d79_ev_job.sh d93_t_p2 n 0.33 4
+scripts/d79_ev_job.sh d93_t_p2 n 0.33 5
+scripts/d79_ev_job.sh d93_t_p3 n 0.33 0
+scripts/d79_ev_job.sh d93_t_p3 n 0.33 1
+scripts/d79_ev_job.sh d93_t_p3 n 0.33 2
+scripts/d79_ev_job.sh d93_t_p3 n 0.33 3
+scripts/d79_ev_job.sh d93_t_p3 n 0.33 4
+scripts/d79_ev_job.sh d93_t_p3 n 0.33 5
+scripts/d84_job.sh D84_MEMBERS=d93_k032_p1,d93_k032_p2,d93_k032_p3,d93_k032_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k032_ens n 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d93_k032_p1,d93_k032_p2,d93_k032_p3,d93_k032_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k032_ens n 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d93_k032_p1,d93_k032_p2,d93_k032_p3,d93_k032_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k032_ens n 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d93_k032_p1,d93_k032_p2,d93_k032_p3,d93_k032_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k032_ens n 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d93_k032_p1,d93_k032_p2,d93_k032_p3,d93_k032_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k032_ens n 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d93_k032_p1,d93_k032_p2,d93_k032_p3,d93_k032_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k032_ens n 0.33 5 0
+scripts/d84_job.sh D84_MEMBERS=d93_k022_p1,d93_k022_p2,d93_k022_p3,d93_k022_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k022_ens n 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d93_k022_p1,d93_k022_p2,d93_k022_p3,d93_k022_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k022_ens n 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d93_k022_p1,d93_k022_p2,d93_k022_p3,d93_k022_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k022_ens n 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d93_k022_p1,d93_k022_p2,d93_k022_p3,d93_k022_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k022_ens n 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d93_k022_p1,d93_k022_p2,d93_k022_p3,d93_k022_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k022_ens n 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d93_k022_p1,d93_k022_p2,d93_k022_p3,d93_k022_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k022_ens n 0.33 5 0
+scripts/d84_job.sh D84_MEMBERS=d93_k031_p1,d93_k031_p2,d93_k031_p3,d93_k031_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k031_ens n 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d93_k031_p1,d93_k031_p2,d93_k031_p3,d93_k031_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k031_ens n 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d93_k031_p1,d93_k031_p2,d93_k031_p3,d93_k031_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k031_ens n 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d93_k031_p1,d93_k031_p2,d93_k031_p3,d93_k031_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k031_ens n 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d93_k031_p1,d93_k031_p2,d93_k031_p3,d93_k031_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k031_ens n 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d93_k031_p1,d93_k031_p2,d93_k031_p3,d93_k031_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k031_ens n 0.33 5 0
+scripts/d84_job.sh D84_MEMBERS=d93_k029_p1,d93_k029_p2,d93_k029_p3,d93_k029_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k029_ens 0 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d93_k029_p1,d93_k029_p2,d93_k029_p3,d93_k029_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k029_ens 0 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d93_k029_p1,d93_k029_p2,d93_k029_p3,d93_k029_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k029_ens 0 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d93_k029_p1,d93_k029_p2,d93_k029_p3,d93_k029_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k029_ens 0 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d93_k029_p1,d93_k029_p2,d93_k029_p3,d93_k029_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k029_ens 0 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d93_k029_p1,d93_k029_p2,d93_k029_p3,d93_k029_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k029_ens 0 0.33 5 0
+scripts/d84_job.sh D84_MEMBERS=d93_k028_p1,d93_k028_p2,d93_k028_p3,d93_k028_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k028_ens 0 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d93_k028_p1,d93_k028_p2,d93_k028_p3,d93_k028_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k028_ens 0 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d93_k028_p1,d93_k028_p2,d93_k028_p3,d93_k028_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k028_ens 0 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d93_k028_p1,d93_k028_p2,d93_k028_p3,d93_k028_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k028_ens 0 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d93_k028_p1,d93_k028_p2,d93_k028_p3,d93_k028_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k028_ens 0 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d93_k028_p1,d93_k028_p2,d93_k028_p3,d93_k028_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d93_k028_ens 0 0.33 5 0
