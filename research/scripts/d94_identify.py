@@ -1,6 +1,6 @@
 """Design 94 identification: the design-90 short procedure on fresh, really short logs (8 s identification walks, 15 s offset walks at
 cap 0.48), with a floor on the retraining range: lo = max(c - 0.02, FLOOR), range U(lo, lo + 0.10).
-Usage (simdist image): d94_identify.py SCORES.npz OUT.json TRUE BASE_N BASE_0 NSESS"""
+Usage (simdist image): d94_identify.py SCORES.npz OUT.json TRUE BASE_N BASE_0 NSESS [NSESS_0]   (NSESS_0: clean sessions, default NSESS)"""
 import json
 import sys
 from pathlib import Path
@@ -14,8 +14,10 @@ TI, TO, DOWN, WIDTH, FLOOR = 8, 15, 0.02, 0.10, 0.28
 def main():
     Z, out, true = Scores(sys.argv[1]), Path(sys.argv[2]), float(sys.argv[3])
     res = {}
+    nsess = dict(n=int(sys.argv[6]))
+    nsess["0"] = int(sys.argv[7]) if len(sys.argv) > 7 else nsess["n"]
     for cond, b in (("n", int(sys.argv[4])), ("0", int(sys.argv[5]))):
-        for k in range(1, int(sys.argv[6]) + 1):
+        for k in range(1, nsess[cond] + 1):
             tests = [f"cap{round(true * 100):02d}_{cond}_{b + 10 * k + j}" for j in (1, 2, 3)]
             offs = [f"cap{round(KNOWN * 100)}_{cond}_{b + 100 + 10 * k + j}" for j in (1, 2, 3)]
             s = dict(cond=cond, true=true)
