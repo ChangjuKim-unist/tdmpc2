@@ -1,0 +1,1 @@
+cap 0.33 base_n 10200 base_0 10400 sessions 6 ident 8 s offset 15 s floor 0.28 rounds 6 env_seeds 12 steps 3000 iters 240

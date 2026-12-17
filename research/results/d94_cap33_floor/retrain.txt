@@ -1,0 +1,12 @@
+scripts/d93_slotjob.sh none 1 0.30 0.40 d94_k030_p1 71 72 73 74 75 76
+scripts/d93_slotjob.sh none 1 0.33 0.43 d94_k033_p1 71 72 73 74 75 76
+scripts/d93_slotjob.sh none 1 0.36 0.46 d94_k036_p1 71 72 73 74 75 76
+scripts/d93_slotjob.sh none 2 0.30 0.40 d94_k030_p2 71 72 73 74 75 76
+scripts/d93_slotjob.sh none 2 0.33 0.43 d94_k033_p2 71 72 73 74 75 76
+scripts/d93_slotjob.sh none 2 0.36 0.46 d94_k036_p2 71 72 73 74 75 76
+scripts/d93_slotjob.sh none 3 0.30 0.40 d94_k030_p3 71 72 73 74 75 76
+scripts/d93_slotjob.sh none 3 0.33 0.43 d94_k033_p3 71 72 73 74 75 76
+scripts/d93_slotjob.sh none 3 0.36 0.46 d94_k036_p3 71 72 73 74 75 76
+scripts/d93_slotjob.sh none 4 0.30 0.40 d94_k030_p4 71 72 73 74 75 76
+scripts/d93_slotjob.sh none 4 0.33 0.43 d94_k033_p4 71 72 73 74 75 76
+scripts/d93_slotjob.sh none 4 0.36 0.46 d94_k036_p4 71 72 73 74 75 76
