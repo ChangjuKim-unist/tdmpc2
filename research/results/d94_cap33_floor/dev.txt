@@ -1,0 +1,47 @@
+80 [(0.31, '0'), (0.31, 'n'), (0.33, '0'), (0.33, 'n'), (0.35, '0'), (0.35, 'n'), (0.36, '0'), (0.36, 'n'), (0.37, '0'), (0.37, 'n'), (0.43, '0'), (0.43, 'n'), (0.48, '0'), (0.48, 'n')]
+n test groups 21 offset groups 19
+  raw Ti 5: A +0.020 sd 0.025 [-0.02,+0.07] B +0.017 sd 0.026 [-0.03,+0.06] falls 9.4
+  raw Ti 8: A +0.019 sd 0.019 [-0.02,+0.06] B +0.015 sd 0.019 [-0.02,+0.06] falls 16.2
+  raw Ti 10: A +0.018 sd 0.019 [-0.02,+0.06] B +0.012 sd 0.020 [-0.03,+0.06] falls 20.5
+  raw Ti 15: A +0.012 sd 0.019 [-0.02,+0.04] B +0.008 sd 0.019 [-0.03,+0.04] falls 31.0
+  raw Ti None: A +0.001 sd 0.018 [-0.04,+0.03] B -0.005 sd 0.022 [-0.05,+0.03] falls 61.0
+  off To 10: A +0.033 sd 0.027 [+0.00,+0.09] B +0.030 sd 0.026 [-0.01,+0.08] falls 4.5
+  off To 15: A +0.034 sd 0.016 [+0.01,+0.07] B +0.030 sd 0.016 [+0.00,+0.06] falls 7.6
+  off To 20: A +0.034 sd 0.015 [+0.01,+0.07] B +0.029 sd 0.017 [+0.00,+0.07] falls 9.6
+  off To 25: A +0.035 sd 0.016 [+0.01,+0.07] B +0.031 sd 0.017 [+0.00,+0.07] falls 12.1
+  off To None: A +0.033 sd 0.016 [+0.01,+0.07] B +0.029 sd 0.016 [+0.00,+0.06] falls 14.6
+0 test groups 21 offset groups 19
+  raw Ti 5: A -0.128 sd 0.018 [-0.16,-0.09] B -0.119 sd 0.018 [-0.15,-0.09] falls 6.3
+  raw Ti 8: A -0.127 sd 0.013 [-0.15,-0.10] B -0.118 sd 0.013 [-0.14,-0.09] falls 11.2
+  raw Ti 10: A -0.124 sd 0.013 [-0.15,-0.10] B -0.115 sd 0.013 [-0.14,-0.09] falls 14.0
+  raw Ti 15: A -0.120 sd 0.012 [-0.14,-0.10] B -0.112 sd 0.013 [-0.13,-0.09] falls 21.2
+  raw Ti None: A -0.117 sd 0.011 [-0.14,-0.10] B -0.110 sd 0.012 [-0.14,-0.09] falls 41.8
+  off To 10: A -0.097 sd 0.022 [-0.15,-0.06] B -0.100 sd 0.019 [-0.15,-0.07] falls 0.7
+  off To 15: A -0.094 sd 0.016 [-0.13,-0.07] B -0.099 sd 0.015 [-0.14,-0.07] falls 1.3
+  off To 20: A -0.092 sd 0.014 [-0.12,-0.07] B -0.096 sd 0.013 [-0.13,-0.07] falls 1.7
+  off To 25: A -0.095 sd 0.010 [-0.11,-0.08] B -0.098 sd 0.010 [-0.12,-0.08] falls 2.4
+  off To None: A -0.096 sd 0.008 [-0.11,-0.08] B -0.100 sd 0.008 [-0.11,-0.09] falls 2.7
+n true 0.31 logs  9 N 3 falls 27.9 err -0.019 sd 0.026 | floor 0.00: below 0.046 above 0.002 low 0.572 | floor 0.28: below 0.046 above 0.000 low 0.000
+n true 0.31 logs  9 N 6 falls 55.8 err -0.018 sd 0.017 | floor 0.00: below 0.008 above 0.000 low 0.576 | floor 0.28: below 0.008 above 0.000 low 0.000
+n true 0.33 logs 12 N 3 falls 28.3 err -0.018 sd 0.032 | floor 0.00: below 0.097 above 0.016 low 0.305 | floor 0.28: below 0.097 above 0.000 low 0.000
+n true 0.33 logs 12 N 6 falls 56.7 err -0.018 sd 0.021 | floor 0.00: below 0.019 above 0.000 low 0.207 | floor 0.28: below 0.019 above 0.000 low 0.000
+n true 0.35 logs  9 N 3 falls 22.2 err -0.003 sd 0.029 | floor 0.00: below 0.172 above 0.001 low 0.030 | floor 0.28: below 0.172 above 0.000 low 0.000
+n true 0.35 logs  9 N 6 falls 44.5 err -0.003 sd 0.017 | floor 0.00: below 0.053 above 0.000 low 0.000 | floor 0.28: below 0.053 above 0.000 low 0.000
+n true 0.36 logs  9 N 3 falls 25.2 err -0.016 sd 0.025 | floor 0.00: below 0.061 above 0.001 low 0.022 | floor 0.28: below 0.061 above 0.000 low 0.000
+n true 0.36 logs  9 N 6 falls 50.5 err -0.016 sd 0.017 | floor 0.00: below 0.005 above 0.000 low 0.001 | floor 0.28: below 0.005 above 0.000 low 0.000
+n true 0.37 logs 12 N 3 falls 21.8 err -0.004 sd 0.027 | floor 0.00: below 0.140 above 0.000 low 0.002 | floor 0.28: below 0.140 above 0.000 low 0.000
+n true 0.37 logs 12 N 6 falls 43.7 err -0.004 sd 0.018 | floor 0.00: below 0.047 above 0.000 low 0.000 | floor 0.28: below 0.047 above 0.000 low 0.000
+n true 0.43 logs 12 N 3 falls 18.3 err -0.030 sd 0.035 | floor 0.00: below 0.053 above 0.055 low 0.001 | floor 0.28: below 0.053 above 0.055 low 0.000
+n true 0.43 logs 12 N 6 falls 36.7 err -0.029 sd 0.022 | floor 0.00: below 0.007 above 0.005 low 0.000 | floor 0.28: below 0.007 above 0.005 low 0.000
+0 true 0.31 logs  9 N 3 falls 15.3 err -0.011 sd 0.016 | floor 0.00: below 0.009 above 0.000 low 0.397 | floor 0.28: below 0.009 above 0.000 low 0.000
+0 true 0.31 logs  9 N 6 falls 30.6 err -0.012 sd 0.011 | floor 0.00: below 0.000 above 0.000 low 0.379 | floor 0.28: below 0.000 above 0.000 low 0.000
+0 true 0.33 logs 12 N 3 falls 15.1 err -0.024 sd 0.019 | floor 0.00: below 0.005 above 0.000 low 0.277 | floor 0.28: below 0.005 above 0.000 low 0.000
+0 true 0.33 logs 12 N 6 falls 30.1 err -0.025 sd 0.014 | floor 0.00: below 0.000 above 0.000 low 0.220 | floor 0.28: below 0.000 above 0.000 low 0.000
+0 true 0.35 logs  9 N 3 falls 15.3 err -0.035 sd 0.017 | floor 0.00: below 0.000 above 0.002 low 0.115 | floor 0.28: below 0.000 above 0.000 low 0.000
+0 true 0.35 logs  9 N 6 falls 30.6 err -0.034 sd 0.012 | floor 0.00: below 0.000 above 0.000 low 0.043 | floor 0.28: below 0.000 above 0.000 low 0.000
+0 true 0.36 logs  9 N 3 falls 13.6 err -0.033 sd 0.017 | floor 0.00: below 0.000 above 0.001 low 0.027 | floor 0.28: below 0.000 above 0.000 low 0.000
+0 true 0.36 logs  9 N 6 falls 27.3 err -0.034 sd 0.011 | floor 0.00: below 0.000 above 0.000 low 0.004 | floor 0.28: below 0.000 above 0.000 low 0.000
+0 true 0.37 logs 12 N 3 falls 10.8 err -0.035 sd 0.018 | floor 0.00: below 0.000 above 0.002 low 0.011 | floor 0.28: below 0.000 above 0.000 low 0.000
+0 true 0.37 logs 12 N 6 falls 21.6 err -0.035 sd 0.012 | floor 0.00: below 0.000 above 0.000 low 0.000 | floor 0.28: below 0.000 above 0.000 low 0.000
+0 true 0.43 logs 12 N 3 falls  6.8 err -0.042 sd 0.019 | floor 0.00: below 0.000 above 0.013 low 0.000 | floor 0.28: below 0.000 above 0.013 low 0.000
+0 true 0.43 logs 12 N 6 falls 13.6 err -0.041 sd 0.013 | floor 0.00: below 0.000 above 0.001 low 0.000 | floor 0.28: below 0.000 above 0.001 low 0.000
