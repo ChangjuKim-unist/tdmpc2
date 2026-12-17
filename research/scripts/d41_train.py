@@ -67,7 +67,8 @@ def fit(arm, seed, round_no):
     n = prior.cfg["in_dim"]
     xs, ys, pool = [], [], {}
     for r in range(1, round_no + 1):
-        driver = str(seed) if arm == "dagger" and r >= 2 else "shared"
+        pooled = os.environ.get("D93_POOLED", "0") == "1"  # design 93: every round's labels come from all students together
+        driver = str(seed) if arm == "dagger" and r >= 2 and not pooled else "shared"
         directory = STUDY / "collect" / arm / f"r{r}" / driver
         path = directory / "labels.npz"
         with np.load(path) as data:
@@ -77,7 +78,8 @@ def fit(arm, seed, round_no):
     new_x, new_y = np.concatenate(xs), np.concatenate(ys)
     new_y = (new_y - np.asarray(prior._sc["actions"][0])) / np.asarray(prior._sc["actions"][1])
     quota = int(os.environ.get("D58_QUOTA", "1024"))  # design 58: labels per env (default 1024 -> 6144 per round)
-    assert len(new_x) == round_no * 6 * quota and new_x.shape[1] == x.shape[1]
+    envs = 2 * int(os.environ.get("D93_ENV_SEEDS", "3"))
+    assert len(new_x) == round_no * envs * quota and new_x.shape[1] == x.shape[1]
     steps, half = int(os.environ.get("D58_STEPS", "1500")), 128  # design 58: fit steps per round (default 1500)
     optimizer = nnx.Optimizer(model, optax.adamw(optax.cosine_decay_schedule(1e-4, steps, alpha=0.1), weight_decay=1e-4))
     @nnx.jit

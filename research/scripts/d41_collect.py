@@ -11,6 +11,30 @@ from simdist.utils import paths
 from d37_eval import install_start_variation
 
 
+def install_pool(names, per_speed):
+    """Design 93: env i (speeds outer, starts inner) is driven by student (i mod per_speed) mod len(names), so every student walks
+    the same number of envs at both speeds and all students' visited states are labelled in one simulation."""
+    import jax.numpy as jnp
+    from simdist.control import student_prior as sp
+    assert per_speed % len(names) == 0, (per_speed, names)
+    base = sp.StudentPrior
+    which = np.arange(2 * per_speed) % per_speed % len(names)
+
+    class Pool:
+        def __init__(self, name):
+            self.members = [base(n) for n in names]
+            m = self.members[0]
+            assert all(o.scaler == m.scaler and (o.H, o.T, o.A) == (m.H, m.T, m.A) for o in self.members)
+            self.H, self.T, self.A, self.cfg, self.scaler, self._sc, self.features = m.H, m.T, m.A, m.cfg, m.scaler, m._sc, m.features
+            print(f"D93 pooled drivers {names}, env -> student {which.tolist()}", flush=True)
+
+        def __call__(self, x):
+            out = jnp.stack([m(x) for m in self.members])  # (students, N, T, A)
+            return out[which, jnp.arange(out.shape[1])]
+
+    sp.StudentPrior = Pool
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("arm", choices=["dagger", "expert"])
@@ -34,7 +58,8 @@ def main():
     from omegaconf import OmegaConf
 
     seed = 4100 + args.round
-    seeds = [seed * 10 + i for i in range(3)]
+    seeds = [seed * 10 + i for i in range(int(os.environ.get("D93_ENV_SEEDS", "3")))]  # design 93: starts per speed (default 3 -> 6 envs)
+    pool = [m for m in os.environ.get("D93_POOL", "").split(",") if m]  # design 93: students driving together, one per env group
     expert_run = (work / "rl_run.txt").read_text().strip()
     overrides = [f"model.checkpoint={wm}", f"model.step={wm_step}", "sim.terrain=plane",
                  f"sim.motor_strength={cap}", f"sim.seed={seed}", "sim.episode_length_s=20",
@@ -44,6 +69,8 @@ def main():
     with initialize_config_dir(config_dir=paths.get_config_dir(), version_base=None):
         cfg = compose(config_name="simulate_batch", overrides=overrides)
     variation = install_start_variation(batch)
+    if pool:
+        install_pool(pool, len(seeds))
     sim = batch.BatchSim(OmegaConf.to_container(cfg, resolve=True))
     try:
         state = sim.env.scene["robot"].data
@@ -68,7 +95,7 @@ def main():
                 draw(ids.cpu().numpy())
                 return out
             sim.env._reset_idx = reset_with_cap
-        assert sim.N == 6 and sim.controller.T == 25 and abs(sim.env.step_dt - 0.02) < 1e-7
+        assert sim.N == 2 * len(seeds) and sim.controller.T == 25 and abs(sim.env.step_dt - 0.02) < 1e-7
         quota = int(os.environ.get("D58_QUOTA", "1024"))  # design 58: labels per env (default 1024)
         tick_cap = 8000 * quota // 1024
         count = np.zeros(sim.N, dtype=int)
@@ -109,7 +136,7 @@ def main():
                       iteration=4998 + int(os.environ.get('D53_ITERS', '240')), cap=args.cap, world_model=args.world_model, dr_caps=caps_seen, physics_seed=seed, initial=initial.tolist(),
                       reset_variation=variation, pairs=sim.pairs, count=count.tolist(),
                       total_ticks=sim.total, falls=sim.num_falls.tolist(),
-                      teacher_driver_rmse=float(np.sqrt(np.mean((labels - driven)**2))))
+                      pool=pool, teacher_driver_rmse=float(np.sqrt(np.mean((labels - driven)**2))))
         (work / "collection.json").write_text(json.dumps(result, indent=2, allow_nan=False))
     finally:
         sim.env.close()

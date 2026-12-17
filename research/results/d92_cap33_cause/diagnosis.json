@@ -1,0 +1,29 @@
+{
+ "n": {
+  "teacher": [
+   24,
+   12,
+   18
+  ],
+  "student": [
+   100,
+   104,
+   115
+  ],
+  "ensemble": 48
+ },
+ "0": {
+  "teacher": [
+   0,
+   0,
+   0
+  ],
+  "student": [
+   7,
+   0,
+   0
+  ],
+  "ensemble": 0
+ },
+ "cause": "distillation"
+}

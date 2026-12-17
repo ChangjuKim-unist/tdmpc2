@@ -12,7 +12,8 @@ echo "$(date -Iseconds) design 92 starting"
 mapfile -t t < <(for c in n 0; do for u in 0 1 2 3 4 5; do for s in 1 2 3; do
     echo "scripts/d92_ev_job.sh d87_teacher_p$s /mnt/newssd/cjkim/td/d87/run/d87_t_p${s}_031_035/dr 5238 $c 0.33 $u"; done; done; done)
 printf '%s\n' "${t[@]}" > tests.txt
-printf '%s\n' "${t[@]}" | xargs -P 4 -L 1 bash scripts/d54_slot.sh
+for s in 0 1 2 3; do awk -v s=$s 'NR % 4 == s' tests.txt > tests.$s; bash scripts/d92_slot.sh $s tests.$s & done
+wait
 echo "$(date -Iseconds) finished tests"
 docker run --rm -v "$root:/run" -v /mnt/newssd/cjkim/td/d87/run:/d87:ro -v /mnt/newssd/cjkim/td/d88p:/pilot:ro -w /run/scripts simdist:latest \
     python d92_report.py /run /d87 /pilot > report.txt 2>&1
