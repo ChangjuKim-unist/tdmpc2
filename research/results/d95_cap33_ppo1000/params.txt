@@ -1,0 +1,1 @@
+cap 0.33 sessions of design 94, rounds 6 env_seeds 12 steps 3000 iters 1000

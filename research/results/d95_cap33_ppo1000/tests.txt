@@ -1,0 +1,126 @@
+scripts/d84_job.sh D84_MEMBERS=d95_t_p1,d95_t_p2,d95_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_t_ens3 n 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d95_t_p1,d95_t_p2,d95_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_t_ens3 n 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d95_t_p1,d95_t_p2,d95_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_t_ens3 n 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d95_t_p1,d95_t_p2,d95_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_t_ens3 n 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d95_t_p1,d95_t_p2,d95_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_t_ens3 n 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d95_t_p1,d95_t_p2,d95_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_t_ens3 n 0.33 5 0
+scripts/d84_job.sh D84_MEMBERS=d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k028_ens n 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k028_ens n 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k028_ens n 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k028_ens n 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k028_ens n 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k028_ens n 0.33 5 0
+scripts/d84_job.sh D84_MEMBERS=d95_t_p1,d95_t_p2,d95_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_t_ens3 0 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d95_t_p1,d95_t_p2,d95_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_t_ens3 0 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d95_t_p1,d95_t_p2,d95_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_t_ens3 0 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d95_t_p1,d95_t_p2,d95_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_t_ens3 0 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d95_t_p1,d95_t_p2,d95_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_t_ens3 0 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d95_t_p1,d95_t_p2,d95_t_p3 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_t_ens3 0 0.33 5 0
+scripts/d84_job.sh D84_MEMBERS=d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k028_ens 0 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k028_ens 0 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k028_ens 0 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k028_ens 0 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k028_ens 0 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k028_ens 0 0.33 5 0
+scripts/d84_job.sh D84_MEMBERS=d95_k029_p1,d95_k029_p2,d95_k029_p3,d95_k029_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k029_ens 0 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d95_k029_p1,d95_k029_p2,d95_k029_p3,d95_k029_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k029_ens 0 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d95_k029_p1,d95_k029_p2,d95_k029_p3,d95_k029_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k029_ens 0 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d95_k029_p1,d95_k029_p2,d95_k029_p3,d95_k029_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k029_ens 0 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d95_k029_p1,d95_k029_p2,d95_k029_p3,d95_k029_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k029_ens 0 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d95_k029_p1,d95_k029_p2,d95_k029_p3,d95_k029_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k029_ens 0 0.33 5 0
+scripts/d84_job.sh D84_MEMBERS=d95_k029_p1,d95_k029_p2,d95_k029_p3,d95_k029_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k029_ens n 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d95_k029_p1,d95_k029_p2,d95_k029_p3,d95_k029_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k029_ens n 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d95_k029_p1,d95_k029_p2,d95_k029_p3,d95_k029_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k029_ens n 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d95_k029_p1,d95_k029_p2,d95_k029_p3,d95_k029_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k029_ens n 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d95_k029_p1,d95_k029_p2,d95_k029_p3,d95_k029_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k029_ens n 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d95_k029_p1,d95_k029_p2,d95_k029_p3,d95_k029_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k029_ens n 0.33 5 0
+scripts/d84_job.sh D84_MEMBERS=d95_k030_p1,d95_k030_p2,d95_k030_p3,d95_k030_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k030_ens 0 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d95_k030_p1,d95_k030_p2,d95_k030_p3,d95_k030_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k030_ens 0 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d95_k030_p1,d95_k030_p2,d95_k030_p3,d95_k030_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k030_ens 0 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d95_k030_p1,d95_k030_p2,d95_k030_p3,d95_k030_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k030_ens 0 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d95_k030_p1,d95_k030_p2,d95_k030_p3,d95_k030_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k030_ens 0 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d95_k030_p1,d95_k030_p2,d95_k030_p3,d95_k030_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k030_ens 0 0.33 5 0
+scripts/d84_job.sh D84_MEMBERS=d95_k030_p1,d95_k030_p2,d95_k030_p3,d95_k030_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k030_ens n 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d95_k030_p1,d95_k030_p2,d95_k030_p3,d95_k030_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k030_ens n 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d95_k030_p1,d95_k030_p2,d95_k030_p3,d95_k030_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k030_ens n 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d95_k030_p1,d95_k030_p2,d95_k030_p3,d95_k030_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k030_ens n 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d95_k030_p1,d95_k030_p2,d95_k030_p3,d95_k030_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k030_ens n 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d95_k030_p1,d95_k030_p2,d95_k030_p3,d95_k030_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k030_ens n 0.33 5 0
+scripts/d84_job.sh D84_MEMBERS=d95_k031_p1,d95_k031_p2,d95_k031_p3,d95_k031_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k031_ens 0 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d95_k031_p1,d95_k031_p2,d95_k031_p3,d95_k031_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k031_ens 0 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d95_k031_p1,d95_k031_p2,d95_k031_p3,d95_k031_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k031_ens 0 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d95_k031_p1,d95_k031_p2,d95_k031_p3,d95_k031_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k031_ens 0 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d95_k031_p1,d95_k031_p2,d95_k031_p3,d95_k031_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k031_ens 0 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d95_k031_p1,d95_k031_p2,d95_k031_p3,d95_k031_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k031_ens 0 0.33 5 0
+scripts/d84_job.sh D84_MEMBERS=d95_k031_p1,d95_k031_p2,d95_k031_p3,d95_k031_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k031_ens n 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d95_k031_p1,d95_k031_p2,d95_k031_p3,d95_k031_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k031_ens n 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d95_k031_p1,d95_k031_p2,d95_k031_p3,d95_k031_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k031_ens n 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d95_k031_p1,d95_k031_p2,d95_k031_p3,d95_k031_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k031_ens n 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d95_k031_p1,d95_k031_p2,d95_k031_p3,d95_k031_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k031_ens n 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d95_k031_p1,d95_k031_p2,d95_k031_p3,d95_k031_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k031_ens n 0.33 5 0
+scripts/d84_job.sh D84_MEMBERS=d95_k033_p1,d95_k033_p2,d95_k033_p3,d95_k033_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k033_ens 0 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d95_k033_p1,d95_k033_p2,d95_k033_p3,d95_k033_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k033_ens 0 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d95_k033_p1,d95_k033_p2,d95_k033_p3,d95_k033_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k033_ens 0 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d95_k033_p1,d95_k033_p2,d95_k033_p3,d95_k033_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k033_ens 0 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d95_k033_p1,d95_k033_p2,d95_k033_p3,d95_k033_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k033_ens 0 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d95_k033_p1,d95_k033_p2,d95_k033_p3,d95_k033_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k033_ens 0 0.33 5 0
+scripts/d84_job.sh D84_MEMBERS=d95_k033_p1,d95_k033_p2,d95_k033_p3,d95_k033_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k033_ens n 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d95_k033_p1,d95_k033_p2,d95_k033_p3,d95_k033_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k033_ens n 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d95_k033_p1,d95_k033_p2,d95_k033_p3,d95_k033_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k033_ens n 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d95_k033_p1,d95_k033_p2,d95_k033_p3,d95_k033_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k033_ens n 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d95_k033_p1,d95_k033_p2,d95_k033_p3,d95_k033_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k033_ens n 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d95_k033_p1,d95_k033_p2,d95_k033_p3,d95_k033_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k033_ens n 0.33 5 0
+scripts/d84_job.sh D84_MEMBERS=d95_k036_p1,d95_k036_p2,d95_k036_p3,d95_k036_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k036_ens n 0.33 0 0
+scripts/d84_job.sh D84_MEMBERS=d95_k036_p1,d95_k036_p2,d95_k036_p3,d95_k036_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k036_ens n 0.33 1 0
+scripts/d84_job.sh D84_MEMBERS=d95_k036_p1,d95_k036_p2,d95_k036_p3,d95_k036_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k036_ens n 0.33 2 0
+scripts/d84_job.sh D84_MEMBERS=d95_k036_p1,d95_k036_p2,d95_k036_p3,d95_k036_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k036_ens n 0.33 3 0
+scripts/d84_job.sh D84_MEMBERS=d95_k036_p1,d95_k036_p2,d95_k036_p3,d95_k036_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k036_ens n 0.33 4 0
+scripts/d84_job.sh D84_MEMBERS=d95_k036_p1,d95_k036_p2,d95_k036_p3,d95_k036_p4 D66_NUISANCE=friction=0.5,add_mass=1.5,delay=1 d95_k036_ens n 0.33 5 0
+scripts/d92_ev_job.sh d93_teacher_p1 /mnt/newssd/cjkim/td/d93/run/d93_k028_p1_028_038/dr 5238 n 0.33 0
+scripts/d92_ev_job.sh d95_teacher_p1 /mnt/newssd/cjkim/td/d95/run/d95_k028_p1_028_038/dr 5998 n 0.33 0
+scripts/d92_ev_job.sh d93_teacher_p2 /mnt/newssd/cjkim/td/d93/run/d93_k028_p2_028_038/dr 5238 n 0.33 0
+scripts/d92_ev_job.sh d95_teacher_p2 /mnt/newssd/cjkim/td/d95/run/d95_k028_p2_028_038/dr 5998 n 0.33 0
+scripts/d92_ev_job.sh d93_teacher_p3 /mnt/newssd/cjkim/td/d93/run/d93_k028_p3_028_038/dr 5238 n 0.33 0
+scripts/d92_ev_job.sh d95_teacher_p3 /mnt/newssd/cjkim/td/d95/run/d95_k028_p3_028_038/dr 5998 n 0.33 0
+scripts/d92_ev_job.sh d93_teacher_p4 /mnt/newssd/cjkim/td/d93/run/d93_k028_p4_028_038/dr 5238 n 0.33 0
+scripts/d92_ev_job.sh d95_teacher_p4 /mnt/newssd/cjkim/td/d95/run/d95_k028_p4_028_038/dr 5998 n 0.33 0
+scripts/d92_ev_job.sh d93_teacher_p1 /mnt/newssd/cjkim/td/d93/run/d93_k028_p1_028_038/dr 5238 n 0.33 1
+scripts/d92_ev_job.sh d95_teacher_p1 /mnt/newssd/cjkim/td/d95/run/d95_k028_p1_028_038/dr 5998 n 0.33 1
+scripts/d92_ev_job.sh d93_teacher_p2 /mnt/newssd/cjkim/td/d93/run/d93_k028_p2_028_038/dr 5238 n 0.33 1
+scripts/d92_ev_job.sh d95_teacher_p2 /mnt/newssd/cjkim/td/d95/run/d95_k028_p2_028_038/dr 5998 n 0.33 1
+scripts/d92_ev_job.sh d93_teacher_p3 /mnt/newssd/cjkim/td/d93/run/d93_k028_p3_028_038/dr 5238 n 0.33 1
+scripts/d92_ev_job.sh d95_teacher_p3 /mnt/newssd/cjkim/td/d95/run/d95_k028_p3_028_038/dr 5998 n 0.33 1
+scripts/d92_ev_job.sh d93_teacher_p4 /mnt/newssd/cjkim/td/d93/run/d93_k028_p4_028_038/dr 5238 n 0.33 1
+scripts/d92_ev_job.sh d95_teacher_p4 /mnt/newssd/cjkim/td/d95/run/d95_k028_p4_028_038/dr 5998 n 0.33 1
+scripts/d92_ev_job.sh d93_teacher_p1 /mnt/newssd/cjkim/td/d93/run/d93_k028_p1_028_038/dr 5238 n 0.33 2
+scripts/d92_ev_job.sh d95_teacher_p1 /mnt/newssd/cjkim/td/d95/run/d95_k028_p1_028_038/dr 5998 n 0.33 2
+scripts/d92_ev_job.sh d93_teacher_p2 /mnt/newssd/cjkim/td/d93/run/d93_k028_p2_028_038/dr 5238 n 0.33 2
+scripts/d92_ev_job.sh d95_teacher_p2 /mnt/newssd/cjkim/td/d95/run/d95_k028_p2_028_038/dr 5998 n 0.33 2
+scripts/d92_ev_job.sh d93_teacher_p3 /mnt/newssd/cjkim/td/d93/run/d93_k028_p3_028_038/dr 5238 n 0.33 2
+scripts/d92_ev_job.sh d95_teacher_p3 /mnt/newssd/cjkim/td/d95/run/d95_k028_p3_028_038/dr 5998 n 0.33 2
+scripts/d92_ev_job.sh d93_teacher_p4 /mnt/newssd/cjkim/td/d93/run/d93_k028_p4_028_038/dr 5238 n 0.33 2
+scripts/d92_ev_job.sh d95_teacher_p4 /mnt/newssd/cjkim/td/d95/run/d95_k028_p4_028_038/dr 5998 n 0.33 2
+scripts/d92_ev_job.sh d93_teacher_p1 /mnt/newssd/cjkim/td/d93/run/d93_k028_p1_028_038/dr 5238 n 0.33 3
+scripts/d92_ev_job.sh d95_teacher_p1 /mnt/newssd/cjkim/td/d95/run/d95_k028_p1_028_038/dr 5998 n 0.33 3
+scripts/d92_ev_job.sh d93_teacher_p2 /mnt/newssd/cjkim/td/d93/run/d93_k028_p2_028_038/dr 5238 n 0.33 3
+scripts/d92_ev_job.sh d95_teacher_p2 /mnt/newssd/cjkim/td/d95/run/d95_k028_p2_028_038/dr 5998 n 0.33 3
+scripts/d92_ev_job.sh d93_teacher_p3 /mnt/newssd/cjkim/td/d93/run/d93_k028_p3_028_038/dr 5238 n 0.33 3
+scripts/d92_ev_job.sh d95_teacher_p3 /mnt/newssd/cjkim/td/d95/run/d95_k028_p3_028_038/dr 5998 n 0.33 3
+scripts/d92_ev_job.sh d93_teacher_p4 /mnt/newssd/cjkim/td/d93/run/d93_k028_p4_028_038/dr 5238 n 0.33 3
+scripts/d92_ev_job.sh d95_teacher_p4 /mnt/newssd/cjkim/td/d95/run/d95_k028_p4_028_038/dr 5998 n 0.33 3
+scripts/d92_ev_job.sh d93_teacher_p1 /mnt/newssd/cjkim/td/d93/run/d93_k028_p1_028_038/dr 5238 n 0.33 4
+scripts/d92_ev_job.sh d95_teacher_p1 /mnt/newssd/cjkim/td/d95/run/d95_k028_p1_028_038/dr 5998 n 0.33 4
+scripts/d92_ev_job.sh d93_teacher_p2 /mnt/newssd/cjkim/td/d93/run/d93_k028_p2_028_038/dr 5238 n 0.33 4
+scripts/d92_ev_job.sh d95_teacher_p2 /mnt/newssd/cjkim/td/d95/run/d95_k028_p2_028_038/dr 5998 n 0.33 4
+scripts/d92_ev_job.sh d93_teacher_p3 /mnt/newssd/cjkim/td/d93/run/d93_k028_p3_028_038/dr 5238 n 0.33 4
+scripts/d92_ev_job.sh d95_teacher_p3 /mnt/newssd/cjkim/td/d95/run/d95_k028_p3_028_038/dr 5998 n 0.33 4
+scripts/d92_ev_job.sh d93_teacher_p4 /mnt/newssd/cjkim/td/d93/run/d93_k028_p4_028_038/dr 5238 n 0.33 4
+scripts/d92_ev_job.sh d95_teacher_p4 /mnt/newssd/cjkim/td/d95/run/d95_k028_p4_028_038/dr 5998 n 0.33 4
+scripts/d92_ev_job.sh d93_teacher_p1 /mnt/newssd/cjkim/td/d93/run/d93_k028_p1_028_038/dr 5238 n 0.33 5
+scripts/d92_ev_job.sh d95_teacher_p1 /mnt/newssd/cjkim/td/d95/run/d95_k028_p1_028_038/dr 5998 n 0.33 5
+scripts/d92_ev_job.sh d93_teacher_p2 /mnt/newssd/cjkim/td/d93/run/d93_k028_p2_028_038/dr 5238 n 0.33 5
+scripts/d92_ev_job.sh d95_teacher_p2 /mnt/newssd/cjkim/td/d95/run/d95_k028_p2_028_038/dr 5998 n 0.33 5
+scripts/d92_ev_job.sh d93_teacher_p3 /mnt/newssd/cjkim/td/d93/run/d93_k028_p3_028_038/dr 5238 n 0.33 5
+scripts/d92_ev_job.sh d95_teacher_p3 /mnt/newssd/cjkim/td/d95/run/d95_k028_p3_028_038/dr 5998 n 0.33 5
+scripts/d92_ev_job.sh d93_teacher_p4 /mnt/newssd/cjkim/td/d93/run/d93_k028_p4_028_038/dr 5238 n 0.33 5
+scripts/d92_ev_job.sh d95_teacher_p4 /mnt/newssd/cjkim/td/d95/run/d95_k028_p4_028_038/dr 5998 n 0.33 5
