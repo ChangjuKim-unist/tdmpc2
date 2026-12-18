@@ -6,6 +6,7 @@ Reported, not judged: no-size-identification policies (broad U(0.28, 1.00), fixe
 paired difference of the sessions' ensembles to the broad one, settling falls, falls during the logs, the design 79-88 return rule.
 Usage: d96_report.py RUN OUT OFF"""
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -15,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import d79_report as R  # noqa: E402
 import d89_report as N  # noqa: E402
 
-CAPS = ("0.33", "0.36", "0.43")
+CAPS = tuple(os.environ.get("D96_CAPS", "0.33 0.36 0.43").split())  # design 97: D96_CAPS=0.30
 YN = lambda b: "만족" if b else "불만족"  # noqa: E731
 
 
@@ -100,7 +101,7 @@ def main():
     L += [R.quality(f"{cap} · {n} · {c}", ev(cap, n, c)) for cap, n, c in sorted(set(Q))]
     L += [R.quality(f"{cap} · 넓은 범위 · {c}", ev(cap, pre_broad(run) + "_ens", c)) for cap in CAPS for c in "n0"]
     passed = bool(V and K2)
-    L[:0] = ["# 한 가지 방법으로 세 상한 (설계 96)", "", f"**종합 판정** · {'통과' if passed else '미통과'} (V {YN(V)}, K2 {YN(K2)}).", ""]
+    L[:0] = [f"# {os.environ.get('D96_TITLE', '한 가지 방법으로 세 상한 (설계 96)')}", "", f"**종합 판정** · {'통과' if passed else '미통과'} (V {YN(V)}, K2 {YN(K2)}).", ""]
     res.update(passed=passed, V=bool(V), K2=bool(K2))
     (out / "paired.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
     print("\n".join(L))
