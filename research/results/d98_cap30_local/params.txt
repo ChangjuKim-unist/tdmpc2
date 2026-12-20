@@ -1,0 +1,1 @@
+cap 0.30 base_n 12400 base_0 12600 sessions n 4 0 3 ident 6 x 5 s offset 6 x 10 s floor 0.28 eval_offset 40000 rounds 6 env_seeds 12 steps 3000 iters 1000 local rtx3060

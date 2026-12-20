@@ -1,0 +1,7 @@
+0.30 n1 class cap c 0.22 (raw 0.26 off +0.04 err -0.08) range U(0.28, 0.38) no floor 0.20 covered True | B cap c 0.21 covered True | falls 19+8 settling 62 walk 180s
+0.30 n2 class cap c 0.27 (raw 0.31 off +0.04 err -0.03) range U(0.28, 0.38) no floor 0.25 covered True | B cap c 0.26 covered True | falls 19+8 settling 56 walk 180s
+0.30 n3 class cap c 0.23 (raw 0.26 off +0.03 err -0.07) range U(0.28, 0.38) no floor 0.21 covered True | B cap c 0.23 covered True | falls 18+9 settling 92 walk 180s
+0.30 n4 class cap c 0.25 (raw 0.27 off +0.02 err -0.05) range U(0.28, 0.38) no floor 0.23 covered True | B cap c 0.25 covered True | falls 21+12 settling 49 walk 180s
+0.30 01 class cap c 0.31 (raw 0.20 off -0.11 err +0.01) range U(0.29, 0.39) no floor 0.29 covered True | B cap c 0.33 covered False | falls 16+0 settling 64 walk 180s
+0.30 02 class cap c 0.33 (raw 0.20 off -0.13 err +0.03) range U(0.31, 0.41) no floor 0.31 covered False | B cap c 0.33 covered False | falls 20+4 settling 63 walk 180s
+0.30 03 class cap c 0.28 (raw 0.20 off -0.08 err -0.02) range U(0.28, 0.38) no floor 0.26 covered True | B cap c 0.28 covered True | falls 18+6 settling 58 walk 180s
