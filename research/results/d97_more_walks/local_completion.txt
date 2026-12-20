@@ -1,0 +1,10 @@
+Design 97 completion note (2026-12-20)
+- 191 of 192 tests ran on gpu1 (2026-12-18). The last one, d96_broad_ens n 0.43 unit 0 offset 30000 (broad policy, reported only,
+  not part of V or K2), hung at the Isaac start on 2026-12-18 22:30 and stayed hung until 2026-12-20, so driver.log ends at
+  "finished retraining" and the driver never reached the report.
+- 2026-12-20 22:20 KST: the user stopped all our gpu1 work (other users may need the server). Our driver, its job and the hung
+  container were stopped; no other user's process was touched.
+- 2026-12-20 22:27-22:28 KST: that one test ran on the local RTX 3060 with research/scripts/local_d84e_ev_job.sh (only host paths
+  and a time limit differ): same image sha256:89b5f31a..., same simdist code for the simulation (gpu1 8765239; local b4ad9dc differs
+  only in docs), same IsaacLab 157c6b7, same go1_paper model files (sha256 compared), scripts copied from the gpu1 run.
+- The report was then produced locally with the registered command (d96_report.py, same image), report.txt here.

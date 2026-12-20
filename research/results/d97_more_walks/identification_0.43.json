@@ -1,0 +1,233 @@
+{
+ "n1": {
+  "cond": "n",
+  "true": 0.43,
+  "A": {
+   "c": 0.41,
+   "raw": 0.43,
+   "offset": 0.02,
+   "err": -0.02,
+   "cls": "cap",
+   "ticks": 150,
+   "undecided": false,
+   "lo": 0.39,
+   "lo_nofloor": 0.39,
+   "covered": true
+  },
+  "B": {
+   "c": 0.41,
+   "raw": 0.43,
+   "offset": 0.02,
+   "err": -0.02,
+   "cls": "cap",
+   "ticks": 150,
+   "undecided": false,
+   "lo": 0.39,
+   "lo_nofloor": 0.39,
+   "covered": true
+  },
+  "falls_ident": 14,
+  "falls_offset": 12,
+  "settling": 1,
+  "walk_s": 180.0,
+  "lo": 0.39
+ },
+ "n2": {
+  "cond": "n",
+  "true": 0.43,
+  "A": {
+   "c": 0.38,
+   "raw": 0.43,
+   "offset": 0.05,
+   "err": -0.05,
+   "cls": "cap",
+   "ticks": 150,
+   "undecided": false,
+   "lo": 0.36,
+   "lo_nofloor": 0.36,
+   "covered": true
+  },
+  "B": {
+   "c": 0.38,
+   "raw": 0.43,
+   "offset": 0.05,
+   "err": -0.05,
+   "cls": "cap",
+   "ticks": 150,
+   "undecided": false,
+   "lo": 0.36,
+   "lo_nofloor": 0.36,
+   "covered": true
+  },
+  "falls_ident": 15,
+  "falls_offset": 8,
+  "settling": 2,
+  "walk_s": 180.0,
+  "lo": 0.36
+ },
+ "n3": {
+  "cond": "n",
+  "true": 0.43,
+  "A": {
+   "c": 0.46,
+   "raw": 0.46,
+   "offset": 0.0,
+   "err": 0.03,
+   "cls": "cap",
+   "ticks": 150,
+   "undecided": false,
+   "lo": 0.44,
+   "lo_nofloor": 0.44,
+   "covered": false
+  },
+  "B": {
+   "c": 0.45,
+   "raw": 0.45,
+   "offset": 0.0,
+   "err": 0.02,
+   "cls": "cap",
+   "ticks": 150,
+   "undecided": false,
+   "lo": 0.43,
+   "lo_nofloor": 0.43,
+   "covered": true
+  },
+  "falls_ident": 13,
+  "falls_offset": 13,
+  "settling": 4,
+  "walk_s": 180.0,
+  "lo": 0.44
+ },
+ "n4": {
+  "cond": "n",
+  "true": 0.43,
+  "A": {
+   "c": 0.45,
+   "raw": 0.44,
+   "offset": -0.01,
+   "err": 0.02,
+   "cls": "cap",
+   "ticks": 150,
+   "undecided": false,
+   "lo": 0.43,
+   "lo_nofloor": 0.43,
+   "covered": true
+  },
+  "B": {
+   "c": 0.45,
+   "raw": 0.44,
+   "offset": -0.01,
+   "err": 0.02,
+   "cls": "cap",
+   "ticks": 150,
+   "undecided": false,
+   "lo": 0.43,
+   "lo_nofloor": 0.43,
+   "covered": true
+  },
+  "falls_ident": 16,
+  "falls_offset": 9,
+  "settling": 4,
+  "walk_s": 180.0,
+  "lo": 0.43
+ },
+ "01": {
+  "cond": "0",
+  "true": 0.43,
+  "A": {
+   "c": 0.41,
+   "raw": 0.3,
+   "offset": -0.11,
+   "err": -0.02,
+   "cls": "cap",
+   "ticks": 150,
+   "undecided": false,
+   "lo": 0.39,
+   "lo_nofloor": 0.39,
+   "covered": true
+  },
+  "B": {
+   "c": 0.42,
+   "raw": 0.31,
+   "offset": -0.11,
+   "err": -0.01,
+   "cls": "cap",
+   "ticks": 150,
+   "undecided": false,
+   "lo": 0.4,
+   "lo_nofloor": 0.4,
+   "covered": true
+  },
+  "falls_ident": 8,
+  "falls_offset": 2,
+  "settling": 0,
+  "walk_s": 180.0,
+  "lo": 0.39
+ },
+ "02": {
+  "cond": "0",
+  "true": 0.43,
+  "A": {
+   "c": 0.43,
+   "raw": 0.3,
+   "offset": -0.13,
+   "err": 0.0,
+   "cls": "cap",
+   "ticks": 150,
+   "undecided": false,
+   "lo": 0.41,
+   "lo_nofloor": 0.41,
+   "covered": true
+  },
+  "B": {
+   "c": 0.44,
+   "raw": 0.31,
+   "offset": -0.13,
+   "err": 0.01,
+   "cls": "cap",
+   "ticks": 150,
+   "undecided": false,
+   "lo": 0.42,
+   "lo_nofloor": 0.42,
+   "covered": true
+  },
+  "falls_ident": 7,
+  "falls_offset": 2,
+  "settling": 0,
+  "walk_s": 180.0,
+  "lo": 0.41
+ },
+ "03": {
+  "cond": "0",
+  "true": 0.43,
+  "A": {
+   "c": 0.41,
+   "raw": 0.31,
+   "offset": -0.1,
+   "err": -0.02,
+   "cls": "cap",
+   "ticks": 150,
+   "undecided": false,
+   "lo": 0.39,
+   "lo_nofloor": 0.39,
+   "covered": true
+  },
+  "B": {
+   "c": 0.42,
+   "raw": 0.32,
+   "offset": -0.1,
+   "err": -0.01,
+   "cls": "cap",
+   "ticks": 150,
+   "undecided": false,
+   "lo": 0.4,
+   "lo_nofloor": 0.4,
+   "covered": true
+  },
+  "falls_ident": 7,
+  "falls_offset": 2,
+  "settling": 0,
+  "walk_s": 180.0,
+  "lo": 0.39
+ }
+}

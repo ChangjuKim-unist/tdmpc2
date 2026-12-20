@@ -1,0 +1,1 @@
+caps 0.33 0.36 0.43 bases 13000 13400 13800 sessions n 4 0 3 ident 6 x 5 s offset 6 x 10 s floor 0.28 eval_offset 30000 rounds 6 env_seeds 12 steps 3000 iters 1000
