@@ -43,7 +43,7 @@ echo "$(date -Iseconds) finished logs and reference"
 mapfile -t t < <(for c in n 0; do ens d98_t030_p1,d98_t030_p2,d98_t030_p3 d98_t030_ens3 $c; done)
 printf '%s\n' "${t[@]}" > tests.txt
 slot "${t[@]}"
-docker run --rm -v "$root:/run" -w /run/scripts simdist:latest python - > gate.txt 2>&1 <<'PY'
+docker run --rm -i -v "$root:/run" -w /run/scripts simdist:latest python - > gate.txt 2>&1 <<'PY'
 import sys
 sys.path.insert(0, ".")
 import d79_report as R
@@ -69,7 +69,7 @@ import glob, json, os, sys
 los = sorted({s["lo"] for s in json.load(open("identification_0.30.json")).values() if "lo" in s} | {0.28})
 for lo in los:
     k = f"k{round(lo * 100):03d}"
-    have = [d for d in (95, 96, 97) if os.path.isdir(f"{sys.argv[1]}/d{d}/run/checkpoints/students/d{d}_{k}_p4_76")]
+    have = [d for d in (95, 96, 97) if os.path.isfile(f"{sys.argv[1]}/d{d}/run/checkpoints/students/d{d}_{k}_p4_76/params.pkl")]
     print(f"{lo:.2f} {lo + 0.10:.2f} d{have[0] if have else 98}_{k}")
 PY
 j=()

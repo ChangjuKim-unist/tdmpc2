@@ -158,3 +158,14 @@ p22_online_correction.py
 p26_cover.py
 p26_floor.py
 p28_admit.py
+
+2026-12-21 00:40 KST: execution fixes after the gate stage (no criterion changed)
+- The gate check ran "docker run ... python - <<PY" without -i, so the container read no script, gate.txt stayed empty and the
+  driver took the "failed or errored" path at 00:24:42. Recomputed with -i and the same code: nuisance falls 3 (limit 25),
+  clean falls 0 (limit 5) -> GATE_PASS. -i added in d98_local_run.sh and in the gpu1 draft d98_run.sh.
+- The local mirror of the design-95/96 students held empty folders (files missed in the earlier copy), so the broad and fixed
+  tests of that path failed at once (status 1, no output folder). Students d95_k028..k036 and d96_broad/k032..k038 copied again
+  from gpu1 (read-only rsync); the 216 also used in design 97 match its students.sha256. cpst now checks params.pkl, the range
+  reuse check now looks for params.pkl instead of the folder.
+- finished.txt, report.txt, gate.txt, failures.txt of the error path renamed *.gate_error_0024 (kept). Driver restarted; finished
+  retrainings and tests are skipped by their own finished markers.
