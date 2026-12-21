@@ -1,0 +1,119 @@
+|계획|상한 · 조건|크기 오차 평균 (표준편차)|0.035 넘게 벗어남|종류 상한|세션당 걷기 낙상|걷는 시간 (초)|
+|---|---|---:|---:|---:|---:|---:|
+|model F · ident 6x5s · offset P48 6x10s · read argmin|0.33 · n|-0.157 (0.006)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read argmin|0.36 · n|-0.078 (0.007)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read argmin|0.43 · n|-0.150 (0.007)|100.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read argmin|0.33 · 0|-0.086 (0.006)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read argmin|0.36 · 0|-0.089 (0.007)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read argmin|0.43 · 0|-0.036 (0.010)|0.0%|0.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.0005|0.33 · n|-0.154 (0.005)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.0005|0.36 · n|-0.080 (0.006)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.0005|0.43 · n|-0.152 (0.005)|100.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.0005|0.33 · 0|-0.058 (0.005)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.0005|0.36 · 0|-0.060 (0.007)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.0005|0.43 · 0|-0.020 (0.005)|0.0%|0.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.001|0.33 · n|-0.159 (0.003)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.001|0.36 · n|-0.085 (0.006)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.001|0.43 · n|-0.154 (0.006)|100.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.001|0.33 · 0|-0.050 (0.007)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.001|0.36 · 0|-0.052 (0.008)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.001|0.43 · 0|-0.017 (0.007)|0.0%|0.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.002|0.33 · n|-0.156 (0.005)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.002|0.36 · n|-0.083 (0.007)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.002|0.43 · n|-0.151 (0.007)|100.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.002|0.33 · 0|-0.041 (0.005)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.002|0.36 · 0|-0.044 (0.007)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.002|0.43 · 0|-0.014 (0.006)|0.0%|0.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read argmin|0.33 · n|-0.097 (0.006)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read argmin|0.36 · n|-0.018 (0.008)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read argmin|0.43 · n|-0.091 (0.007)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read argmin|0.33 · 0|+0.003 (0.009)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read argmin|0.36 · 0|-0.001 (0.012)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read argmin|0.43 · 0|+0.052 (0.012)|42.8%|0.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.0005|0.33 · n|-0.092 (0.004)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.0005|0.36 · n|-0.018 (0.004)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.0005|0.43 · n|-0.090 (0.003)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.0005|0.33 · 0|+0.001 (0.009)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.0005|0.36 · 0|-0.001 (0.012)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.0005|0.43 · 0|+0.038 (0.009)|1.8%|0.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.001|0.33 · n|-0.092 (0.004)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.001|0.36 · n|-0.018 (0.007)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.001|0.43 · n|-0.087 (0.006)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.001|0.33 · 0|-0.002 (0.008)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.001|0.36 · 0|-0.004 (0.011)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.001|0.43 · 0|+0.031 (0.008)|0.0%|0.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.002|0.33 · n|-0.091 (0.004)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.002|0.36 · n|-0.018 (0.007)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.002|0.43 · n|-0.086 (0.006)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.002|0.33 · 0|-0.002 (0.009)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.002|0.36 · 0|-0.005 (0.012)|0.0%|100.0%|0.0|180|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.002|0.43 · 0|+0.026 (0.010)|0.0%|0.0%|0.0|180|
+|model F · ident 6x10s · offset P48 6x10s · read argmin|0.33 · n|-0.090 (0.008)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read argmin|0.36 · n|-0.059 (0.007)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read argmin|0.43 · n|-0.021 (0.010)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read argmin|0.33 · 0|-0.068 (0.007)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read argmin|0.36 · 0|-0.088 (0.008)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read argmin|0.43 · 0|-0.044 (0.006)|0.0%|0.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.0005|0.33 · n|-0.092 (0.005)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.0005|0.36 · n|-0.062 (0.004)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.0005|0.43 · n|-0.041 (0.008)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.0005|0.33 · 0|-0.039 (0.006)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.0005|0.36 · 0|-0.058 (0.008)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.0005|0.43 · 0|-0.020 (0.002)|0.0%|0.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.001|0.33 · n|-0.096 (0.005)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.001|0.36 · n|-0.067 (0.005)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.001|0.43 · n|-0.053 (0.007)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.001|0.33 · 0|-0.030 (0.008)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.001|0.36 · 0|-0.048 (0.008)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.001|0.43 · 0|-0.017 (0.006)|0.0%|0.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.002|0.33 · n|-0.094 (0.007)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.002|0.36 · n|-0.065 (0.006)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.002|0.43 · n|-0.062 (0.008)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.002|0.33 · 0|-0.021 (0.007)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.002|0.36 · 0|-0.039 (0.008)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.002|0.43 · 0|-0.012 (0.005)|0.0%|0.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read argmin|0.33 · n|-0.030 (0.007)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read argmin|0.36 · n|+0.000 (0.008)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read argmin|0.43 · n|+0.038 (0.009)|2.9%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read argmin|0.33 · 0|+0.021 (0.010)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read argmin|0.36 · 0|+0.000 (0.014)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read argmin|0.43 · 0|+0.044 (0.009)|10.7%|0.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.0005|0.33 · n|-0.029 (0.003)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.0005|0.36 · n|-0.000 (0.002)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.0005|0.43 · n|+0.021 (0.007)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.0005|0.33 · 0|+0.020 (0.009)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.0005|0.36 · 0|+0.000 (0.013)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.0005|0.43 · 0|+0.038 (0.008)|0.0%|0.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.001|0.33 · n|-0.029 (0.006)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.001|0.36 · n|+0.000 (0.006)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.001|0.43 · n|+0.014 (0.007)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.001|0.33 · 0|+0.018 (0.009)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.001|0.36 · 0|+0.000 (0.011)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.001|0.43 · 0|+0.031 (0.007)|0.0%|0.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.002|0.33 · n|-0.029 (0.006)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.002|0.36 · n|+0.000 (0.006)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.002|0.43 · n|+0.002 (0.007)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.002|0.33 · 0|+0.018 (0.010)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.002|0.36 · 0|+0.000 (0.013)|0.0%|100.0%|0.0|240|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.002|0.43 · 0|+0.027 (0.009)|0.0%|0.0%|0.0|240|
+
+|계획|자격|교란 세션당 걷기 낙상|걷는 시간 (초)|크기 오차 평균의 절댓값 평균|
+|---|---|---:|---:|---:|
+|model F · ident 6x5s · offset P48 6x10s · read argmin|없음|0.0|180|0.099|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.0005|없음|0.0|180|0.087|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.001|없음|0.0|180|0.086|
+|model F · ident 6x5s · offset P48 6x10s · read lb0.002|없음|0.0|180|0.081|
+|model F · ident 6x5s · offset P36 6x10s · read argmin|없음|0.0|180|0.044|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.0005|없음|0.0|180|0.040|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.001|없음|0.0|180|0.039|
+|model F · ident 6x5s · offset P36 6x10s · read lb0.002|없음|0.0|180|0.038|
+|model F · ident 6x10s · offset P48 6x10s · read argmin|없음|0.0|240|0.062|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.0005|없음|0.0|240|0.052|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.001|없음|0.0|240|0.052|
+|model F · ident 6x10s · offset P48 6x10s · read lb0.002|없음|0.0|240|0.049|
+|model F · ident 6x10s · offset P36 6x10s · read argmin|없음|0.0|240|0.022|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.0005|없음|0.0|240|0.018|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.001|없음|0.0|240|0.015|
+|model F · ident 6x10s · offset P36 6x10s · read lb0.002|없음|0.0|240|0.013|
+
+SELECTED NONE
