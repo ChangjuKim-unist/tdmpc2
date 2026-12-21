@@ -1,0 +1,95 @@
+"""Design 105: the hypothesis mixture for the identification walker, applied to an Isaac Lab ManagerBasedRLEnv.
+
+At every reset each environment independently either keeps the torque cap drawn by the cap DR (Go1DR's motor-strength event in
+PPO and recording, d41_collect's draw in DAgger labelling) with nominal gains (probability 1 - P_LEG), or becomes a one-leg fault:
+one leg drawn uniformly from FR, FL, RR, RL with K_p scale U(K_LEG) on its three joints (K_d fixed) and the nominal cap (23.7 N m).
+The cap of a leg-fault environment is put back to nominal in the actuator's compute, so it holds whatever order the reset hooks run
+in (d41_collect draws its caps after this patch's draw).
+
+Environment: D105_PLEG (default 0.5), D105_KLEG "lo,hi" (default 0,0.5), D105_SEED (default 105). attach(env) after the env is
+built (PPO wrapper, recorder); install() patches ManagerBasedRLEnv.__init__ for the DAgger labelling simulator."""
+import os
+
+import numpy as np
+
+import leg_fault
+
+LOG = []  # one (leg or "cap", K_p scale) per draw
+
+
+def params():
+    p = float(os.environ.get("D105_PLEG", "0.5"))
+    lo, hi = (float(x) for x in os.environ.get("D105_KLEG", "0,0.5").split(","))
+    assert 0.0 < p < 1.0 and 0.0 <= lo <= hi <= 1.0, (p, lo, hi)
+    return p, (lo, hi), int(os.environ.get("D105_SEED", "105"))
+
+
+def summary():
+    if not LOG:
+        return "no draws"
+    kinds = [k for k, _ in LOG]
+    legs = {leg: kinds.count(leg) for leg in leg_fault.LEGS}
+    ks = [k for kind, k in LOG if kind != "cap"]
+    return (f"{len(LOG)} draws, leg share {1 - kinds.count('cap') / len(LOG):.3f} {legs}, "
+            f"leg K_p scale {min(ks, default=float('nan')):.3f}-{max(ks, default=float('nan')):.3f}")
+
+
+def attach(env):
+    import torch
+    p, (lo, hi), seed = params()
+    act = env.scene["robot"].actuators["base_legs"]
+    assert torch.allclose(act.stiffness, torch.full_like(act.stiffness, leg_fault.KP)), act.stiffness[0]
+    assert float(act.effort_limit.max()) <= leg_fault.LIMIT + 1e-4, float(act.effort_limit.max())
+    nominal = torch.full_like(act.effort_limit, leg_fault.LIMIT)
+    leg_rows = torch.zeros(env.num_envs, dtype=torch.bool, device=act.effort_limit.device)
+    gen = np.random.default_rng(seed)
+
+    def draw(rows):
+        rows = np.asarray(rows, dtype=int)
+        if len(rows) == 0:
+            return
+        r = torch.as_tensor(rows, dtype=torch.long, device=act.stiffness.device)
+        act.stiffness[r] = leg_fault.KP
+        is_leg = gen.random(len(rows)) < p
+        which = gen.integers(len(leg_fault.LEGS), size=len(rows))
+        ks = gen.uniform(lo, hi, size=len(rows))
+        leg_rows[r.to(leg_rows.device)] = torch.as_tensor(is_leg, device=leg_rows.device)
+        for j, leg in enumerate(leg_fault.LEGS):
+            sel = is_leg & (which == j)
+            if sel.any():
+                leg_fault.set_leg_kp(act, leg, ks[sel], rows[sel])
+        before = len(LOG)
+        LOG.extend((leg_fault.LEGS[w], float(k)) if l else ("cap", 1.0) for l, w, k in zip(is_leg, which, ks))
+        if before == 0 or len(LOG) // 100000 > before // 100000:
+            print(f"D105 mixture: {summary()}", flush=True)
+
+    draw(np.arange(env.num_envs))
+    original_reset = env._reset_idx
+
+    def reset_idx(env_ids, *args, **kwargs):
+        out = original_reset(env_ids, *args, **kwargs)
+        draw(env_ids.cpu().numpy() if hasattr(env_ids, "cpu") else np.asarray(env_ids))
+        return out
+
+    env._reset_idx = reset_idx
+    original_compute = act.compute
+
+    def compute(*args, **kwargs):
+        if bool(leg_rows.any()):
+            act.effort_limit[leg_rows] = nominal[leg_rows]
+        return original_compute(*args, **kwargs)
+
+    act.compute = compute
+    print(f"D105 mixture attached: P_LEG {p}, leg K_p scale U({lo}, {hi}), seed {seed}, {env.num_envs} envs; {summary()}", flush=True)
+
+
+def install():
+    from isaaclab.envs import ManagerBasedRLEnv
+    original = ManagerBasedRLEnv.__init__
+
+    def init(self, *args, **kwargs):
+        original(self, *args, **kwargs)
+        attach(self)
+
+    ManagerBasedRLEnv.__init__ = init
+    print("D105 mixture patch installed", flush=True)
