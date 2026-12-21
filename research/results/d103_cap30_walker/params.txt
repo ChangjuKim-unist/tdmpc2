@@ -1,0 +1,1 @@
+caps 0.30 base 25000 sessions n 4 0 3 ident 6 x 10 s (student, speeds 0.9 1.2) offset 6 x 10 s P36 known 0.36 model F read lb0.002 class 0.998 1.05 1000000000 floor 0.28 eval_offset 60000 rounds 6 env_seeds 12 steps 3000 iters 1000

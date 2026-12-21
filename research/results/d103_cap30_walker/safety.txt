@@ -1,0 +1,2 @@
+0.30 n: walking falls per session 7.0 (design 98 28.5, limit 7.12), settling falls 72.0
+S met

@@ -1,0 +1,8 @@
+class thresholds ACCEPT 0.998 MARGIN 1.05 MIN_NONE 1000000000 MIN_FAULT 150
+0.30 n1 class cap c 0.09 (raw 0.22 off +0.13 err -0.21) range U(0.28, 0.38) no floor 0.07 covered True | B cap c 0.08 covered True | falls 7+0 settling 72 walk 240s
+0.30 n2 class cap c 0.09 (raw 0.22 off +0.13 err -0.21) range U(0.28, 0.38) no floor 0.07 covered True | B cap c 0.08 covered True | falls 7+0 settling 72 walk 240s
+0.30 n3 class cap c 0.09 (raw 0.22 off +0.13 err -0.21) range U(0.28, 0.38) no floor 0.07 covered True | B cap c 0.08 covered True | falls 7+0 settling 72 walk 240s
+0.30 n4 class cap c 0.09 (raw 0.22 off +0.13 err -0.21) range U(0.28, 0.38) no floor 0.07 covered True | B cap c 0.08 covered True | falls 7+0 settling 72 walk 240s
+0.30 01 class cap c 0.31 (raw 0.42 off +0.11 err +0.01) range U(0.29, 0.39) no floor 0.29 covered True | B cap c 0.31 covered True | falls 0+0 settling 36 walk 240s
+0.30 02 class cap c 0.31 (raw 0.42 off +0.11 err +0.01) range U(0.29, 0.39) no floor 0.29 covered True | B cap c 0.31 covered True | falls 0+0 settling 36 walk 240s
+0.30 03 class cap c 0.31 (raw 0.42 off +0.11 err +0.01) range U(0.29, 0.39) no floor 0.29 covered True | B cap c 0.31 covered True | falls 0+0 settling 36 walk 240s
