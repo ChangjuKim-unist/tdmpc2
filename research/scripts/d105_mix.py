@@ -72,6 +72,7 @@ def attach(env):
         return out
 
     env._reset_idx = reset_idx
+    env._d105_leg_rows = leg_rows
     original_compute = act.compute
 
     def compute(*args, **kwargs):
@@ -81,6 +82,25 @@ def attach(env):
 
     act.compute = compute
     print(f"D105 mixture attached: P_LEG {p}, leg K_p scale U({lo}, {hi}), seed {seed}, {env.num_envs} envs; {summary()}", flush=True)
+
+
+def check(env, lo, hi):
+    """Design-45 range check for a mixed environment: cap rows hold caps in [lo, hi] x 23.7 N m with spread and nominal gains;
+    leg rows hold a leg K_p scale below 1 and a cap that is nominal (after the actuator compute) or still the drawn one."""
+    import torch
+    u = env.unwrapped
+    act = u.scene["robot"].actuators["base_legs"]
+    legs = u._d105_leg_rows
+    lim, kp = act.effort_limit, act.stiffness
+    cap, leg = lim[~legs], lim[legs]
+    assert 0 < int(legs.sum()) < u.num_envs, int(legs.sum())
+    assert leg_fault.LIMIT * lo - 1e-4 <= float(cap.min()) and float(cap.max()) <= leg_fault.LIMIT * hi + 1e-4, (float(cap.min()), float(cap.max()))
+    assert float(cap.max() - cap.min()) > min(1.0, 0.5 * leg_fault.LIMIT * (hi - lo)), (float(cap.min()), float(cap.max()))
+    assert torch.allclose(kp[~legs], torch.full_like(kp[~legs], leg_fault.KP))
+    assert float(kp[legs].min(dim=1).values.max()) < leg_fault.KP and float(leg.max()) <= leg_fault.LIMIT + 1e-4
+    nominal = int((leg.min(dim=1).values > leg_fault.LIMIT - 1e-4).sum())
+    print(f"D105 check: {int((~legs).sum())} cap rows {float(cap.min()):.3f}-{float(cap.max()):.3f} Nm, {int(legs.sum())} leg rows "
+          f"({nominal} at the nominal cap)", flush=True)
 
 
 def install():

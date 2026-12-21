@@ -27,6 +27,8 @@ def train():
         return original(env, condition)
 
     conditions.ConditionEnvWrapper = wrapper
+    # d45_expert's first-reset range check would see the leg rows' nominal cap; check cap rows and leg rows separately instead.
+    d45_expert.check_range = lambda env: d105_mix.check(env, *d45_expert.RANGE)
     d67_expert.train()
 
 
