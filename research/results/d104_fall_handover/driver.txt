@@ -1,0 +1,6 @@
+2026-12-22T05:18:05+09:00 d104 starting
+missing logs
+2026-12-22T06:33:01+09:00 d104 starting
+2026-12-22T06:35:31+09:00 finished logs
+2026-12-22T06:35:52+09:00 finished scoring
+2026-12-22T06:36:11+09:00 finished report: VERDICT PASS
