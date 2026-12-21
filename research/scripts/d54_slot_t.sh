@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Design 99 (gpu1): d54_slot.sh with time limits. Takes the first free slot of 0-3 (GPU = slot, one Isaac job per GPU) whose GPU
+# Design 99 (gpu1): d54_slot.sh with time limits (design 100 adds d100_log_job.sh). Takes the first free slot of 0-3 (GPU = slot, one Isaac job per GPU) whose GPU
 # is not used by anyone else (memory <= 600 MiB when we hold the slot), then runs SCRIPT under a time limit (retraining 4 h,
 # logs and tests 25 min). On timeout or failure it stops this job's containers (matched by a key in their mount sources; only
 # our simdist containers), records the attempt in failures.txt and retries once on a free slot. Usage: d54_slot_t.sh SCRIPT ARGS...
@@ -10,6 +10,7 @@ tag() { printf '%03d_%03d' "$(python3 -c "print(round($1 * 100))")" "$(python3 -
 case "$(basename "$script")" in
     d93_slotjob.sh) limit=4h; key="/$5_$(tag "$3" "$4")";;   # none SEED LO HI PREFIX SEEDS...
     d94_log_job.sh|d99_log_job.sh) limit=25m; key="/logs/$1/";;  # NAME ALPHA SEED COND SECONDS [MEMBERS]
+    d100_log_job.sh) limit=25m; key="/$1/";;                   # NAME ... (LOGROOT may differ from logs)
     d84_job.sh) limit=25m; key="/eval/$5/$6/$3_$4_s$7";;       # D84_MEMBERS=.. D66_NUISANCE=.. NAME COND CAP UNIT OFFSET
     *) echo "unknown job $script" >&2; exit 2;;
 esac
