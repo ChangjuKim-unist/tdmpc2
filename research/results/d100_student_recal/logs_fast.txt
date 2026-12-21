@@ -1,0 +1,16 @@
+scripts/d100_log_job.sh fcap43_n_20901 0.43 20901 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
+scripts/d100_log_job.sh fcap43_n_20902 0.43 20902 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
+scripts/d100_log_job.sh fcap43_n_20903 0.43 20903 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
+scripts/d100_log_job.sh fcap43_n_20904 0.43 20904 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
+scripts/d100_log_job.sh fcap43_0_20911 0.43 20911 0 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
+scripts/d100_log_job.sh fcap43_0_20912 0.43 20912 0 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
+scripts/d100_log_job.sh fcap43_0_20913 0.43 20913 0 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
+scripts/d100_log_job.sh fcap43_0_20914 0.43 20914 0 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
+scripts/d100_log_job.sh fcap48_n_20921 0.48 20921 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
+scripts/d100_log_job.sh fcap48_n_20922 0.48 20922 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
+scripts/d100_log_job.sh fcap48_n_20923 0.48 20923 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
+scripts/d100_log_job.sh fcap48_n_20924 0.48 20924 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
+scripts/d100_log_job.sh fcap48_0_20931 0.48 20931 0 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
+scripts/d100_log_job.sh fcap48_0_20932 0.48 20932 0 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
+scripts/d100_log_job.sh fcap48_0_20933 0.48 20933 0 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
+scripts/d100_log_job.sh fcap48_0_20934 0.48 20934 0 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
