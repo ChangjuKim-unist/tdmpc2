@@ -56,7 +56,8 @@ def main():
             out[(g, c)] = {k: v.count(k) / M for k in set(v)}
     fa = {c: 1 - out[("none", c)].get("none", 0.0) for c in "n0"}
     cf = {(g, c): out[(g, c)].get("cap", 0.0) for g in GROUPS[1:] for c in "n0"}
-    print(f"\n판정 설정 ACCEPT {SETTING[0]} · MARGIN {SETTING[1]} · 고장 없음은 끝에서만, 식별 {T}초, 무작위 6개 묶음 {M}개")
+    mn = "고장 없음은 끝에서만" if SETTING[2] >= 10 ** 9 else f"고장 없음 최소 {SETTING[2]}틱"
+    print(f"\n판정 설정 ACCEPT {SETTING[0]} · MARGIN {SETTING[1]} · {mn}, 식별 {T}초, 무작위 6개 묶음 {M}개")
     print("\n|무엇을 재나|교란|교란 없음|한도|")
     print("|---|---:|---:|---:|")
     print(f"|오경보 (고장 없음 묶음을 고장으로 판정)|{100 * fa['n']:.1f}%|{100 * fa['0']:.1f}%|1%|")
