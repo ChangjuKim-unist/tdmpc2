@@ -1,0 +1,127 @@
+등록 안 함 (설계 112 등록 전). 설계 108 학생 FL·RR 다리 로그로 맞춘 모형으로 설계 110 단계 B 로그의 첫 속도 칸 앞 T행을 본 것. F = 재보정 없음, P = 다리 걷기를 더해 다시 맞춤(설계 112의 모델 L과 같은 방식, FR·RL 보정 없음), C = 다리 K_p 0 가설만 그 다리 걷기로 따로 맞춤. "best" = 가장 좋은 가설의 무리별 로그 수, margin = 다리가 가장 좋을 때 나머지 무리 최소 J / 그 J.
+legFL0   0 C T 25 best: FL 11, RR 1 | leg-best margin min 1.137 med 1.745
+legFL0   0 C T 50 best: FL 12 | leg-best margin min 1.673 med 1.991
+legFL0   0 C T100 best: FL 12 | leg-best margin min 1.951 med 2.403
+legFL0   0 F T 25 best: ALL 4, FL 8 | leg-best margin min 1.000 med 1.026
+legFL0   0 F T 50 best: ALL 8, FL 4 | leg-best margin min 1.013 med 1.023
+legFL0   0 F T100 best: ALL 9, FL 3 | leg-best margin min 1.004 med 1.011
+legFL0   0 P T 25 best: ALL 1, FL 11 | leg-best margin min 1.107 med 1.241
+legFL0   0 P T 50 best: FL 12 | leg-best margin min 1.073 med 1.217
+legFL0   0 P T100 best: FL 12 | leg-best margin min 1.161 med 1.271
+legFL0   n C T 25 best: FL 12 | leg-best margin min 1.634 med 2.026
+legFL0   n C T 50 best: FL 12 | leg-best margin min 1.814 med 2.247
+legFL0   n C T100 best: FL 12 | leg-best margin min 2.470 med 2.892
+legFL0   n F T 25 best: FL 12 | leg-best margin min 1.044 med 1.162
+legFL0   n F T 50 best: FL 12 | leg-best margin min 1.081 med 1.165
+legFL0   n F T100 best: FL 12 | leg-best margin min 1.068 med 1.166
+legFL0   n P T 25 best: FL 12 | leg-best margin min 1.245 med 1.453
+legFL0   n P T 50 best: FL 12 | leg-best margin min 1.290 med 1.383
+legFL0   n P T100 best: FL 12 | leg-best margin min 1.380 med 1.420
+legRR0   0 C T 25 best: RR 12 | leg-best margin min 3.893 med 9.130
+legRR0   0 C T 50 best: RR 12 | leg-best margin min 5.736 med 12.122
+legRR0   0 C T100 best: RR 12 | leg-best margin min 7.192 med 10.245
+legRR0   0 F T 25 best: RR 12 | leg-best margin min 1.015 med 1.031
+legRR0   0 F T 50 best: ALL 7, RR 5 | leg-best margin min 1.011 med 1.020
+legRR0   0 F T100 best: ALL 11, RR 1 | leg-best margin min 1.001 med 1.001
+legRR0   0 P T 25 best: RR 12 | leg-best margin min 1.296 med 1.624
+legRR0   0 P T 50 best: RR 12 | leg-best margin min 1.323 med 1.460
+legRR0   0 P T100 best: RR 12 | leg-best margin min 1.065 med 1.212
+legRR0   n C T 25 best: RR 12 | leg-best margin min 3.061 med 10.263
+legRR0   n C T 50 best: RR 12 | leg-best margin min 3.581 med 5.923
+legRR0   n C T100 best: RR 12 | leg-best margin min 6.346 med 8.511
+legRR0   n F T 25 best: RR 12 | leg-best margin min 1.043 med 1.149
+legRR0   n F T 50 best: RR 12 | leg-best margin min 1.078 med 1.112
+legRR0   n F T100 best: ALL 3, RR 9 | leg-best margin min 1.031 med 1.073
+legRR0   n P T 25 best: RR 12 | leg-best margin min 1.253 med 1.584
+legRR0   n P T 50 best: RR 12 | leg-best margin min 1.279 med 1.361
+legRR0   n P T100 best: ALL 1, RR 11 | leg-best margin min 1.019 med 1.392
+none     0 C T 25 best: FL 9, RL 15 | leg-best margin min 1.000 med 1.048
+none     0 C T 50 best: FL 9, RL 15 | leg-best margin min 1.000 med 1.026
+none     0 C T100 best: RL 13, cap 3, none 8 | leg-best margin min 1.002 med 1.015
+none     0 F T 25 best: FL 9, RL 15 | leg-best margin min 1.000 med 1.048
+none     0 F T 50 best: FL 9, RL 15 | leg-best margin min 1.000 med 1.026
+none     0 F T100 best: RL 13, cap 3, none 8 | leg-best margin min 1.002 med 1.015
+none     0 P T 25 best: FL 1, RL 1, RR 16, cap 6 | leg-best margin min 1.004 med 1.010
+none     0 P T 50 best: RL 1, RR 22, none 1 | leg-best margin min 1.001 med 1.012
+none     0 P T100 best: RL 1, RR 2, cap 8, none 13 | leg-best margin min 1.000 med 1.003
+none     n C T 25 best: ALL 2, RL 17, RR 1, cap 4 | leg-best margin min 1.003 med 1.046
+none     n C T 50 best: RL 17, cap 7 | leg-best margin min 1.003 med 1.028
+none     n C T100 best: RL 3, cap 21 | leg-best margin min 1.000 med 1.011
+none     n F T 25 best: ALL 2, RL 17, RR 1, cap 4 | leg-best margin min 1.003 med 1.046
+none     n F T 50 best: RL 17, cap 7 | leg-best margin min 1.003 med 1.028
+none     n F T100 best: RL 3, cap 21 | leg-best margin min 1.000 med 1.011
+none     n P T 25 best: RL 3, RR 7, cap 14 | leg-best margin min 1.003 med 1.019
+none     n P T 50 best: RR 5, cap 19 | leg-best margin min 1.006 med 1.011
+none     n P T100 best: cap 24
+pcap30   0 C T 25 best: FL 2, RR 10 | leg-best margin min 1.139 med 1.402
+pcap30   0 C T 50 best: FL 2, RR 10 | leg-best margin min 1.144 med 2.013
+pcap30   0 C T100 best: FL 1, RR 10, cap 1 | leg-best margin min 1.020 med 1.494
+pcap30   0 F T 25 best: ALL 1, RL 1, cap 10 | leg-best margin min 1.071 med 1.071
+pcap30   0 F T 50 best: ALL 2, cap 10
+pcap30   0 F T100 best: ALL 3, cap 9
+pcap30   0 P T 25 best: ALL 2, cap 10
+pcap30   0 P T 50 best: cap 12
+pcap30   0 P T100 best: cap 12
+pcap30   n C T 25 best: FL 1, RR 11 | leg-best margin min 1.086 med 1.494
+pcap30   n C T 50 best: RR 12 | leg-best margin min 1.044 med 1.250
+pcap30   n C T100 best: RR 7, cap 5 | leg-best margin min 1.037 med 1.152
+pcap30   n F T 25 best: ALL 5, cap 7
+pcap30   n F T 50 best: ALL 1, cap 11
+pcap30   n F T100 best: ALL 2, cap 10
+pcap30   n P T 25 best: ALL 4, cap 8
+pcap30   n P T 50 best: ALL 1, cap 11
+pcap30   n P T100 best: ALL 2, cap 10
+pcap33   0 C T 25 best: FL 6, RR 5, cap 1 | leg-best margin min 1.013 med 1.037
+pcap33   0 C T 50 best: RR 8, cap 4 | leg-best margin min 1.054 med 1.397
+pcap33   0 C T100 best: RR 4, cap 8 | leg-best margin min 1.011 med 1.053
+pcap33   0 F T 25 best: cap 12
+pcap33   0 F T 50 best: cap 12
+pcap33   0 F T100 best: cap 12
+pcap33   0 P T 25 best: cap 12
+pcap33   0 P T 50 best: cap 12
+pcap33   0 P T100 best: cap 12
+pcap33   n C T 25 best: RR 12 | leg-best margin min 1.054 med 1.203
+pcap33   n C T 50 best: RR 8, cap 4 | leg-best margin min 1.051 med 1.145
+pcap33   n C T100 best: RR 1, cap 11 | leg-best margin min 1.021 med 1.021
+pcap33   n F T 25 best: ALL 5, FL 1, cap 6 | leg-best margin min 1.012 med 1.012
+pcap33   n F T 50 best: cap 12
+pcap33   n F T100 best: cap 12
+pcap33   n P T 25 best: cap 12
+pcap33   n P T 50 best: cap 12
+pcap33   n P T100 best: cap 12
+pcap36   0 C T 25 best: FL 7, RR 5 | leg-best margin min 1.016 med 1.079
+pcap36   0 C T 50 best: RR 6, cap 6 | leg-best margin min 1.015 med 1.378
+pcap36   0 C T100 best: RR 4, cap 8 | leg-best margin min 1.053 med 1.207
+pcap36   0 F T 25 best: ALL 5, cap 7
+pcap36   0 F T 50 best: cap 12
+pcap36   0 F T100 best: cap 12
+pcap36   0 P T 25 best: cap 12
+pcap36   0 P T 50 best: cap 12
+pcap36   0 P T100 best: cap 12
+pcap36   n C T 25 best: RR 11, cap 1 | leg-best margin min 1.018 med 1.090
+pcap36   n C T 50 best: RR 2, cap 10 | leg-best margin min 1.043 med 1.080
+pcap36   n C T100 best: cap 12
+pcap36   n F T 25 best: ALL 1, cap 11
+pcap36   n F T 50 best: cap 12
+pcap36   n F T100 best: cap 12
+pcap36   n P T 25 best: cap 12
+pcap36   n P T 50 best: cap 12
+pcap36   n P T100 best: cap 12
+pcap43   0 C T 25 best: RR 3, cap 6, none 3 | leg-best margin min 1.004 med 1.100
+pcap43   0 C T 50 best: RR 1, cap 9, none 2 | leg-best margin min 1.886 med 1.886
+pcap43   0 C T100 best: RR 1, cap 10, none 1 | leg-best margin min 1.091 med 1.091
+pcap43   0 F T 25 best: RR 1, cap 8, none 3 | leg-best margin min 1.004 med 1.004
+pcap43   0 F T 50 best: cap 10, none 2
+pcap43   0 F T100 best: cap 11, none 1
+pcap43   0 P T 25 best: RR 4, cap 7, none 1 | leg-best margin min 1.001 med 1.003
+pcap43   0 P T 50 best: RR 2, cap 6, none 4 | leg-best margin min 1.002 med 1.002
+pcap43   0 P T100 best: cap 11, none 1
+pcap43   n C T 25 best: FL 9, RR 1, cap 2 | leg-best margin min 1.025 med 1.162
+pcap43   n C T 50 best: cap 12
+pcap43   n C T100 best: cap 12
+pcap43   n F T 25 best: ALL 1, cap 11
+pcap43   n F T 50 best: cap 12
+pcap43   n F T100 best: cap 12
+pcap43   n P T 25 best: cap 12
+pcap43   n P T 50 best: cap 12
+pcap43   n P T100 best: cap 12
