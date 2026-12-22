@@ -1,0 +1,1 @@
+ndr fric=0.4:1.0,mass=-1.0:3.0,delay=0.5 pleg 0.5 kleg 0,0.5 speeds 0.9,1.2 seed_base 1050 hold 1 rounds 6 env_seeds 12 steps 3000 iters 1000
