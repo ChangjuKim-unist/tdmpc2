@@ -20,7 +20,7 @@ LOG = []  # one (leg or "cap", K_p scale) per draw
 def params():
     p = float(os.environ.get("D105_PLEG", "0.5"))
     lo, hi = (float(x) for x in os.environ.get("D105_KLEG", "0,0.5").split(","))
-    assert 0.0 < p < 1.0 and 0.0 <= lo <= hi <= 1.0, (p, lo, hi)
+    assert 0.0 < p <= 1.0 and 0.0 <= lo <= hi <= 1.0, (p, lo, hi)  # design 106: P_LEG 1 = leg faults only (leg teacher)
     return p, (lo, hi), int(os.environ.get("D105_SEED", "105"))
 
 
@@ -93,13 +93,18 @@ def check(env, lo, hi):
     legs = u._d105_leg_rows
     lim, kp = act.effort_limit, act.stiffness
     cap, leg = lim[~legs], lim[legs]
-    assert 0 < int(legs.sum()) < u.num_envs, int(legs.sum())
-    assert leg_fault.LIMIT * lo - 1e-4 <= float(cap.min()) and float(cap.max()) <= leg_fault.LIMIT * hi + 1e-4, (float(cap.min()), float(cap.max()))
-    assert float(cap.max() - cap.min()) > min(1.0, 0.5 * leg_fault.LIMIT * (hi - lo)), (float(cap.min()), float(cap.max()))
-    assert torch.allclose(kp[~legs], torch.full_like(kp[~legs], leg_fault.KP))
+    if params()[0] < 1.0:
+        assert 0 < int(legs.sum()) < u.num_envs, int(legs.sum())
+        assert leg_fault.LIMIT * lo - 1e-4 <= float(cap.min()) and float(cap.max()) <= leg_fault.LIMIT * hi + 1e-4, (float(cap.min()), float(cap.max()))
+        assert float(cap.max() - cap.min()) > min(1.0, 0.5 * leg_fault.LIMIT * (hi - lo)), (float(cap.min()), float(cap.max()))
+        assert torch.allclose(kp[~legs], torch.full_like(kp[~legs], leg_fault.KP))
+        span = f"{float(cap.min()):.3f}-{float(cap.max()):.3f} Nm"
+    else:  # design 106: leg teacher, every row is a leg fault
+        assert bool(legs.all()), int(legs.sum())
+        span = "none"
     assert float(kp[legs].min(dim=1).values.max()) < leg_fault.KP and float(leg.max()) <= leg_fault.LIMIT + 1e-4
     nominal = int((leg.min(dim=1).values > leg_fault.LIMIT - 1e-4).sum())
-    print(f"D105 check: {int((~legs).sum())} cap rows {float(cap.min()):.3f}-{float(cap.max()):.3f} Nm, {int(legs.sum())} leg rows "
+    print(f"D105 check: {int((~legs).sum())} cap rows {span}, {int(legs.sum())} leg rows "
           f"({nominal} at the nominal cap)", flush=True)
 
 
