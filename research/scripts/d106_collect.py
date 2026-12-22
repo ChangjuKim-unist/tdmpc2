@@ -52,7 +52,13 @@ if __name__ == "__main__":
               f"leg rows <- {leg_path}", flush=True)
 
     batch.BatchSim.__init__ = init
+    app_close = batch.simulation_app.close
+
+    def close(*args, **kwargs):  # d41_collect closes the app in its finally block, which ends the process
+        print(f"D105 collect draws: {d105_mix.summary()}", flush=True)
+        print(f"D106 teacher calls {counts['calls']}, row labels: leg {counts['leg_labels']}, cap {counts['cap_labels']}", flush=True)
+        return app_close(*args, **kwargs)
+
+    batch.simulation_app.close = close
     import d41_collect
     d41_collect.main()
-    print(f"D105 collect draws: {d105_mix.summary()}", flush=True)
-    print(f"D106 teacher calls {counts['calls']}, row labels: leg {counts['leg_labels']}, cap {counts['cap_labels']}", flush=True)
