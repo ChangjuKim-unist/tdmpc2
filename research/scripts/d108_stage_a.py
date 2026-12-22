@@ -16,6 +16,9 @@ from d102_dev import Steps  # noqa: E402
 
 SETTING = (0.998, 1.05, 10 ** 9)  # design 102 stage A
 T, LIMIT = 10, 0.01
+if __import__("os").environ.get("D108_SETTING"):  # design 111: "ACCEPT MARGIN MIN_NONE IDENT_SECONDS" (default unchanged)
+    _a, _m, _n, _t = __import__("os").environ["D108_SETTING"].split()
+    SETTING, T = (float(_a), float(_m), int(_n)), int(_t)
 GROUPS = ("none", "legFL0", "legRR0")
 
 
