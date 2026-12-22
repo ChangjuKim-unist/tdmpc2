@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Design 99 (gpu1): d54_slot.sh with time limits (design 100 adds d100_log_job.sh, design 104 d104_planner_log_job.sh, design 105 d105_slotjob.sh, design 106 d106_slotjob.sh, d106_teacher.sh and d106_tlog_job.sh). Takes the first free slot of 0-3 (GPU = slot, one Isaac job per GPU) whose GPU
+# Design 99 (gpu1): d54_slot.sh with time limits (design 100 adds d100_log_job.sh, design 104 d104_planner_log_job.sh, design 105 d105_slotjob.sh, design 106 d106_slotjob.sh, d106_teacher.sh and d106_tlog_job.sh, design 107 d107_slotjob.sh, d107_teacher.sh, d107_log_job.sh, d107_tlog_job.sh). Takes the first free slot of 0-3 (GPU = slot, one Isaac job per GPU) whose GPU
 # is not used by anyone else (memory <= 600 MiB when we hold the slot), then runs SCRIPT under a time limit (retraining 4 h,
 # logs and tests 25 min). On timeout or failure it stops this job's containers (matched by a key in their mount sources; only
 # our simdist containers), records the attempt in failures.txt and retries once on a free slot. Usage: d54_slot_t.sh SCRIPT ARGS...
@@ -11,8 +11,10 @@ case "$(basename "$script")" in
     d93_slotjob.sh|d105_slotjob.sh) limit=4h; key="/$5_$(tag "$3" "$4")";;   # none SEED LO HI PREFIX SEEDS...
     d106_slotjob.sh) limit=4h; key="/$2_028_038";;              # SEED PREFIX SEEDS...
     d106_teacher.sh) limit=2h; key="/$2_028_038";;              # SEED PREFIX
+    d107_slotjob.sh) limit=4h; key="/$2_028_038";;              # SEED PREFIX SEEDS...
+    d107_teacher.sh) limit=2h; key="/$3_028_038";;              # SEED LEG PREFIX
     d94_log_job.sh|d99_log_job.sh|d104_planner_log_job.sh) limit=25m; key="/logs/$1/";;  # NAME ALPHA SEED COND SECONDS [MEMBERS|LEG]
-    d100_log_job.sh|d106_tlog_job.sh) limit=25m; key="/$1/";;  # NAME ... (LOGROOT may differ from logs)
+    d100_log_job.sh|d106_tlog_job.sh|d107_log_job.sh|d107_tlog_job.sh) limit=25m; key="/$1/";;  # NAME ... (LOGROOT may differ)
     d84_job.sh) limit=25m; key="/eval/$5/$6/$3_$4_s$7";;       # D84_MEMBERS=.. D66_NUISANCE=.. NAME COND CAP UNIT OFFSET
     *) echo "unknown job $script" >&2; exit 2;;
 esac

@@ -7,7 +7,9 @@ The cap of a leg-fault environment is put back to nominal in the actuator's comp
 in (d41_collect draws its caps after this patch's draw).
 
 Environment: D105_PLEG (default 0.5), D105_KLEG "lo,hi" (default 0,0.5), D105_SEED (default 105). attach(env) after the env is
-built (PPO wrapper, recorder); install() patches ManagerBasedRLEnv.__init__ for the DAgger labelling simulator."""
+built (PPO wrapper, recorder); install() patches ManagerBasedRLEnv.__init__ for the DAgger labelling simulator.
+Design 107: D105_LEGS = comma-separated subset of FR,FL,RR,RL that a leg fault may hit (default all four; the draw is unchanged
+then), and env._d105_leg_idx holds each row's leg index in leg_fault.LEGS (-1 for cap rows)."""
 import os
 
 import numpy as np
@@ -15,6 +17,14 @@ import numpy as np
 import leg_fault
 
 LOG = []  # one (leg or "cap", K_p scale) per draw
+
+
+def legs():
+    """Design 107: the legs a leg fault may hit (D105_LEGS, default all four in leg_fault.LEGS order)."""
+    v = os.environ.get("D105_LEGS", "")
+    out = tuple(x for x in v.split(",") if x) if v else leg_fault.LEGS
+    assert out and all(x in leg_fault.LEGS for x in out) and len(set(out)) == len(out), out
+    return out
 
 
 def params():
@@ -42,6 +52,8 @@ def attach(env):
     assert float(act.effort_limit.max()) <= leg_fault.LIMIT + 1e-4, float(act.effort_limit.max())
     nominal = torch.full_like(act.effort_limit, leg_fault.LIMIT)
     leg_rows = torch.zeros(env.num_envs, dtype=torch.bool, device=act.effort_limit.device)
+    leg_idx = torch.full((env.num_envs,), -1, dtype=torch.long, device=act.effort_limit.device)
+    allowed = legs()
     gen = np.random.default_rng(seed)
 
     def draw(rows):
@@ -51,15 +63,17 @@ def attach(env):
         r = torch.as_tensor(rows, dtype=torch.long, device=act.stiffness.device)
         act.stiffness[r] = leg_fault.KP
         is_leg = gen.random(len(rows)) < p
-        which = gen.integers(len(leg_fault.LEGS), size=len(rows))
+        which = gen.integers(len(allowed), size=len(rows))
         ks = gen.uniform(lo, hi, size=len(rows))
         leg_rows[r.to(leg_rows.device)] = torch.as_tensor(is_leg, device=leg_rows.device)
-        for j, leg in enumerate(leg_fault.LEGS):
+        full = np.array([leg_fault.LEGS.index(allowed[w]) for w in which], dtype=np.int64)
+        leg_idx[r.to(leg_idx.device)] = torch.as_tensor(np.where(is_leg, full, -1), device=leg_idx.device)
+        for j, leg in enumerate(allowed):
             sel = is_leg & (which == j)
             if sel.any():
                 leg_fault.set_leg_kp(act, leg, ks[sel], rows[sel])
         before = len(LOG)
-        LOG.extend((leg_fault.LEGS[w], float(k)) if l else ("cap", 1.0) for l, w, k in zip(is_leg, which, ks))
+        LOG.extend((allowed[w], float(k)) if l else ("cap", 1.0) for l, w, k in zip(is_leg, which, ks))
         if before == 0 or len(LOG) // 100000 > before // 100000:
             print(f"D105 mixture: {summary()}", flush=True)
 
@@ -73,6 +87,7 @@ def attach(env):
 
     env._reset_idx = reset_idx
     env._d105_leg_rows = leg_rows
+    env._d105_leg_idx = leg_idx
     original_compute = act.compute
 
     def compute(*args, **kwargs):
@@ -82,6 +97,7 @@ def attach(env):
 
     act.compute = compute
     print(f"D105 mixture attached: P_LEG {p}, leg K_p scale U({lo}, {hi}), seed {seed}, {env.num_envs} envs; {summary()}", flush=True)
+    print(f"D105 legs {list(allowed)}", flush=True)
 
 
 def check(env, lo, hi):

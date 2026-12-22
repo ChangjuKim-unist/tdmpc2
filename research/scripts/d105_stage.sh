@@ -22,7 +22,7 @@ run() {
         --security-opt "seccomp=$HOME/simdist-docker/seccomp-clone3.json" \
         -e ACCEPT_EULA=Y -e PRIVACY_CONSENT=Y -e PYTHONUNBUFFERED=1 -e WANDB_MODE=disabled \
         -e PYTHONDONTWRITEBYTECODE=1 -e XLA_PYTHON_CLIENT_PREALLOCATE=false \
-        -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=2 -e SIMDIST_RL_DIR=/work/rl -e "D45_RANGE=${D45_RANGE:-0.3,1.0}" -e "D67_NDR=${D67_NDR:?}" -e "D81_PPO_SEED=${D81_PPO_SEED:-1}" -e "D53_ITERS=${D53_ITERS:-240}" -e "D105_PLEG=${D105_PLEG:?}" -e "D105_KLEG=${D105_KLEG:?}" -e "D105_SEED=${D105_SEED:?}" -e "D62_HOLD=${D62_HOLD:-0}" \
+        -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=2 -e SIMDIST_RL_DIR=/work/rl -e "D45_RANGE=${D45_RANGE:-0.3,1.0}" -e "D67_NDR=${D67_NDR:?}" -e "D81_PPO_SEED=${D81_PPO_SEED:-1}" -e "D53_ITERS=${D53_ITERS:-240}" -e "D105_PLEG=${D105_PLEG:?}" -e "D105_KLEG=${D105_KLEG:?}" -e "D105_SEED=${D105_SEED:?}" -e "D62_HOLD=${D62_HOLD:-0}" -e "D105_LEGS=${D105_LEGS:-}" \
         -v "$sim:/workspace/simdist:ro" -v "$root/scripts:/experiment:ro" -v "$arm:/work" \
         -v "/mnt/newssd/cjkim/simdist/rl/$paper:/work/rl/$paper:ro" -v "$arm/datasets:/workspace/simdist/datasets" \
         -v "$arm/models:/workspace/simdist/checkpoints/models" -v "$sim/checkpoints/models/go1_paper:/workspace/simdist/checkpoints/models/go1_paper:ro" \
