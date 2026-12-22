@@ -1,0 +1,10 @@
+|설계 · 폴더|칸|로그|서로 다른 궤적|walker|단위 수|같은 단위끼리 같은 로그|
+|---|---|---:|---:|---|---:|---|
+|d107 · tlogs|tFL0_0|12|12|student|1|아니오|
+|d107 · tlogs|tFL0_n|12|12|student|1|아니오|
+|d107 · tlogs|tRR0_0|12|12|student|1|아니오|
+|d107 · tlogs|tRR0_n|12|12|student|1|아니오|
+|d107 · tlogs|uFL0_0|12|12|student|1|아니오|
+|d107 · tlogs|uFL0_n|12|12|student|1|아니오|
+|d107 · tlogs|uRR0_0|12|12|student|1|아니오|
+|d107 · tlogs|uRR0_n|12|12|student|1|아니오|
