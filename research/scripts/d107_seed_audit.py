@@ -5,7 +5,8 @@ walker (student ensemble unit = SEED % 6, RL teacher) should therefore give the 
 without its seed) this script fingerprints each log by its proprio rows of both slots (exact bytes; all rows, or the first D107_ROWS)
 and its walking/settling falls per slot, and counts distinct fingerprints. It also groups logs by walker unit (truth.txt walker field, unit SEED % 6 for
 student ensembles) and checks whether logs of the same unit are identical. Read-only.
-Usage: d107_seed_audit.py ROOT RUN...   (RUN = folder under ROOT with logs/ or calib/; e.g. d104/run)"""
+Usage: d107_seed_audit.py ROOT RUN...   (RUN = folder under ROOT with logs/, calib/ or tlogs/ (teacher-walked logs; unit column
+then counts seed % 6, which is not the teacher index); e.g. d104/run)"""
 import hashlib
 import json
 import sys
@@ -48,7 +49,7 @@ def main():
     print("|설계 · 폴더|칸|로그|서로 다른 궤적|walker|단위 수|같은 단위끼리 같은 로그|")
     print("|---|---|---:|---:|---|---:|---|")
     for run in sys.argv[2:]:
-        for sub in ("logs", "calib"):
+        for sub in ("logs", "calib", "tlogs"):
             base = root / run / sub
             if not base.is_dir():
                 continue
