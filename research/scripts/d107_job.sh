@@ -28,8 +28,9 @@ case "$kind" in
         mkdir -p "$root/ds/sim/$capds" "$root/ds/models"
         dsmount="$root/ds"
         extra+=(-v "$src/datasets/sim/$capds:/workspace/simdist/datasets/sim/$capds:ro")
-        for pair in ${D107_LEG_DRS//,/ }; do ldr=${pair#*=}; ds=$(cat "$ldr/dataset.txt"); legds+=("$ds")
-            mkdir -p "$root/ds/sim/$ds"; extra+=(-v "$ldr/datasets/sim/$ds:/workspace/simdist/datasets/sim/$ds:ro"); done
+        # leg datasets are mounted as LEG_NAME: teachers recorded in the same second share a dataset name
+        for pair in ${D107_LEG_DRS//,/ }; do leg=${pair%%=*}; ldr=${pair#*=}; ds=$(cat "$ldr/dataset.txt"); legds+=("${leg}_$ds")
+            mkdir -p "$root/ds/sim/${leg}_$ds"; extra+=(-v "$ldr/datasets/sim/$ds:/workspace/simdist/datasets/sim/${leg}_$ds:ro"); done
         [[ ${#legds[@]} == 4 ]]
         job=(/experiment/d107_replay.py "$capds" "${legds[@]}");;
     collect)
