@@ -3,6 +3,7 @@
 # is not used by anyone else (memory <= 600 MiB when we hold the slot), then runs SCRIPT under a time limit (retraining 4 h,
 # logs and tests 25 min). On timeout or failure it stops this job's containers (matched by a key in their mount sources; only
 # our simdist containers), records the attempt in failures.txt and retries once on a free slot. Usage: d54_slot_t.sh SCRIPT ARGS...
+# Design 108: D54_LOCKDIR (default the design root) holds the slot locks, so that two designs running at once share one lock per GPU.
 set -uo pipefail
 script=$1; shift
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -27,7 +28,7 @@ cleanup() {
 run_on_free_slot() {
     while true; do
         for s in 0 1 2 3; do
-            exec {fd}>"$root/slot$s.lock"
+            exec {fd}>"${D54_LOCKDIR:-$root}/slot$s.lock"
             if flock -n "$fd"; then
                 used=$(nvidia-smi -i "$s" --query-gpu=memory.used --format=csv,noheader,nounits | tr -d ' ')
                 if ((used <= 600)); then

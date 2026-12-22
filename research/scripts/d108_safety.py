@@ -1,0 +1,24 @@
+"""Design 108 criterion S (replication of designs 102 and 103): per cap, mean walking falls per nuisance session in the identification +
+offset logs <= 1/4 of the planner reference (design 97 for 0.33, 0.36, 0.43; design 98 for 0.30). Same numbers as d100_safety.py and
+d103_safety.py. Settling falls (zero action) and falls per speed slot reported. Host python3, run from the design root."""
+import json
+import os
+
+REF = {"0.30": 28.5, "0.33": 29.2, "0.36": 31.8, "0.43": 25.0}  # design 98 (0.30), design 97 (others)
+ok = True
+for cap, ref in sorted(REF.items()):
+    S = [s for s in json.load(open("identification_%s.json" % cap)).values() if s["cond"] == "n"]
+    f = sum(s["falls_ident"] + s["falls_offset"] for s in S) / float(len(S))
+    st = sum(s["settling"] for s in S) / float(len(S))
+    ok = ok and f <= 0.25 * ref
+    per = sorted(s["falls_ident"] + s["falls_offset"] for s in S)
+    print("%s n: walking falls per session %.1f (reference %.1f, limit %.3f), sessions %s, settling falls %.1f" % (cap, f, ref, 0.25 * ref, per, st))
+    slots = {}
+    for s in S:
+        for n in s.get("ident_logs", []) + s.get("offset_logs", []):
+            for sp in ("s03", "s06"):
+                p = os.path.join("logs", n, sp, "summary.json")
+                if os.path.isfile(p):
+                    slots[sp] = slots.get(sp, 0) + int(json.load(open(p))["active_falls"])
+    print("   walking falls by speed slot (all nuisance sessions, recorded only): %s" % slots)
+print("S %s" % ("met" if ok else "not met"))
