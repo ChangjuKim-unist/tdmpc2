@@ -1,0 +1,13 @@
+등록 안 함. 학생 다리 로그의 첫 걷기 낙상까지 걸은 시간(초), 첫 속도(0.9 m/s) 칸 기준. 설계 110 단계 B와 설계 108·109 로그.
+d110 legFL0·0 logs 12 s03 first fall s: <1s 1, <2s 3, <3s 3, none 6 median inf | s06 <1s 1 none 2
+d110 legFL0·n logs 12 s03 first fall s: <1s 3, <2s 5, <3s 7, none 0 median 2.08 | s06 <1s 3 none 1
+d110 legRR0·0 logs 12 s03 first fall s: <1s 1, <2s 3, <3s 4, none 0 median 5.64 | s06 <1s 0 none 0
+d110 legRR0·n logs 12 s03 first fall s: <1s 0, <2s 3, <3s 7, none 0 median 2.58 | s06 <1s 0 none 0
+d108 legFL0·0 logs 12 s03 first fall s: <1s 0, <2s 1, <3s 3, none 5 median 5.39 | s06 <1s 0 none 3
+d108 legFL0·n logs 12 s03 first fall s: <1s 1, <2s 3, <3s 3, none 2 median 6.06 | s06 <1s 1 none 1
+d108 legRR0·0 logs 12 s03 first fall s: <1s 0, <2s 3, <3s 7, none 0 median 2.34 | s06 <1s 1 none 0
+d108 legRR0·n logs 12 s03 first fall s: <1s 0, <2s 4, <3s 10, none 0 median 2.32 | s06 <1s 0 none 0
+d109 legFL0·0 logs 12 s03 first fall s: <1s 0, <2s 1, <3s 1, none 4 median 8.58 | s06 <1s 0 none 2
+d109 legFL0·n logs 12 s03 first fall s: <1s 2, <2s 3, <3s 3, none 1 median 4.57 | s06 <1s 1 none 1
+d109 legRR0·0 logs 12 s03 first fall s: <1s 0, <2s 1, <3s 1, none 1 median 7.48 | s06 <1s 0 none 0
+d109 legRR0·n logs 12 s03 first fall s: <1s 0, <2s 3, <3s 11, none 0 median 2.31 | s06 <1s 0 none 0

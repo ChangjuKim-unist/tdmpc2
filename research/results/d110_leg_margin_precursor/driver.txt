@@ -1,0 +1,6 @@
+2026-12-23T02:31:04+09:00 d110 starting (slot locks in /mnt/newssd/cjkim/td/d107/run)
+2026-12-23T02:36:26+09:00 stage A: D110 precursor fit on 624000 walking ticks (30189 positive) from ['/d8', '/d9']; train mean prob positive 0.893 negative | SELECTED 100 0.7 1.08 0.0
+2026-12-23T06:57:03+09:00 finished logs (264)
+2026-12-23T06:57:09+09:00 SEEDS distinct (20 cells)
+2026-12-23T06:58:01+09:00 finished scoring
+2026-12-23T06:58:54+09:00 finished report: E1 불만족 · E2 만족 · E3 만족 · E4 만족 VERDICT FAIL
