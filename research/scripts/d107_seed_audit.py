@@ -2,8 +2,8 @@
 
 The Go1 simulation env has no reset randomization and no observation noise; the log seed reaches only the MPPI sampling. A deterministic
 walker (student ensemble unit = SEED % 6, RL teacher) should therefore give the same log for every seed. For every cell (log name
-without its seed) this script fingerprints each log by its first ROWS proprio rows of both slots (exact bytes) and its walking/settling
-falls per slot, and counts distinct fingerprints. It also groups logs by walker unit (truth.txt walker field, unit SEED % 6 for
+without its seed) this script fingerprints each log by its proprio rows of both slots (exact bytes; all rows, or the first D107_ROWS)
+and its walking/settling falls per slot, and counts distinct fingerprints. It also groups logs by walker unit (truth.txt walker field, unit SEED % 6 for
 student ensembles) and checks whether logs of the same unit are identical. Read-only.
 Usage: d107_seed_audit.py ROOT RUN...   (RUN = folder under ROOT with logs/ or calib/; e.g. d104/run)"""
 import hashlib
@@ -14,7 +14,9 @@ from pathlib import Path
 
 import numpy as np
 
-ROWS = 200
+import os
+
+ROWS = int(os.environ["D107_ROWS"]) if os.environ.get("D107_ROWS") else None  # None = all rows
 
 
 def fingerprint(folder):
