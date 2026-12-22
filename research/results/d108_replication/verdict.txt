@@ -1,0 +1,5 @@
+A not met
+V 만족, K2 불만족
+S met
+H1 불만족 · H2 만족 · H3 불만족
+VERDICT FAIL

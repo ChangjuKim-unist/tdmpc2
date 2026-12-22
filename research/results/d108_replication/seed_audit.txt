@@ -1,0 +1,20 @@
+|설계 · 폴더|칸|로그|서로 다른 궤적|walker|단위 수|같은 단위끼리 같은 로그|
+|---|---|---:|---:|---|---:|---|
+|run · logs|legFL0_0|12|12|student|6|아니오|
+|run · logs|legFL0_n|12|12|student|6|아니오|
+|run · logs|legRR0_0|12|12|student|6|아니오|
+|run · logs|legRR0_n|12|12|student|6|아니오|
+|run · logs|none_0|24|24|student|6|아니오|
+|run · logs|none_n|24|24|student|6|아니오|
+|run · logs|pFL0_0|12|12|planner?|12|해당 없음|
+|run · logs|pFL0_n|12|12|planner?|12|해당 없음|
+|run · logs|pRR0_0|12|12|planner?|12|해당 없음|
+|run · logs|pRR0_n|12|12|planner?|12|해당 없음|
+|run · logs|pcap30_0|18|18|student|6|아니오|
+|run · logs|pcap30_n|24|24|student|6|아니오|
+|run · logs|pcap33_0|18|18|student|6|아니오|
+|run · logs|pcap33_n|24|24|student|6|아니오|
+|run · logs|pcap36_0|90|90|student|6|아니오|
+|run · logs|pcap36_n|120|120|student|6|아니오|
+|run · logs|pcap43_0|18|18|student|6|아니오|
+|run · logs|pcap43_n|24|24|student|6|아니오|
