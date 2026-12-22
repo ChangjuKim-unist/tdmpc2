@@ -1,0 +1,6 @@
+2026-12-22T21:15:56+09:00 d109 starting (slot locks in /mnt/newssd/cjkim/td/d107/run)
+2026-12-22T21:16:51+09:00 stage A: SELECTED 50 0.8 1.1
+2026-12-23T02:18:58+09:00 finished logs (264)
+2026-12-23T02:19:03+09:00 SEEDS distinct (20 cells)
+2026-12-23T02:19:50+09:00 finished scoring
+2026-12-23T02:20:26+09:00 finished report: E1 불만족 · E2 만족 · E3 불만족 · E4 만족 VERDICT FAIL
