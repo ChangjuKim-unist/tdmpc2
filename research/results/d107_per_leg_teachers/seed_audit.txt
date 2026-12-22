@@ -1,0 +1,115 @@
+설계 107 곁가지 작업: 예전 식별 로그가 시드마다 정말 달랐는가 (등록 안 함)
+
+방법
+- Go1 시뮬레이션 환경(Go1SimEnvCfg)은 reset 무작위화와 관측 잡음이 꺼져 있다. 로그 시드는 MPPI 샘플링에만 들어간다.
+  그래서 결정적인 walker(학생 앙상블의 한 단위 = 시드 % 6, RL 선생)는 시드가 달라도 같은 로그를 낼 수 있다.
+- 각 칸(시드를 뺀 로그 이름)에서 로그마다 지문을 만든다: 두 구간(s03, s06)의 proprio 전체 행(바이트 그대로) + 구간별 걷기·정지 낙상 수.
+  서로 다른 지문의 수 = 그 칸에서 실제로 서로 다른 시험의 수.
+- 학생 앙상블 로그는 truth.txt의 walker 칸("MEMBERS/UNIT")으로 단위를 묶고, 같은 단위의 로그가 모두 같은지 본다.
+  planner 로그(설계 104 p…)는 시드마다 단위가 다르다고 본다. 설계 106 선생 로그(tlogs)는 walker 칸에 선생 경로가 들어 있어
+  "student / 단위 1"로 찍히지만, 실제로는 선생 = 1 + 시드 % 4 이다.
+- 읽기만 했다(gpu1 docker, /mnt/newssd/cjkim/td 읽기 전용). 스크립트: research/scripts/d107_seed_audit.py
+- 앞 200행만으로 지문을 만들면 설계 105 rA35_n, wA35_n이 "서로 다른 궤적 1"로 나온다(앞부분이 같고 뒤에서 갈라짐).
+  아래 표는 전체 행 지문이다.
+
+표: 칸마다 로그 수와 실제로 서로 다른 궤적 수 (전체 행 지문)
+|설계 · 폴더|칸|로그|서로 다른 궤적|walker|단위 수|같은 단위끼리 같은 로그|
+|---|---|---:|---:|---|---:|---|
+|d99 · logs|pcap33_0|16|6|student|6|예|
+|d99 · logs|pcap33_n|16|6|student|6|예|
+|d99 · logs|pcap36_0|16|6|student|6|예|
+|d99 · logs|pcap36_n|16|6|student|6|예|
+|d99 · logs|pcap43_0|16|6|student|6|예|
+|d99 · logs|pcap43_n|16|6|student|6|예|
+|d99 · logs|pcap48_0|16|6|student|6|예|
+|d99 · logs|pcap48_n|16|6|student|6|예|
+|d100 · calib|all35_0|1|1|student|1|해당 없음|
+|d100 · calib|all35_n|0|0||0|해당 없음|
+|d100 · calib|all75_0|2|2|student|2|해당 없음|
+|d100 · calib|all75_n|2|2|student|2|해당 없음|
+|d100 · calib|cap40_0|2|2|student|2|해당 없음|
+|d100 · calib|cap40_n|2|2|student|2|해당 없음|
+|d100 · calib|nom_0|2|2|student|2|해당 없음|
+|d100 · calib|nom_n|2|2|student|2|해당 없음|
+|d101 · logs|pcap33_0|16|6|student|6|예|
+|d101 · logs|pcap33_n|16|6|student|6|예|
+|d101 · logs|pcap36_0|16|6|student|6|예|
+|d101 · logs|pcap36_n|16|6|student|6|예|
+|d101 · logs|pcap43_0|16|6|student|6|예|
+|d101 · logs|pcap43_n|16|6|student|6|예|
+|d101 · logs|pcap48_0|16|6|student|6|예|
+|d101 · logs|pcap48_n|16|6|student|6|예|
+|d101 · calib|all35_0|0|0||0|해당 없음|
+|d101 · calib|all35_n|1|1|student|1|해당 없음|
+|d101 · calib|all75_0|2|2|student|2|해당 없음|
+|d101 · calib|all75_n|2|2|student|2|해당 없음|
+|d101 · calib|cap40_0|2|2|student|2|해당 없음|
+|d101 · calib|cap40_n|2|2|student|2|해당 없음|
+|d101 · calib|nom_0|2|2|student|2|해당 없음|
+|d101 · calib|nom_n|2|2|student|2|해당 없음|
+|d102 · logs|legFL0_0|12|6|student|6|예|
+|d102 · logs|legFL0_n|12|6|student|6|예|
+|d102 · logs|legRR0_0|12|6|student|6|예|
+|d102 · logs|legRR0_n|12|6|student|6|예|
+|d102 · logs|none_0|24|6|student|6|예|
+|d102 · logs|none_n|24|6|student|6|예|
+|d102 · logs|pcap33_0|18|6|student|6|예|
+|d102 · logs|pcap33_n|24|6|student|6|예|
+|d102 · logs|pcap36_0|72|6|student|6|예|
+|d102 · logs|pcap36_n|96|6|student|6|예|
+|d102 · logs|pcap43_0|18|6|student|6|예|
+|d102 · logs|pcap43_n|24|6|student|6|예|
+|d103 · logs|pcap30_0|18|6|student|6|예|
+|d103 · logs|pcap30_n|24|6|student|6|예|
+|d103 · logs|pcap36_0|18|6|student|6|예|
+|d103 · logs|pcap36_n|24|6|student|6|예|
+|d104 · logs|pFL0_0|12|12|planner?|12|해당 없음|
+|d104 · logs|pFL0_n|12|12|planner?|12|해당 없음|
+|d104 · logs|pRR0_0|12|12|planner?|12|해당 없음|
+|d104 · logs|pRR0_n|12|12|planner?|12|해당 없음|
+|d104 · logs|sFL0_0|12|6|student|6|예|
+|d104 · logs|sFL0_n|12|6|student|6|예|
+|d104 · logs|sRR0_0|12|6|student|6|예|
+|d104 · logs|sRR0_n|12|6|student|6|예|
+|d105 · logs|rA35_0|4|4|student|4|해당 없음|
+|d105 · logs|rA35_n|4|4|student|4|해당 없음|
+|d105 · logs|rc30_0|6|6|student|6|해당 없음|
+|d105 · logs|rc30_n|6|6|student|6|해당 없음|
+|d105 · logs|rc43_0|6|6|student|6|해당 없음|
+|d105 · logs|rc43_n|6|6|student|6|해당 없음|
+|d105 · logs|rnone_0|6|6|student|6|해당 없음|
+|d105 · logs|rnone_n|6|6|student|6|해당 없음|
+|d105 · logs|wA35_0|4|4|student|4|해당 없음|
+|d105 · logs|wA35_n|4|4|student|4|해당 없음|
+|d105 · logs|wFL0_0|12|6|student|6|예|
+|d105 · logs|wFL0_n|12|6|student|6|예|
+|d105 · logs|wRR0_0|12|6|student|6|예|
+|d105 · logs|wRR0_n|12|6|student|6|예|
+|d105 · logs|wc30_0|6|6|student|6|해당 없음|
+|d105 · logs|wc30_n|6|6|student|6|해당 없음|
+|d105 · logs|wc43_0|6|6|student|6|해당 없음|
+|d105 · logs|wc43_n|6|6|student|6|해당 없음|
+|d105 · logs|wnone_0|6|6|student|6|해당 없음|
+|d105 · logs|wnone_n|6|6|student|6|해당 없음|
+|d106 · tlogs|tFL0_0|12|4|선생(1+시드%4)|4|예(같은 선생 = 같은 로그)|
+|d106 · tlogs|tFL0_n|12|4|선생(1+시드%4)|4|예|
+|d106 · tlogs|tRR0_0|12|4|선생(1+시드%4)|4|예|
+|d106 · tlogs|tRR0_n|12|4|선생(1+시드%4)|4|예|
+|d106 · tlogs|uFL0_0|12|4|선생(1+시드%4)|4|예|
+|d106 · tlogs|uFL0_n|12|4|선생(1+시드%4)|4|예|
+|d106 · tlogs|uRR0_0|12|4|선생(1+시드%4)|4|예|
+|d106 · tlogs|uRR0_n|12|4|선생(1+시드%4)|4|예|
+(설계 106 줄은 스크립트 출력 "student / 단위 1 / 아니오"를 선생 기준으로 다시 적은 것. 서로 다른 궤적 수 4는 출력 그대로.)
+
+뜻 (판정은 바꾸지 않는다)
+- 학생 앙상블이 걸은 칸은 로그 수와 관계없이 서로 다른 궤적이 최대 6개(= 단위 수)였다. 같은 단위의 로그는 바이트까지 같았다.
+  · 설계 99, 101 개발 칸: 칸마다 16개 로그 중 서로 다른 것 6개.
+  · 설계 102 단계 A: 고장 없음 24개 → 6개, 다리 고장 12개 → 6개. 오경보율·혼동률은 조건마다 6개의 서로 다른 시험에 기대었다.
+    단계 B: 같은 상한·조건의 세션은 단위가 같으면 똑같았다(pcap36 72·96개 → 6개). 설계 102 기록에도 이미 "서로 다른 시험은 6개"라고 적혀 있다.
+  · 설계 103: 칸마다 18–24개 → 6개.
+  · 설계 104: 학생 부분 12개 → 6개. planner 부분은 MPPI가 시드를 써서 12개 모두 다르다.
+  · 설계 105: W의 다리 칸 12개 → 6개. 상한·고장 없음 칸(6개)과 A35 칸(4개)은 모두 다르다.
+- 설계 106 관문: 칸마다 12개 로그 중 서로 다른 것 4개(선생 4개). 관문 판정(평균 걷기 낙상 ≤ 0.25)은 4개 시험의 평균과 같다.
+- 설계 100, 101 보정 로그는 칸마다 2개, 서로 다른 단위라 모두 다르다(끝난 표시가 없는 칸: 설계 100 all35_n 0개·all35_0 1개, 설계 101 all35_0 0개·all35_n 1개).
+- 평균값 자체는 같은 로그가 반복된 만큼 가중된 평균이라 단위가 고르게 섞인 칸에서는 크게 바뀌지 않는다. 바뀌는 것은 시험 수(불확실성)다.
+- 설계 107부터 모든 식별 로그는 설계 37의 시작 변화를 쓴다(d107_vary_log.py). 스모크 시험에서 같은 선생·같은 단위의 시드 쌍이 첫 틱부터 달랐다.
