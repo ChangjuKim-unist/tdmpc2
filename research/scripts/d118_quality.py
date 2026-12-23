@@ -8,6 +8,7 @@ Quality measures (walking rows = not settling; recorded only): smoothness = mean
 one episode (mean over the 12 joints), effort = mean |a| (policy action, mean over joints), sway = RMS of roll and pitch rates
 (proprio 3:5, rad/s), tracking = mean |v_x - command_x| (proprio 0, m/s).
 Usage (simdist image): d118_quality.py reset OLD NEW  |  d118_quality.py switch SWLOGS SWITCH.txt"""
+import os
 import sys
 from pathlib import Path
 
@@ -15,6 +16,8 @@ import numpy as np
 
 LIMIT = 0.25
 
+
+OLD, NEW = os.environ.get("D118_OLD", "107"), os.environ.get("D118_NEW", "118")  # design labels of the two arms (design 120 sets them)
 
 def rows(d, s, start):
     with np.load(Path(d) / s / "observations.npz") as o:
@@ -56,7 +59,7 @@ def main():
                 cells.setdefault((leg, c), {})[d.name] = merge([rows(d, "s03", 0), rows(d, "s06", 0)])
             arms.append(cells)
         old, new = arms
-        print("|다리 · 조건|로그|리셋부터 걷기 낙상 평균 [최대]: 설계 107 선생 → 이어 학습한 선생|낙상 없음: 107 → 118|")
+        print(f"|다리 · 조건|로그|리셋부터 걷기 낙상 평균 [최대]: 설계 {OLD} 선생 → 설계 {NEW} 선생|낙상 없음: {OLD} → {NEW}|")
         print("|---|---:|---:|---:|")
         ok = len(old) == 8 and set(old) == set(new)
         for k in sorted(new):
@@ -69,7 +72,7 @@ def main():
         print("\n|다리 · 조건|선생|부드러움 Δa|노력 a|흔들림 (rad/s)|속도 오차 (m/s)|")
         print("|---|---|---:|---:|---:|---:|")
         for k in sorted(new):
-            for tag, arm in (("107", old), ("118", new)):
+            for tag, arm in ((OLD, old), (NEW, new)):
                 print(f"|{k[0]} · {k[1]}|{tag}|{quality(merge(list(arm[k].values())))}|")
         print(f"\nP {'만족' if ok else '불만족'}")
     elif mode == "switch":

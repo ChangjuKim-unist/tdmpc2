@@ -7,8 +7,11 @@ falls after the switch old -> new, zero-fall share old -> new), the totals, and 
   "CHECK ok|FAIL"      (both arms' switch logs equal their student logs before the switch).
 Host python3. Usage: d118_compare.py L4_OLD.txt L4_NEW.txt"""
 import re
+import os
 import sys
 
+
+OLD, NEW = os.environ.get("D118_OLD", "107"), os.environ.get("D118_NEW", "118")  # design labels of the two arms (design 120 sets them)
 
 def parse(path):
     cells, check, l4 = {}, None, None
@@ -28,7 +31,7 @@ def main():
     old, ok_o, _ = parse(sys.argv[1])
     new, ok_n, l4n = parse(sys.argv[2])
     assert set(old) == set(new), (sorted(old), sorted(new))
-    print("|다리 · 조건|바꾼 로그|바꾼 뒤 걷기 낙상 평균: 설계 107 선생 → 이어 학습한 선생|바꾼 뒤 낙상 없음: 107 → 118|")
+    print(f"|다리 · 조건|바꾼 로그|바꾼 뒤 걷기 낙상 평균: 설계 {OLD} 선생 → 설계 {NEW} 선생|바꾼 뒤 낙상 없음: {OLD} → {NEW}|")
     print("|---|---:|---:|---:|")
     to = tn = 0.0
     for k in sorted(old):
@@ -38,7 +41,7 @@ def main():
         to += mo * no
         tn += mn * nn
         print(f"|{k}|{no}|{mo:.2f} → {mn:.2f}|{zo}% → {zn}%|")
-    print(f"\n바꾼 뒤 걷기 낙상 합: 설계 107 선생 {to:.0f}, 이어 학습한 선생 {tn:.0f}")
+    print(f"\n바꾼 뒤 걷기 낙상 합: 설계 {OLD} 선생 {to:.0f}, 설계 {NEW} 선생 {tn:.0f}")
     print(f"L4n {'만족' if l4n else '불만족'}")
     print(f"개선 {'예' if tn < to else '아니오'}")
     print(f"CHECK {'ok' if ok_o and ok_n else 'FAIL'}")
