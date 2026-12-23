@@ -1,0 +1,14 @@
+2026-12-23T07:46:26+09:00 d112 starting (slot locks in /mnt/newssd/cjkim/td/d107/run)
+2026-12-23T11:04:32+09:00 finished stage A logs (112)
+seed check failed: SEEDS NOT distinct: ['lcalRL_n', 'lcalRR_0', 'lcalRR_n']
+2026-12-23T11:07:52+09:00 d112 starting (slot locks in /mnt/newssd/cjkim/td/d107/run)
+2026-12-23T11:07:54+09:00 finished stage A logs (112)
+2026-12-23T11:07:59+09:00 stage A SEEDS distinct (16 cells)
+2026-12-23T11:08:58+09:00 finished development scores
+2026-12-23T11:09:29+09:00 stage A: SELECTED 75 0.85 1.02 | TEACHER FR p1 TEACHER FL p1 TEACHER RR p1 TEACHER RL p1 
+2026-12-23T16:42:16+09:00 finished logs (240)
+2026-12-23T16:42:22+09:00 SEEDS distinct (30 cells)
+2026-12-23T16:42:41+09:00 finished scoring
+2026-12-23T16:43:03+09:00 finished test: L1 불만족 · L2 만족 · L3 만족
+2026-12-23T18:41:12+09:00 finished switch logs (96)
+2026-12-23T18:41:17+09:00 finished report: L1 불만족 · L2 만족 · L3 만족 · CHECK ok (96 switch logs equal their student logs before the switch) L4 불만족  VERDICT FAIL

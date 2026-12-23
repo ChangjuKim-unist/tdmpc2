@@ -1,0 +1,17 @@
+run · logs lcalFL_0: logs 2, distinct 2
+run · logs lcalFL_n: logs 2, distinct 2
+run · logs lcalFR_0: logs 2, distinct 2
+run · logs lcalFR_n: logs 2, distinct 2
+run · logs lcalRL_0: logs 2, distinct 2
+run · logs lcalRL_n: logs 2, distinct 2
+run · logs lcalRR_0: logs 2, distinct 2
+run · logs lcalRR_n: logs 2, distinct 2
+run · logs legFR0_0: logs 12, distinct 12
+run · logs legFR0_n: logs 12, distinct 12
+run · logs legRL0_0: logs 12, distinct 12
+run · logs legRL0_n: logs 12, distinct 12
+run · logs tFR0_0: logs 12, distinct 12
+run · logs tFR0_n: logs 12, distinct 12
+run · logs tRL0_0: logs 12, distinct 12
+run · logs tRL0_n: logs 12, distinct 12
+SEEDS distinct (16 cells)

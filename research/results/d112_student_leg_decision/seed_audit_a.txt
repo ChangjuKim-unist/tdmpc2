@@ -1,0 +1,19 @@
+|설계 · 폴더|칸|로그|서로 다른 궤적|walker|단위 수|같은 단위끼리 같은 로그|
+|---|---|---:|---:|---|---:|---|
+|run · logs|lcalFL_0|2|2|student|2|해당 없음|
+|run · logs|lcalFL_n|2|2|student|2|해당 없음|
+|run · logs|lcalFR_0|2|2|student|2|해당 없음|
+|run · logs|lcalFR_n|2|2|student|2|해당 없음|
+|run · logs|lcalRL_0|2|2|student|2|해당 없음|
+|run · logs|lcalRL_n|2|2|student|2|해당 없음|
+|run · logs|lcalRR_0|2|2|student|2|해당 없음|
+|run · logs|lcalRR_n|2|2|student|2|해당 없음|
+|run · logs|legFR0_0|12|12|student|6|아니오|
+|run · logs|legFR0_n|12|12|student|6|아니오|
+|run · logs|legRL0_0|12|12|student|6|아니오|
+|run · logs|legRL0_n|12|12|student|6|아니오|
+|run · logs|tFR0_0|12|12|student|1|아니오|
+|run · logs|tFR0_n|12|12|student|1|아니오|
+|run · logs|tRL0_0|12|12|student|1|아니오|
+|run · logs|tRL0_n|12|12|student|1|아니오|
+partial slots counted (incomplete.json): 15 lcalFL_0_42011/s03 lcalRL_0_42015/s03 lcalRL_0_42015/s06 lcalRL_n_42007/s03 lcalRL_n_42007/s06 lcalRL_n_42008/s03 lcalRL_n_42008/s06 lcalRR_0_42013/s03 lcalRR_0_42013/s06 lcalRR_0_42014/s03 lcalRR_0_42014/s06 lcalRR_n_42005/s03 lcalRR_n_42005/s06 lcalRR_n_42006/s03 lcalRR_n_42006/s06
