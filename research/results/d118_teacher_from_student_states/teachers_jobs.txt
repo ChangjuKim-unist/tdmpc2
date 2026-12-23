@@ -1,0 +1,4 @@
+scripts/d118_teacher.sh 1 FR d118_l_FR_p1
+scripts/d118_teacher.sh 1 FL d118_l_FL_p1
+scripts/d118_teacher.sh 1 RR d118_l_RR_p1
+scripts/d118_teacher.sh 1 RL d118_l_RL_p1

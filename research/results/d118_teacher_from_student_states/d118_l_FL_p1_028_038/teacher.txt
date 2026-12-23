@@ -1,0 +1,1 @@
+iters 500 ppo_seed 1 leg FL pleg 1 kleg 0,0 mix_seed 1181 hold 1 from /mnt/newssd/cjkim/td/d107/run/d107_l_FL_p1_028_038/dr start 5998 bank /mnt/newssd/cjkim/td/d118/run/banks/bank_FL.npz share 0.5 bank_seed 118001
