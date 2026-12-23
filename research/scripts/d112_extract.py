@@ -1,4 +1,4 @@
-"""Design 112 (offline, no GPU): per-tick coarse scores (the 37 design-71 hypotheses) of Go1 student logs under three residual models,
+"""Design 112 (offline, no GPU): per-tick coarse scores (the 34 design-71 hypotheses) of Go1 student logs under three residual models,
 each per condition (n, 0) and fitted with the true applied torque (d71_pilot.fit_applied):
   F  model F unchanged: design-101 student calibration walks nominal + cap 0.4 + all-joint K_p 0.75, replicate A
      (= d90_extract.model with C74 = C75 = CALIB);
@@ -7,7 +7,7 @@ each per condition (n, 0) and fitted with the true applied torque (d71_pilot.fit
   C  (recorded only) model F, except that each leg-K_p-0 hypothesis {LEG}0.00 is scored with a model fitted on that leg's
      calibration walks alone (residual scale S of model F, so that the scores stay comparable).
 Output (d90_lib.Scores-compatible): per log NAME_{cond}_{seed} and speed (s03, s06): tick, walk, fall, setfall as d90_extract, and
-F/coarse, L/coarse, C/coarse (scored ticks x 37); fine_caps and coarse_names as d90_extract.
+F/coarse, L/coarse, C/coarse (scored ticks x 34); fine_caps and coarse_names as d90_extract.
 Usage (simdist image): d112_extract.py CALIB LCAL OUT.npz LOGDIR:PATTERN[,PATTERN...] ..."""
 import sys
 from pathlib import Path

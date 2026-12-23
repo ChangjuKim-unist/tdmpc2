@@ -1,4 +1,4 @@
-"""Design 114 (recorded only): per fault-free log, the 20 s evidence of the log alone under replicate A (37 class hypotheses): best
+"""Design 114 (recorded only): per fault-free log, the 20 s evidence of the log alone under replicate A (34 class hypotheses): best
 hypothesis, J ratio best / none, margin to the other families, walking falls. Logs whose best hypothesis is not "none" or that fell
 are listed; then a summary (median ratio, logs with ratio < 0.998). Same calculation as the unregistered design-111 look (look_ff.py).
 Usage (simdist image): d114_ff_ratio.py SCORES.npz [SCORES.npz ...]"""
