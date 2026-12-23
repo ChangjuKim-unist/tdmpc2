@@ -1,0 +1,1 @@
+caps 0.30 0.33 0.36 0.43 bases 58000 58400 58800 59200 sessions n 4 0 3 ident 6 x 10 s (student, speeds 0.9 1.2, start variation) offset 6 x 10 s P36 known 0.36 model F_V read lb0.002 class 0.997 1.05 1000000000 confirmation walk (second set b+50+10k+j), size from both sets floor 0.28 eval_offset 85000 rounds 6 env_seeds 12 steps 3000 iters 1000 free 57001-57124 legs 57201-57512

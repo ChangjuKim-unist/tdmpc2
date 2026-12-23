@@ -1,0 +1,92 @@
+class thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000 MIN_FAULT 150
+0.30 n1 class ALL c 0.06 (raw 0.20 off +0.14 err -0.24) range U(0.28, 0.38) no floor 0.04 covered True | B ALL c 0.06 covered True | falls 3+0 settling 57 walk 240s
+0.30 n2 class ALL c 0.06 (raw 0.20 off +0.14 err -0.24) range U(0.28, 0.38) no floor 0.04 covered True | B ALL c 0.06 covered True | falls 6+0 settling 123 walk 240s
+0.30 n3 class ALL c 0.09 (raw 0.20 off +0.11 err -0.21) range U(0.28, 0.38) no floor 0.07 covered True | B ALL c 0.10 covered True | falls 3+1 settling 82 walk 240s
+0.30 n4 class cap c 0.07 (raw 0.21 off +0.14 err -0.23) range U(0.28, 0.38) no floor 0.05 covered True | B cap c 0.06 covered True | falls 4+0 settling 46 walk 240s
+0.30 01 class cap c 0.17 (raw 0.24 off +0.07 err -0.13) range U(0.28, 0.38) no floor 0.15 covered True | B cap c 0.14 covered True | falls 4+0 settling 23 walk 240s
+0.30 02 class cap c 0.26 (raw 0.36 off +0.10 err -0.04) range U(0.28, 0.38) no floor 0.24 covered True | B cap c 0.25 covered True | falls 4+0 settling 34 walk 240s
+0.30 03 class cap c 0.33 (raw 0.40 off +0.07 err +0.03) range U(0.31, 0.41) no floor 0.31 covered False | B cap c 0.32 covered True | falls 0+0 settling 14 walk 240s
+confirmation walk: thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000
+confirm 0.30 n1: A ALL (second set None) | B ALL (second set None) | second-set falls 3 settling 30 walked False
+confirm 0.30 n2: A ALL (second set None) | B ALL (second set None) | second-set falls 5 settling 30 walked False
+confirm 0.30 n3: A ALL (second set None) | B ALL (second set None) | second-set falls 3 settling 63 walked False
+confirm 0.30 n4: A none (second set ALL) | B none (second set ALL) | second-set falls 4 settling 48 walked True
+confirm 0.30 01: A cap (second set cap) | B cap (second set cap) | second-set falls 1 settling 27 walked True
+confirm 0.30 02: A cap (second set cap) | B cap (second set cap) | second-set falls 4 settling 37 walked True
+confirm 0.30 03: A cap (second set cap) | B cap (second set cap) | second-set falls 2 settling 9 walked True
+size 12 logs 0.30 n1: class ALL c 0.06 (first set 0.06) err -0.24 range U(0.28, 0.38) covered True (no range: not cap)
+size 12 logs 0.30 n2: class ALL c 0.06 (first set 0.06) err -0.24 range U(0.28, 0.38) covered True (no range: not cap)
+size 12 logs 0.30 n3: class ALL c 0.09 (first set 0.09) err -0.21 range U(0.28, 0.38) covered True (no range: not cap)
+size 12 logs 0.30 n4: class none c 0.06 (first set 0.07) err -0.24 range U(0.28, 0.38) covered True (no range: not cap)
+size 12 logs 0.30 01: class cap c 0.23 (first set 0.17) err -0.07 range U(0.28, 0.38) covered True
+size 12 logs 0.30 02: class cap c 0.25 (first set 0.26) err -0.05 range U(0.28, 0.38) covered True
+size 12 logs 0.30 03: class cap c 0.32 (first set 0.33) err +0.02 range U(0.30, 0.40) covered True
+class thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000 MIN_FAULT 150
+0.33 n1 class cap c 0.35 (raw 0.48 off +0.13 err +0.02) range U(0.33, 0.43) no floor 0.33 covered True | B cap c 0.34 covered True | falls 0+0 settling 42 walk 240s
+0.33 n2 class cap c 0.30 (raw 0.44 off +0.14 err -0.03) range U(0.28, 0.38) no floor 0.28 covered True | B cap c 0.30 covered True | falls 2+0 settling 97 walk 240s
+0.33 n3 class cap c 0.33 (raw 0.47 off +0.14 err +0.00) range U(0.31, 0.41) no floor 0.31 covered True | B cap c 0.32 covered True | falls 2+0 settling 72 walk 240s
+0.33 n4 class cap c 0.36 (raw 0.49 off +0.13 err +0.03) range U(0.34, 0.44) no floor 0.34 covered False | B cap c 0.35 covered True | falls 0+0 settling 48 walk 240s
+0.33 01 class cap c 0.32 (raw 0.39 off +0.07 err -0.01) range U(0.30, 0.40) no floor 0.30 covered True | B cap c 0.32 covered True | falls 1+0 settling 13 walk 240s
+0.33 02 class cap c 0.35 (raw 0.44 off +0.09 err +0.02) range U(0.33, 0.43) no floor 0.33 covered True | B cap c 0.35 covered True | falls 0+0 settling 10 walk 240s
+0.33 03 class cap c 0.35 (raw 0.43 off +0.08 err +0.02) range U(0.33, 0.43) no floor 0.33 covered True | B cap c 0.35 covered True | falls 0+0 settling 66 walk 240s
+confirmation walk: thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000
+confirm 0.33 n1: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 38 walked True
+confirm 0.33 n2: A cap (second set cap) | B cap (second set cap) | second-set falls 2 settling 35 walked True
+confirm 0.33 n3: A cap (second set cap) | B cap (second set cap) | second-set falls 1 settling 53 walked True
+confirm 0.33 n4: A cap (second set cap) | B cap (second set cap) | second-set falls 2 settling 57 walked True
+confirm 0.33 01: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 22 walked True
+confirm 0.33 02: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 62 walked True
+confirm 0.33 03: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 22 walked True
+size 12 logs 0.33 n1: class cap c 0.36 (first set 0.35) err +0.03 range U(0.34, 0.44) covered False
+size 12 logs 0.33 n2: class cap c 0.30 (first set 0.30) err -0.03 range U(0.28, 0.38) covered True
+size 12 logs 0.33 n3: class cap c 0.33 (first set 0.33) err +0.00 range U(0.31, 0.41) covered True
+size 12 logs 0.33 n4: class cap c 0.33 (first set 0.36) err +0.00 range U(0.31, 0.41) covered True
+size 12 logs 0.33 01: class cap c 0.34 (first set 0.32) err +0.01 range U(0.32, 0.42) covered True
+size 12 logs 0.33 02: class cap c 0.35 (first set 0.35) err +0.02 range U(0.33, 0.43) covered True
+size 12 logs 0.33 03: class cap c 0.33 (first set 0.35) err +0.00 range U(0.31, 0.41) covered True
+class thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000 MIN_FAULT 150
+0.36 n1 class cap c 0.36 (raw 0.49 off +0.13 err +0.00) range U(0.34, 0.44) no floor 0.34 covered True | B cap c 0.36 covered True | falls 0+0 settling 56 walk 240s
+0.36 n2 class cap c 0.38 (raw 0.50 off +0.12 err +0.02) range U(0.36, 0.46) no floor 0.36 covered True | B cap c 0.37 covered True | falls 0+0 settling 112 walk 240s
+0.36 n3 class cap c 0.35 (raw 0.49 off +0.14 err -0.01) range U(0.33, 0.43) no floor 0.33 covered True | B cap c 0.36 covered True | falls 2+0 settling 49 walk 240s
+0.36 n4 class cap c 0.35 (raw 0.48 off +0.13 err -0.01) range U(0.33, 0.43) no floor 0.33 covered True | B cap c 0.34 covered True | falls 0+0 settling 98 walk 240s
+0.36 01 class cap c 0.34 (raw 0.43 off +0.09 err -0.02) range U(0.32, 0.42) no floor 0.32 covered True | B cap c 0.34 covered True | falls 0+0 settling 2 walk 240s
+0.36 02 class cap c 0.34 (raw 0.43 off +0.09 err -0.02) range U(0.32, 0.42) no floor 0.32 covered True | B cap c 0.35 covered True | falls 0+0 settling 0 walk 240s
+0.36 03 class cap c 0.35 (raw 0.44 off +0.09 err -0.01) range U(0.33, 0.43) no floor 0.33 covered True | B cap c 0.33 covered True | falls 0+0 settling 2 walk 240s
+confirmation walk: thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000
+confirm 0.36 n1: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 42 walked True
+confirm 0.36 n2: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 30 walked True
+confirm 0.36 n3: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 34 walked True
+confirm 0.36 n4: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 28 walked True
+confirm 0.36 01: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 0 walked True
+confirm 0.36 02: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 0 walked True
+confirm 0.36 03: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 0 walked True
+size 12 logs 0.36 n1: class cap c 0.37 (first set 0.36) err +0.01 range U(0.35, 0.45) covered True
+size 12 logs 0.36 n2: class cap c 0.38 (first set 0.38) err +0.02 range U(0.36, 0.46) covered True
+size 12 logs 0.36 n3: class cap c 0.35 (first set 0.35) err -0.01 range U(0.33, 0.43) covered True
+size 12 logs 0.36 n4: class cap c 0.36 (first set 0.35) err +0.00 range U(0.34, 0.44) covered True
+size 12 logs 0.36 01: class cap c 0.35 (first set 0.34) err -0.01 range U(0.33, 0.43) covered True
+size 12 logs 0.36 02: class cap c 0.33 (first set 0.34) err -0.03 range U(0.31, 0.41) covered True
+size 12 logs 0.36 03: class cap c 0.34 (first set 0.35) err -0.02 range U(0.32, 0.42) covered True
+class thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000 MIN_FAULT 150
+0.43 n1 class cap c 0.43 (raw 0.57 off +0.14 err +0.00) range U(0.41, 0.51) no floor 0.41 covered True | B cap c 0.45 covered True | falls 0+0 settling 52 walk 240s
+0.43 n2 class cap c 0.41 (raw 0.55 off +0.14 err -0.02) range U(0.39, 0.49) no floor 0.39 covered True | B cap c 0.43 covered True | falls 0+0 settling 40 walk 240s
+0.43 n3 class cap c 0.45 (raw 0.56 off +0.11 err +0.02) range U(0.43, 0.53) no floor 0.43 covered True | B cap c 0.46 covered False | falls 0+1 settling 86 walk 240s
+0.43 n4 class cap c 0.40 (raw 0.53 off +0.13 err -0.03) range U(0.38, 0.48) no floor 0.38 covered True | B cap c 0.40 covered True | falls 2+0 settling 36 walk 240s
+0.43 01 class cap c 0.47 (raw 0.55 off +0.08 err +0.04) range U(0.45, 0.55) no floor 0.45 covered False | B cap c 0.48 covered False | falls 0+0 settling 0 walk 240s
+0.43 02 class cap c 0.49 (raw 0.56 off +0.07 err +0.06) range U(0.47, 0.57) no floor 0.47 covered False | B cap c 0.49 covered False | falls 0+0 settling 0 walk 240s
+0.43 03 class cap c 0.44 (raw 0.53 off +0.09 err +0.01) range U(0.42, 0.52) no floor 0.42 covered True | B cap c 0.44 covered True | falls 0+2 settling 1 walk 240s
+confirmation walk: thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000
+confirm 0.43 n1: A cap (second set cap) | B cap (second set cap) | second-set falls 2 settling 2 walked True
+confirm 0.43 n2: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 0 walked True
+confirm 0.43 n3: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 0 walked True
+confirm 0.43 n4: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 2 walked True
+confirm 0.43 01: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 0 walked True
+confirm 0.43 02: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 0 walked True
+confirm 0.43 03: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 0 walked True
+size 12 logs 0.43 n1: class cap c 0.37 (first set 0.43) err -0.06 range U(0.35, 0.45) covered True
+size 12 logs 0.43 n2: class cap c 0.41 (first set 0.41) err -0.02 range U(0.39, 0.49) covered True
+size 12 logs 0.43 n3: class cap c 0.44 (first set 0.45) err +0.01 range U(0.42, 0.52) covered True
+size 12 logs 0.43 n4: class cap c 0.39 (first set 0.40) err -0.04 range U(0.37, 0.47) covered True
+size 12 logs 0.43 01: class cap c 0.47 (first set 0.47) err +0.04 range U(0.45, 0.55) covered False
+size 12 logs 0.43 02: class cap c 0.48 (first set 0.49) err +0.05 range U(0.46, 0.56) covered False
+size 12 logs 0.43 03: class cap c 0.45 (first set 0.44) err +0.02 range U(0.43, 0.53) covered True
