@@ -41,7 +41,7 @@ if [[ ! -s dev.txt ]]; then
     [[ $(ls logs/*_42???/finished.txt 2>/dev/null | wc -l) == ${#l[@]} ]] || { echo "missing stage A logs"; exit 1; }
     echo "$(date -Iseconds) finished stage A logs (${#l[@]})"
     grep -q "D107 start variation installed (seed 42101)" logs/legFR0_n_42101/s03/run.log || { echo "start variation check failed"; exit 1; }
-    docker run --rm -v "$root:/x/run:ro" -w /x/run simdist:latest python scripts/d107_seed_audit.py /x run > seed_audit_a.txt 2>&1 || { echo "seed audit failed"; exit 1; }
+    docker run --rm -e D107_PARTIAL=1 -v "$root:/x/run:ro" -w /x/run simdist:latest python scripts/d107_seed_audit.py /x run > seed_audit_a.txt 2>&1 || { echo "seed audit failed"; exit 1; }
     python3 scripts/d108_seedcheck.py < seed_audit_a.txt > seedcheck_a.txt || { echo "seed check failed: $(tail -1 seedcheck_a.txt)"; exit 1; }
     echo "$(date -Iseconds) stage A $(tail -1 seedcheck_a.txt)"
     docker run --rm -v "$root:/run" -v "$D7/tlogs:/d7tl:ro" -w /run simdist:latest python scripts/d112_teacher_pick.py /d7tl /run/logs > teachers.tmp 2>&1 && mv teachers.tmp teachers.txt || exit 1
@@ -78,7 +78,7 @@ slot "${l[@]}"
 [[ $(ls -d logs/*_4[34]???/finished.txt 2>/dev/null | wc -l) == ${#l[@]} ]] || { echo "missing logs"; exit 1; }
 echo "$(date -Iseconds) finished logs (${#l[@]})"
 grep -q "D107 start variation installed (seed 43201)" logs/legFR0_n_43201/s03/run.log || { echo "start variation check failed"; exit 1; }
-docker run --rm -v "$root:/x/run:ro" -w /x/run simdist:latest python scripts/d107_seed_audit.py /x run > seed_audit.txt 2>&1 || { echo "seed audit failed"; exit 1; }
+docker run --rm -e D107_PARTIAL=1 -v "$root:/x/run:ro" -w /x/run simdist:latest python scripts/d107_seed_audit.py /x run > seed_audit.txt 2>&1 || { echo "seed audit failed"; exit 1; }
 python3 scripts/d108_seedcheck.py < seed_audit.txt > seedcheck.txt || { echo "seed check failed: $(tail -1 seedcheck.txt)"; exit 1; }
 echo "$(date -Iseconds) $(tail -1 seedcheck.txt)"
 docker run --rm -v "$root:/run" -v "$CAL:/calib:ro" -w /run simdist:latest \

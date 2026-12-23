@@ -18,6 +18,11 @@ import numpy as np
 import os
 
 ROWS = int(os.environ["D107_ROWS"]) if os.environ.get("D107_ROWS") else None  # None = all rows
+# Design 112 (execution fix): D107_PARTIAL=1 also fingerprints slots that ended with incomplete.json (the collector ran out of control
+# ticks before the requested walking time, e.g. rear-leg paralysis walks that fall often; the partial log is kept and used).
+# Default off: such slots are skipped as before.
+PARTIAL = os.environ.get("D107_PARTIAL") == "1"
+PARTIAL_SEEN = []
 
 
 def fingerprint(folder):
@@ -26,6 +31,9 @@ def fingerprint(folder):
     for slot in ("s03", "s06"):
         p = folder / slot / "observations.npz"
         s = folder / slot / "summary.json"
+        if PARTIAL and not s.is_file() and (folder / slot / "incomplete.json").is_file():
+            s = folder / slot / "incomplete.json"
+            PARTIAL_SEEN.append(f"{folder.name}/{slot}")
         if not p.is_file() or not s.is_file():
             return None, None
         h.update(np.ascontiguousarray(np.load(p)["proprio"][:ROWS]).tobytes())
@@ -72,6 +80,8 @@ def main():
                 distinct = len({v[0] for v in fps.values()})
                 same = "예" if all(len(v) == 1 for v in units.values()) and len(units) < len(fps) else ("해당 없음" if len(units) == len(fps) else "아니오")
                 print(f"|{run.split('/')[0]} · {sub}|{cell}|{len(fps)}|{distinct}|{','.join(sorted(kinds))}|{len(units)}|{same}|")
+    if PARTIAL:
+        print(f"partial slots counted (incomplete.json): {len(PARTIAL_SEEN)} {' '.join(PARTIAL_SEEN)}")
 
 
 if __name__ == "__main__":
