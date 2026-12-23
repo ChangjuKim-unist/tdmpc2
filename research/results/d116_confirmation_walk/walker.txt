@@ -1,0 +1,1 @@
+d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 speeds 0.9 1.2 model F_V from d114 logs/v* (start-varied, 4 seeds per type) vary confirmation walk

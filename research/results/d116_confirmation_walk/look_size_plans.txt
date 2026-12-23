@@ -1,0 +1,54 @@
+== d111_class_thresholds_distinct/dev.txt
+plans with every size cell within limits: 0
+1 cells out: model F · ident 6x10s · offset P36 6x10s · read lb0.001
+1 cells out: model F · ident 6x10s · offset P36 6x10s · read lb0.002
+2 cells out: model F · ident 6x10s · offset P36 6x10s · read argmin
+2 cells out: model F · ident 6x10s · offset P36 6x10s · read lb0.0005
+2 cells out: model F · ident 6x5s · offset P36 6x10s · read argmin
+2 cells out: model F · ident 6x5s · offset P36 6x10s · read lb0.0005
+2 cells out: model F · ident 6x5s · offset P36 6x10s · read lb0.001
+2 cells out: model F · ident 6x5s · offset P36 6x10s · read lb0.002
+3 cells out: model F · ident 6x10s · offset P48 6x10s · read lb0.0005
+3 cells out: model F · ident 6x10s · offset P48 6x10s · read lb0.001
+4 cells out: model F · ident 6x10s · offset P48 6x10s · read lb0.002
+5 cells out: model F · ident 6x10s · offset P48 6x10s · read argmin
+6 cells out: model F · ident 6x5s · offset P48 6x10s · read argmin
+6 cells out: model F · ident 6x5s · offset P48 6x10s · read lb0.0005
+6 cells out: model F · ident 6x5s · offset P48 6x10s · read lb0.001
+6 cells out: model F · ident 6x5s · offset P48 6x10s · read lb0.002
+== d114_start_varied_calibration/dev.txt
+plans with every size cell within limits: 0
+1 cells out: model F · ident 6x10s · offset P36 6x10s · read lb0.002
+2 cells out: model F · ident 6x10s · offset P36 6x10s · read argmin
+2 cells out: model F · ident 6x10s · offset P36 6x10s · read lb0.0005
+2 cells out: model F · ident 6x10s · offset P36 6x10s · read lb0.001
+2 cells out: model F · ident 6x5s · offset P36 6x10s · read argmin
+2 cells out: model F · ident 6x5s · offset P36 6x10s · read lb0.0005
+2 cells out: model F · ident 6x5s · offset P36 6x10s · read lb0.001
+2 cells out: model F · ident 6x5s · offset P36 6x10s · read lb0.002
+3 cells out: model F · ident 6x10s · offset P48 6x10s · read lb0.0005
+3 cells out: model F · ident 6x10s · offset P48 6x10s · read lb0.001
+3 cells out: model F · ident 6x10s · offset P48 6x10s · read lb0.002
+5 cells out: model F · ident 6x10s · offset P48 6x10s · read argmin
+6 cells out: model F · ident 6x5s · offset P48 6x10s · read argmin
+6 cells out: model F · ident 6x5s · offset P48 6x10s · read lb0.0005
+6 cells out: model F · ident 6x5s · offset P48 6x10s · read lb0.001
+6 cells out: model F · ident 6x5s · offset P48 6x10s · read lb0.002
+== d116_confirmation_walk/dev.txt
+plans with every size cell within limits: 0
+1 cells out: model F · ident 6x10s · offset P36 6x10s · read lb0.002
+2 cells out: model F · ident 6x10s · offset P36 6x10s · read argmin
+2 cells out: model F · ident 6x10s · offset P36 6x10s · read lb0.0005
+2 cells out: model F · ident 6x10s · offset P36 6x10s · read lb0.001
+2 cells out: model F · ident 6x5s · offset P36 6x10s · read argmin
+2 cells out: model F · ident 6x5s · offset P36 6x10s · read lb0.0005
+2 cells out: model F · ident 6x5s · offset P36 6x10s · read lb0.001
+2 cells out: model F · ident 6x5s · offset P36 6x10s · read lb0.002
+3 cells out: model F · ident 6x10s · offset P48 6x10s · read lb0.0005
+3 cells out: model F · ident 6x10s · offset P48 6x10s · read lb0.001
+3 cells out: model F · ident 6x10s · offset P48 6x10s · read lb0.002
+5 cells out: model F · ident 6x10s · offset P48 6x10s · read argmin
+6 cells out: model F · ident 6x5s · offset P48 6x10s · read argmin
+6 cells out: model F · ident 6x5s · offset P48 6x10s · read lb0.0005
+6 cells out: model F · ident 6x5s · offset P48 6x10s · read lb0.001
+6 cells out: model F · ident 6x5s · offset P48 6x10s · read lb0.002
