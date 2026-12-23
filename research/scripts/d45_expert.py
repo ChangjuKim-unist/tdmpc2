@@ -27,13 +27,16 @@ def check_range(env):
 
 
 def train():
+    # Design 118: D118_LOAD="RUN CHECKPOINT" resumes PPO from another run's checkpoint (default the paper policy, as before).
+    LOAD = os.environ.get("D118_LOAD", "2026-10-01_10-38-36 model_4999.pt").split()
+    print(f"D118 PPO start {LOAD[0]}/{LOAD[1]}", flush=True)
     # Design 81: D81_PPO_SEED changes the PPO seed for a replicate teacher (default 1 = every earlier design).
     # Design 85: D53_ITERS (the design-53 option name) changes the number of PPO iterations after model_4999 (default 240 = every earlier design).
     os.environ["GO1_MOTOR_DR"] = f"{RANGE[0]},{RANGE[1]}"
     os.environ["SIMDIST_COND"] = json.dumps({"motor_strength": 1.0})
     sys.argv = ["train_rl.py", "--task", "Go1DR", "--headless", "--num_envs", "128",
                 "--seed", os.environ.get("D81_PPO_SEED", "1"), "--max_iterations", os.environ.get("D53_ITERS", "240"), "--resume", "True",
-                "--load_run", "2026-10-01_10-38-36", "--checkpoint", "model_4999.pt",
+                "--load_run", LOAD[0], "--checkpoint", LOAD[1],
                 "--logger", "tensorboard", "agent.save_interval=120"]
     print(f"D81 PPO seed {sys.argv[sys.argv.index('--seed') + 1]}", flush=True)
     print(f"D85 PPO iterations {sys.argv[sys.argv.index('--max_iterations') + 1]}", flush=True)

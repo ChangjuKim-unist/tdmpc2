@@ -16,6 +16,7 @@ case "$(basename "$script")" in
     d106_teacher.sh) limit=2h; key="/$2_028_038";;              # SEED PREFIX
     d107_slotjob.sh) limit=4h; key="/$2_028_038";;              # SEED PREFIX SEEDS...
     d107_teacher.sh) limit=2h; key="/$3_028_038";;              # SEED LEG PREFIX
+    d118_teacher.sh) limit=2h; key="/$3_028_038";;              # SEED LEG PREFIX (design 118)
     d94_log_job.sh|d99_log_job.sh|d104_planner_log_job.sh) limit=25m; key="/logs/$1/";;  # NAME ALPHA SEED COND SECONDS [MEMBERS|LEG]
     d100_log_job.sh|d106_tlog_job.sh|d107_log_job.sh|d107_tlog_job.sh|d112_switch_job.sh) limit=25m; key="/$1/";;  # NAME ... (LOGROOT may differ)
     d84_job.sh) limit=25m; key="/eval/$5/$6/$3_$4_s$7";;       # D84_MEMBERS=.. D66_NUISANCE=.. NAME COND CAP UNIT OFFSET
