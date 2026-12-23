@@ -1,0 +1,4 @@
+n {'31107 not in set · none': 2000}
+0 {'31107 in set · false alarm': 248, '31107 not in set · none': 1752}
+n single fault-free logs decided not none (one log, 10 s): [('none_n_34018', 'cap')]
+0 single fault-free logs decided not none (one log, 10 s): [('none_0_31107', 'cap')]
