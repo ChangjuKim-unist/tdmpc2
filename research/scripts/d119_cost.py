@@ -1,7 +1,7 @@
 """Design 119: cost of the routing on fault-free sessions (recorded, not judged).
 On a robot without a fault (cap 1.00), the fallback ensemble selected in stage A (D119_FALLBACK="LO HI PREFIX", default d95_k028 =
 U(0.28, 0.38), walker R) against the nominal
-ensemble of the same recipe (d119_k100, U(1.00, 1.00)), 4 seeds each, 6 units x the evaluation seeds of offset OFF, both conditions:
+ensemble of the same recipe (d119_k099, U(0.99, 1.00)), 4 seeds each, 6 units x the evaluation seeds of offset OFF, both conditions:
 falls, mean first return, paired return difference fallback - nominal [95%], motion quality (d79_report.quality). Expected cost per
 fault-free session = routed share (ROUTE_FREE line of stage_a.txt) x the return difference, and x the extra falls per 72 tests.
 Usage (simdist image, from RUN/scripts): d119_cost.py RUN OFF STAGE_A.txt"""
@@ -15,7 +15,7 @@ import d79_report as R  # noqa: E402
 
 import os  # noqa: E402
 FALLBACK = os.environ.get("D119_FALLBACK", "0.28 0.38 d95_k028").split()[2] + "_ens"  # stage-A selection of design 119
-NOMINAL = "d119_k100_ens"
+NOMINAL = "d119_k099_ens"  # U(0.99, 1.00); U(1.00, 1.00) fails the strict range check of d41_collect.py
 
 
 def main():

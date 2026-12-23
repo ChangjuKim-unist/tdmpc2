@@ -3,7 +3,8 @@
 # 10 s identification + confirmation walk, offset P36, read lb0.002, size from both sets, floor 0.28, 1000 PPO iterations) plus a
 # conservative routing of every outcome that is not a clear "none" or a confirmed "cap" (d119_route.py): first set ALL or a leg, or a
 # first-set "cap" the second set did not confirm -> a fixed low-cap fallback ensemble chosen in stage A, no retraining.
-# Stage A (no new logs): train the fallback candidate F2 = U(0.25, 0.35) (d119_k025) and the nominal ensemble d119_k100 (U(1.00, 1.00)),
+# Stage A (no new logs): train the fallback candidate F2 = U(0.25, 0.35) (d119_k025) and the nominal ensemble d119_k099 (U(0.99, 1.00);
+# U(1.00, 1.00) fails the strict range check of d41_collect.py, execution fix 2026-12-24),
 # 4 seeds each, same recipe; test F2 at the four caps x n/0 on the design-117 evaluation seeds (offset 85000); d119_select.py picks the
 # fallback (F1 = U(0.28, 0.38) or F2) by non-inferiority to the design-117 P; NONE -> stop. The design-117 setting itself is fixed.
 # Stage B, fresh sessions as design 117: fault-free 24 and FL/RR K_p 0 12 per condition
@@ -45,14 +46,14 @@ for s in 1 2 3 4; do cpst d95 d95_k028_p$s; cpst d96 d96_broad_p$s; done
 for s in 1 2 3; do cpst d95 d95_t_p$s; cpst d96 d96_t036_p$s; cpst d96 d96_t043_p$s; cpst d103 d98_t030_p$s; done
 printf '0.30 d98_t030\n0.33 d95_t\n0.36 d96_t036\n0.43 d96_t043\n' > refs.txt
 echo "0.28 1.00 d96_broad" > broad.txt
-echo "caps $CAPS bases 64000 64400 64800 65200 sessions n $NN 0 $N0 ident $NI x $TI s (student, speeds $SPEEDS, start variation) offset $NO x $TO s P36 known $KNOWN model F_V read $READ class $CLASS confirmation walk (second set b+50+10k+j), size from both sets floor 0.28, routing: not none and not confirmed cap -> fallback (stage A); nominal d119_k100 U(1.00, 1.00) eval_offset $OFF rounds $D93_ROUNDS env_seeds $D93_ENV_SEEDS steps $D58_STEPS iters $D53_ITERS free 63001-63124 legs 63201-63512" > params.txt
+echo "caps $CAPS bases 64000 64400 64800 65200 sessions n $NN 0 $N0 ident $NI x $TI s (student, speeds $SPEEDS, start variation) offset $NO x $TO s P36 known $KNOWN model F_V read $READ class $CLASS confirmation walk (second set b+50+10k+j), size from both sets floor 0.28, routing: not none and not confirmed cap -> fallback (stage A); nominal d119_k099 U(0.99, 1.00) eval_offset $OFF rounds $D93_ROUNDS env_seeds $D93_ENV_SEEDS steps $D58_STEPS iters $D53_ITERS free 63001-63124 legs 63201-63512" > params.txt
 # ---- stage A: fallback candidate F2, nominal ensemble, development tests on the design-117 evaluation seeds ----
 D17=$td/d117/run
 if [[ ! -s select.txt ]]; then
-    tr=(); for s in 1 2 3 4; do tr+=("scripts/d93_slotjob.sh none $s 0.25 0.35 d119_k025_p$s $S" "scripts/d93_slotjob.sh none $s 1.00 1.00 d119_k100_p$s $S"); done
+    tr=(); for s in 1 2 3 4; do tr+=("scripts/d93_slotjob.sh none $s 0.25 0.35 d119_k025_p$s $S" "scripts/d93_slotjob.sh none $s 0.99 1.00 d119_k099_p$s $S"); done
     printf '%s\n' "${tr[@]}" > train_a.txt
     slot "${tr[@]}"
-    for s in 1 2 3 4; do check d119_k025_p$s $s 025_035 || exit 1; check d119_k100_p$s $s 100_100 || exit 1; done
+    for s in 1 2 3 4; do check d119_k025_p$s $s 025_035 || exit 1; check d119_k099_p$s $s 099_100 || exit 1; done
     echo "$(date -Iseconds) finished training (fallback candidate F2, nominal)"
     ta=(); for cap in $CAPS; do for c in n 0; do for u in 0 1 2 3 4 5; do
         ta+=("scripts/d84_job.sh D84_MEMBERS=d119_k025_p1,d119_k025_p2,d119_k025_p3,d119_k025_p4 D66_NUISANCE=$NUI d119_k025_ens $c $cap $u 85000"); done; done; done
@@ -117,7 +118,7 @@ done; done < ranges.txt
 for p in d95_t d96_t036 d96_t043 d98_t030; do for s in 1 2 3; do for u in $S; do test -s "checkpoints/students/${p}_p${s}_$u/params.pkl" || { echo "missing student ${p}_p${s}_$u"; exit 1; }; done; done; done
 (cd checkpoints/students && sha256sum */params.pkl) > students.sha256
 mapfile -t t < <(NUI="$NUI" OFF=$OFF python3 scripts/d100_tests.py)
-for p in $FPRE d119_k100; do for c in n 0; do for u in 0 1 2 3 4 5; do
+for p in $FPRE d119_k099; do for c in n 0; do for u in 0 1 2 3 4 5; do
     t+=("scripts/d84_job.sh D84_MEMBERS=${p}_p1,${p}_p2,${p}_p3,${p}_p4 D66_NUISANCE=$NUI ${p}_ens $c 1.00 $u $OFF"); done; done; done
 if [[ $FPRE != d95_k028 ]]; then for cap in $CAPS; do for c in n 0; do for u in 0 1 2 3 4 5; do
     t+=("scripts/d84_job.sh D84_MEMBERS=${FPRE}_p1,${FPRE}_p2,${FPRE}_p3,${FPRE}_p4 D66_NUISANCE=$NUI ${FPRE}_ens $c $cap $u $OFF"); done; done; done; fi
