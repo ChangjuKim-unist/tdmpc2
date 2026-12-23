@@ -1,0 +1,7 @@
+run · logs vall75_0: logs 4, distinct 4
+run · logs vall75_n: logs 4, distinct 4
+run · logs vcap40_0: logs 4, distinct 4
+run · logs vcap40_n: logs 4, distinct 4
+run · logs vnom_0: logs 4, distinct 4
+run · logs vnom_n: logs 4, distinct 4
+SEEDS distinct (6 cells)

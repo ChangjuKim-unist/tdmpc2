@@ -1,0 +1,8 @@
+|설계 · 폴더|칸|로그|서로 다른 궤적|walker|단위 수|같은 단위끼리 같은 로그|
+|---|---|---:|---:|---|---:|---|
+|run · logs|vall75_0|4|4|student|4|해당 없음|
+|run · logs|vall75_n|4|4|student|4|해당 없음|
+|run · logs|vcap40_0|4|4|student|4|해당 없음|
+|run · logs|vcap40_n|4|4|student|4|해당 없음|
+|run · logs|vnom_0|4|4|student|4|해당 없음|
+|run · logs|vnom_n|4|4|student|4|해당 없음|

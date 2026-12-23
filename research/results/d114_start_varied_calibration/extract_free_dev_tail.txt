@@ -1,0 +1,20 @@
+none_n_34006 done
+none_n_34007 done
+none_n_34008 done
+none_n_34009 done
+none_n_34010 done
+none_n_34011 done
+none_n_34012 done
+none_n_34013 done
+none_n_34014 done
+none_n_34015 done
+none_n_34016 done
+none_n_34017 done
+none_n_34018 done
+none_n_34019 done
+none_n_34020 done
+none_n_34021 done
+none_n_34022 done
+none_n_34023 done
+none_n_34024 done
+D111 merged 2 files into scores_free_dev.npz: 192 logs

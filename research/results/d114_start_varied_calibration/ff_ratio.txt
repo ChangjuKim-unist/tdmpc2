@@ -1,0 +1,6 @@
+scores_free_dev.npz none_0_31107 best cap0.65 r 0.9755 margin 1.025 falls 2
+scores_free_dev.npz none_n_34018 best cap0.70 r 0.9936 margin 1.006 falls 0
+scores_free_dev.npz: fault-free logs 96, median ratio 0.9999, ratio < 0.998: 2, best not none: 53
+scores_free_dev.npz none_0_31107 best cap0.65 r 0.9742 margin 1.026 falls 2
+scores_free_dev.npz none_n_34018 best cap0.70 r 0.9926 margin 1.007 falls 0
+scores_free_dev.npz: fault-free logs 96, median ratio 1.0000, ratio < 0.998: 2, best not none: 53
