@@ -1,0 +1,5 @@
+등록 안 함. 설계 111 개발 고장 없음 로그 중, 로그 하나의 20초 증거(복제 A, 종류 가설 37개)로 본 가장 좋은 가설, J비(최선/고장 없음), 다른 무리와의 차이, 걷기 낙상. 차이 1.002 이하이고 낙상 없는 줄은 뺐다(고장 없음 로그 96개 중 대부분이 cap0.65–0.75를 J비 0.998–1.000으로 근소하게 고름). free_masked.npz = 설계 113 낙상 가림을 한 같은 점수.
+scores_free_dev.npz none_0_31107 best cap0.65 r 0.9755 margin 1.025 falls 2
+scores_free_dev.npz none_n_34018 best cap0.70 r 0.9936 margin 1.006 falls 0
+free_masked.npz none_0_31107 best cap0.65 r 0.9628 margin 1.039 falls 2
+free_masked.npz none_n_34018 best cap0.70 r 0.9936 margin 1.006 falls 0
