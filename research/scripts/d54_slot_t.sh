@@ -20,6 +20,7 @@ case "$(basename "$script")" in
     d94_log_job.sh|d99_log_job.sh|d104_planner_log_job.sh) limit=25m; key="/logs/$1/";;  # NAME ALPHA SEED COND SECONDS [MEMBERS|LEG]
     d100_log_job.sh|d106_tlog_job.sh|d107_log_job.sh|d107_tlog_job.sh|d112_switch_job.sh) limit=25m; key="/$1/";;  # NAME ... (LOGROOT may differ)
     d84_job.sh) limit=25m; key="/eval/$5/$6/$3_$4_s$7";;       # D84_MEMBERS=.. D66_NUISANCE=.. NAME COND CAP UNIT OFFSET
+    d121_slow_job.sh) limit=25m; key="/eval/$6/$7/$4_$5_s$8";; # D84_MEMBERS=.. D66_NUISANCE=.. D122_VX_SCALE=.. NAME COND CAP UNIT OFFSET (design-121 rule-2 check)
     *) echo "unknown job $script" >&2; exit 2;;
 esac
 cleanup() {
