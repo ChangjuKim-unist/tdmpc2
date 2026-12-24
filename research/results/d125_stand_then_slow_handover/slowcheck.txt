@@ -1,0 +1,5 @@
+2026-12-25T07:12:07+09:00 old: slow-command lines (0.5 m/s) in 188 slot logs, stand lines in 0 slot logs
+2026-12-25T08:09:08+09:00 new: slow-command lines (0.3 m/s) in 187 slot logs, stand lines in 188 slot logs
+2026-12-25T08:11:55+09:00 old: slow-command lines (0.5 m/s) in 188 slot logs, stand lines in 0 slot logs
+2026-12-25T08:12:01+09:00 new: slow-command lines (0.3 m/s) in 187 slot logs, stand lines in 188 slot logs
+2026-12-25T08:12:01+09:00 new: 1 slot logs end during the stand (stand window past the last tick)
