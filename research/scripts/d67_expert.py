@@ -34,8 +34,14 @@ def report(env, where):
           f"added trunk mass {float(extra.min()):.3f}-{float(extra.max()):.3f} kg over {mats.shape[0]} robots", flush=True)
     if "fric" in NDR:
         lo, hi = NDR["fric"]
-        assert lo - 1e-4 <= float(mats[..., 0].min()) and float(mats[..., 0].max()) <= hi + 1e-4
-        assert float(mats[..., 0].max()) - float(mats[..., 0].min()) > 0.25 * (hi - lo)
+        f = mats[..., 0]
+        if hi < 1.0 - 1e-4:  # design 124: the Isaac Lab friction event draws the feet only; other shapes keep the default 1.0
+            f = f[(f - 1.0).abs() > 1e-4]
+            assert f.numel() >= 4 * mats.shape[0], (f.numel(), tuple(mats.shape))
+            print(f"D67 NDR check ({where}): drawn shapes {f.numel()} (>= 4 feet x {mats.shape[0]} robots), friction "
+                  f"{float(f.min()):.3f}-{float(f.max()):.3f}", flush=True)
+        assert lo - 1e-4 <= float(f.min()) and float(f.max()) <= hi + 1e-4
+        assert float(f.max()) - float(f.min()) > 0.25 * (hi - lo)
     if "mass" in NDR:
         # the startup event adds U(mass) to the default mass recorded by Isaac Lab (default_mass already includes it in
         # some versions); only check the spread across robots here
