@@ -5,7 +5,10 @@ at which the teacher acts: -1 = never (the student walks the whole slot), 0 = th
 run is the student log of the same seed and unit tick for tick (deterministic walker; the driver checks it row by row).
 The teacher sees its privileged observations as in designs 106 and 107 (the switch is only run for right leg decisions, so the
 stiffness it sees is the one it was trained with). D99_MEMBERS and D99_UNIT as d100_collect_log.py; D106_RUN, D106_ITER and
-SIMDIST_RL_DIR as d106_teacher_log.py. Usage: d112_switch_log.py collect ARGS...   (d36_collect arguments)"""
+SIMDIST_RL_DIR as d106_teacher_log.py. Usage: d112_switch_log.py collect ARGS...   (d36_collect arguments)
+Design 123: D123_SLOW = target forward speed (m/s) after the switch (empty = unchanged). At the switch tick the forward target position
+of the command term is re-anchored at the robot's current forward position (no catch-up of the lag the student built up) and its
+speed scale is set to D123_SLOW / slot speed, so the teacher walks at D123_SLOW for the rest of the slot (resets keep the scale)."""
 import os
 import sys
 from pathlib import Path
@@ -20,6 +23,7 @@ import d66_nuisance  # noqa: E402
 
 SWITCH = int(os.environ["D112_SWITCH"])
 RUN, ITER = os.environ["D106_RUN"], int(os.environ["D106_ITER"])
+SLOW = os.environ.get("D123_SLOW", "")  # design 123
 STUDENT_USE = "d112_student"  # any value other than act / init / student_act keeps the planner path (prior_only = the student)
 
 
@@ -54,10 +58,29 @@ def patch_step():
         if teacher and not self.d112_teacher:
             print(f"D112 switch: the teacher acts from tick {self.total}", flush=True)
             self.d112_teacher = True
+            if SLOW:
+                slow_down(self)
         self.expert_use = "act" if teacher else STUDENT_USE
         return step(self)
 
     B.__init__, B.step = init_checked, switched
+
+
+def slow_down(sim):
+    """Design 123: slow command after the switch (see the module docstring)."""
+    import numpy as np
+    import torch
+    assert not sim.cmd_ramp_steps, "D123_SLOW needs sim.cmd_ramp_steps off"
+    term = sim.cmd_term
+    fv = np.array([v for v, _ in sim.pairs], np.float32)
+    scale = float(SLOW) / fv
+    assert np.all((scale > 0) & (scale <= 1)), scale
+    err = term._compute_errors(range(term.num_envs))["x_error"]
+    before = err.detach().cpu().numpy().copy()
+    term.x_des -= err
+    term.speed_scale = torch.from_numpy(scale.astype(np.float32)).to(term.x_des.device)
+    print(f"D123 slow command after the switch: target {float(SLOW)} m/s, speed scale {np.round(scale, 3).tolist()}, "
+          f"target position re-anchored (x error {np.round(before, 3).tolist()} m -> 0)", flush=True)
 
 
 def main():
