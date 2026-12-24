@@ -1,0 +1,8 @@
+2026-12-24T05:42:55+09:00 attempt 1 FAILED (status 1, limit 4h): scripts/d93_slotjob.sh none 2 1.00 1.00 d119_k100_p2 71 72 73 74 75 76
+2026-12-24T05:43:10+09:00 attempt 2 FAILED (status 1, limit 4h): scripts/d93_slotjob.sh none 2 1.00 1.00 d119_k100_p2 71 72 73 74 75 76
+2026-12-24T05:43:56+09:00 attempt 1 FAILED (status 1, limit 4h): scripts/d93_slotjob.sh none 1 1.00 1.00 d119_k100_p1 71 72 73 74 75 76
+2026-12-24T05:44:11+09:00 attempt 2 FAILED (status 1, limit 4h): scripts/d93_slotjob.sh none 1 1.00 1.00 d119_k100_p1 71 72 73 74 75 76
+2026-12-24T06:47:37+09:00 attempt 1 FAILED (status 1, limit 4h): scripts/d93_slotjob.sh none 3 1.00 1.00 d119_k100_p3 71 72 73 74 75 76
+2026-12-24T06:47:52+09:00 attempt 2 FAILED (status 1, limit 4h): scripts/d93_slotjob.sh none 3 1.00 1.00 d119_k100_p3 71 72 73 74 75 76
+2026-12-24T06:54:02+09:00 attempt 1 FAILED (status 1, limit 4h): scripts/d93_slotjob.sh none 4 1.00 1.00 d119_k100_p4 71 72 73 74 75 76
+2026-12-24T06:54:18+09:00 attempt 2 FAILED (status 1, limit 4h): scripts/d93_slotjob.sh none 4 1.00 1.00 d119_k100_p4 71 72 73 74 75 76
