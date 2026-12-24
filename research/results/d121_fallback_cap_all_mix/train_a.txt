@@ -1,0 +1,4 @@
+scripts/d105_slotjob.sh none 1 0.28 0.38 d121_ka_p1 71 72 73 74 75 76
+scripts/d105_slotjob.sh none 2 0.28 0.38 d121_ka_p2 71 72 73 74 75 76
+scripts/d105_slotjob.sh none 3 0.28 0.38 d121_ka_p3 71 72 73 74 75 76
+scripts/d105_slotjob.sh none 4 0.28 0.38 d121_ka_p4 71 72 73 74 75 76

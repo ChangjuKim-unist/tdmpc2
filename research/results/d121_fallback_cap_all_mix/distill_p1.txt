@@ -1,0 +1,1 @@
+rounds 6 env_seeds 12 steps 3000 iters 1000 ppo_seed 1 pleg 0.5 kleg 0.30,0.80 speeds 0.3,0.6 mix_seed 1211 hold 0
