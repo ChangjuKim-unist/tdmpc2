@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Design 121: passes D105_LEGS (default empty = all four legs, unchanged) to the labelling simulator.
 # Design 105: d93_job.sh whose collect step runs d105_collect.py (hypothesis mixture, identification speeds) with its environment.
 # Design 93: copy of d67_job.sh with more DAgger rounds and pooled drivers. Round r >= 2 is driven by the round r-1 students of
 # D93_SEEDS together (D93_ENV_SEEDS starts per speed), so one collection labels all of them; every student fits on all labels.
@@ -58,7 +59,7 @@ docker run --rm --init --gpus "device=$gpu" --shm-size=4g \
     -e ACCEPT_EULA=Y -e PRIVACY_CONSENT=Y -e PYTHONUNBUFFERED=1 -e WANDB_MODE=disabled \
     -e PYTHONDONTWRITEBYTECODE=1 -e XLA_PYTHON_CLIENT_PREALLOCATE=false \
     -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=2 -e SIMDIST_RL_DIR=/work/rl -e "D67_NDR=${D67_NDR:?}" -e "D53_ITERS=${D53_ITERS:-240}" \
-    -e "D93_ENV_SEEDS=${D93_ENV_SEEDS:?}" -e "D93_POOL=${pool:-}" -e D93_POOLED=1 -e "D58_STEPS=${D58_STEPS:?}" -e "D105_PLEG=${D105_PLEG:?}" -e "D105_KLEG=${D105_KLEG:?}" -e "D105_SEED=${D105_SEED:?}" -e "D105_SPEEDS=${D105_SPEEDS:?}" \
+    -e "D93_ENV_SEEDS=${D93_ENV_SEEDS:?}" -e "D93_POOL=${pool:-}" -e D93_POOLED=1 -e "D58_STEPS=${D58_STEPS:?}" -e "D105_PLEG=${D105_PLEG:?}" -e "D105_KLEG=${D105_KLEG:?}" -e "D105_SEED=${D105_SEED:?}" -e "D105_SPEEDS=${D105_SPEEDS:?}" -e "D105_LEGS=${D105_LEGS:-}" \
     -v "$sim:/workspace/simdist:ro" -v "$root/scripts:/experiment:ro" -v "$root:/study:ro" -v "$out:/work" \
     -v "$src/rl:/work/rl:ro" -v "$src/rl_run.txt:/work/rl_run.txt:ro" \
     -v "$src/datasets:/workspace/simdist/datasets:ro" -v "$ckpt:/workspace/simdist/checkpoints:ro" \

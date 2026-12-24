@@ -9,7 +9,9 @@ in (d41_collect draws its caps after this patch's draw).
 Environment: D105_PLEG (default 0.5), D105_KLEG "lo,hi" (default 0,0.5), D105_SEED (default 105). attach(env) after the env is
 built (PPO wrapper, recorder); install() patches ManagerBasedRLEnv.__init__ for the DAgger labelling simulator.
 Design 107: D105_LEGS = comma-separated subset of FR,FL,RR,RL that a leg fault may hit (default all four; the draw is unchanged
-then), and env._d105_leg_idx holds each row's leg index in leg_fault.LEGS (-1 for cap rows)."""
+then), and env._d105_leg_idx holds each row's leg index in leg_fault.LEGS (-1 for cap rows).
+Design 121: D105_LEGS may also name "ALL" (leg_fault's every-joint K_p scale, design 64), whose index is len(leg_fault.LEGS) = 4;
+the default (D105_LEGS unset) is unchanged."""
 import os
 
 import numpy as np
@@ -17,13 +19,14 @@ import numpy as np
 import leg_fault
 
 LOG = []  # one (leg or "cap", K_p scale) per draw
+NAMES = leg_fault.LEGS + ("ALL",)  # design 121: "ALL" = every joint (index 4)
 
 
 def legs():
     """Design 107: the legs a leg fault may hit (D105_LEGS, default all four in leg_fault.LEGS order)."""
     v = os.environ.get("D105_LEGS", "")
     out = tuple(x for x in v.split(",") if x) if v else leg_fault.LEGS
-    assert out and all(x in leg_fault.LEGS for x in out) and len(set(out)) == len(out), out
+    assert out and all(x in NAMES for x in out) and len(set(out)) == len(out), out
     return out
 
 
@@ -38,7 +41,7 @@ def summary():
     if not LOG:
         return "no draws"
     kinds = [k for k, _ in LOG]
-    legs = {leg: kinds.count(leg) for leg in leg_fault.LEGS}
+    legs = {leg: kinds.count(leg) for leg in leg_fault.LEGS + (("ALL",) if "ALL" in kinds else ())}
     ks = [k for kind, k in LOG if kind != "cap"]
     return (f"{len(LOG)} draws, leg share {1 - kinds.count('cap') / len(LOG):.3f} {legs}, "
             f"leg K_p scale {min(ks, default=float('nan')):.3f}-{max(ks, default=float('nan')):.3f}")
@@ -66,7 +69,7 @@ def attach(env):
         which = gen.integers(len(allowed), size=len(rows))
         ks = gen.uniform(lo, hi, size=len(rows))
         leg_rows[r.to(leg_rows.device)] = torch.as_tensor(is_leg, device=leg_rows.device)
-        full = np.array([leg_fault.LEGS.index(allowed[w]) for w in which], dtype=np.int64)
+        full = np.array([NAMES.index(allowed[w]) for w in which], dtype=np.int64)
         leg_idx[r.to(leg_idx.device)] = torch.as_tensor(np.where(is_leg, full, -1), device=leg_idx.device)
         for j, leg in enumerate(allowed):
             sel = is_leg & (which == j)
