@@ -1,0 +1,1 @@
+teachers /mnt/newssd/cjkim/td/d120/run/d120_l_{FR,FL,RR,RL}_p1_028_038 iteration 7496; slow arm D123_SLOW=0.5; logs 94001-94712; setting 75 0.85 1.02
