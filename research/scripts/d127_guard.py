@@ -6,13 +6,17 @@ episode from its own seeded initial state, so this equals running the guard onli
 triggering test count (the online guard would switch at the fall itself). Checks per unit: same seeds, speeds and initial states in
 both sources. Writes RUN/eval/CAP/UNIT/OUT_COND_sOFF/planner_eval.json (+ finished.txt) for d79/d89/d96 reports and prints, per cell,
 the switch test of each unit (12 = never). Usage (any python3 with json): d127_guard.py OUT_RUN OUT OFF FIRST_RUN FIRST THEN_RUN THEN
-CAPS..."""
+CAPS...
+Design 128: D127_RP = shakiness threshold (default empty = off): the switch test is the first test with a walking fall OR with a
+roll-pitch rate RMS (protocol quality roll_pitch_rate_rms) above D127_RP; that test is still walked by FIRST."""
 import json
+import os
 import math
 import sys
 from pathlib import Path
 
 UNITS = range(6)
+RP = float(os.environ["D127_RP"]) if os.environ.get("D127_RP") else None  # design 128
 
 
 def load(run, cap, u, name, c, off):
@@ -25,7 +29,9 @@ def combine(a, b):
     for x, y in zip(ra, rb):
         assert (x["planner_seed"], x["speed"]) == (y["planner_seed"], y["speed"]), (x["planner_seed"], y["planner_seed"])
         assert all(math.isclose(p, q, abs_tol=1e-5) for p, q in zip(x["initial"], y["initial"]))
-    k = next((i for i, r in enumerate(ra) if r["active_falls"] > 0), len(ra))  # first test with a walking fall
+    rp = a["protocol"]["quality"]["roll_pitch_rate_rms"]
+    assert len(rp) == len(ra)
+    k = next((i for i, r in enumerate(ra) if r["active_falls"] > 0 or (RP is not None and rp[i] > RP)), len(ra))  # design 128: or shaky
     src = [0] * (k + 1) + [1] * (len(ra) - k - 1) if k < len(ra) else [0] * len(ra)
     out = json.loads(json.dumps(a))
     out["rows"] = [(ra if s == 0 else rb)[i] for i, s in enumerate(src)]
@@ -39,7 +45,8 @@ def combine(a, b):
             q[key] = qa[key]
     out["protocol"]["quality"] = q
     out["protocol"]["guard_d127"] = dict(first=a["protocol"].get("ensemble"), then=b["protocol"].get("ensemble"), switch_after_test=k,
-                                         source=src)
+                                         source=src, rp_threshold=RP,
+                                         trigger=None if k == len(ra) else ("fall" if ra[k]["active_falls"] > 0 else "shaky"))
     out["arm"] = "d127_guard"
     return out, k
 
@@ -47,7 +54,8 @@ def combine(a, b):
 def main():
     run, name, off, fr, first, tr, then = sys.argv[1:8]
     caps = sys.argv[8:]
-    print("|상한 · 조건|단위별 바꾼 시험 (12 = 안 바꿈)|G 낙상 (F1 몫 + L 몫)|")
+    print(f"shakiness threshold (design 128): {RP if RP is not None else 'off'}")
+    print("|상한 · 조건|단위별 바꾼 시험 (12 = 안 바꿈; s = 흔들림 신호)|G 낙상 (F1 몫 + L 몫)|")
     print("|---|---|---:|")
     for cap in caps:
         for c in "n0":
@@ -56,7 +64,7 @@ def main():
                 a, b = load(fr, cap, u, first, c, off), load(tr, cap, u, then, c, off)
                 assert abs(a["actual_alpha"] - float(cap)) < 1e-9 and abs(b["actual_alpha"] - float(cap)) < 1e-9
                 g, k = combine(a, b)
-                ks.append(k)
+                ks.append(f"{k}{'s' if g['protocol']['guard_d127']['trigger'] == 'shaky' else ''}")
                 fa += sum(r["active_falls"] for r, s in zip(g["rows"], g["protocol"]["guard_d127"]["source"]) if s == 0)
                 fb += sum(r["active_falls"] for r, s in zip(g["rows"], g["protocol"]["guard_d127"]["source"]) if s == 1)
                 d = Path(run) / "eval" / cap / str(u) / f"{name}_{c}_s{off}"

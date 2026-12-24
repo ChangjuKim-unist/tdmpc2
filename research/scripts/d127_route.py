@@ -7,13 +7,14 @@
   none  : the first set says "none" -> the nominal policy.
 Writes a routed view OUT as d124_route.py: guard sessions get "lo" = KEY (0.2797; d96_report.py shows it as U(0.28, 0.38), F1's
 range), class label "X→G", "covered" = the true cap inside [0.28, 0.38]; eval, refs.txt, broad.txt linked from RUN; ranges.txt = RUN's
-plus the G line. Prints the route table and the route counts. Host python3. Usage: d127_route.py RUN OUT"""
+plus the G line. Prints the route table and the route counts. Design 128: D127_G = the G prefix (default d127_g).
+Host python3. Usage: d127_route.py RUN OUT"""
 import json
 import os
 import sys
 from pathlib import Path
 
-KEY, PRE, LO, HI = 0.2797, "d127_g", 0.28, 0.38
+KEY, PRE, LO, HI = 0.2797, os.environ.get("D127_G", "d127_g"), 0.28, 0.38
 
 
 def route(s):

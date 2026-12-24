@@ -3,7 +3,9 @@
 evaluation seeds, offset OFF). P = the design-117 true-size ensembles. Per cell (0.30, 0.33, 0.36, 0.43 x n, 0) design-89
 non-inferiority (d89_report.noninf) of G, with F1 and L for reference. Rule: GO if G is non-inferior at 0.30 n and at 0.30 0 (the cells
 where G is used for a true 0.30 session); else STOP. Prints the table and "STAGE_A GO" or "STAGE_A STOP".
+Design 128: D127_G = the G prefix (default d127_g), built in the run given as D127_RUN.
 Usage (simdist image, from scripts/): d127_select.py D117_RUN D122_RUN D127_RUN OFF"""
+import os
 import sys
 from pathlib import Path
 
@@ -27,7 +29,7 @@ def main():
         for c in "n0":
             p = R.rows_of(d17, cap, refs[cap] + "_ens3", f"{c}_s{off}")
             cells = []
-            for name, root, pre in (("G", d27, "d127_g"), ("F1", d17, "d95_k028"), ("L", d22, "d122_t030")):
+            for name, root, pre in (("G", d27, os.environ.get("D127_G", "d127_g")), ("F1", d17, "d95_k028"), ("L", d22, "d122_t030")):
                 x = R.rows_of(root, cap, pre + "_ens", f"{c}_s{off}")
                 r = N.noninf(x, p)
                 ok[(name, cap, c)] = r["ok"]
