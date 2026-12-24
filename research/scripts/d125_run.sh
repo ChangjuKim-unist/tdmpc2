@@ -34,7 +34,7 @@ for x in "legFR0 98000 FR:0" "legFL0 98200 FL:0" "legRR0 98400 RR:0" "legRL0 986
     done
 done
 printf '%s\n' "${l[@]}" > logs_b.txt
-slot "${l[@]}"
+[[ $(ls -d logs/leg*_98???/finished.txt 2>/dev/null | wc -l) == ${#l[@]} ]] || slot "${l[@]}"  # rerun: no slot calls when all are done
 [[ $(ls -d logs/leg*_98???/finished.txt 2>/dev/null | wc -l) == ${#l[@]} ]] || { echo "missing logs"; exit 1; }
 echo "$(date -Iseconds) finished logs (${#l[@]})"
 grep -q "D107 start variation installed (seed 98001)" logs/legFR0_n_98001/s03/run.log || { echo "start variation check failed"; exit 1; }
@@ -53,7 +53,8 @@ for arm in old new; do
         l+=("scripts/d112_switch_job.sh sw_$name 1.0 $seed $c 10 $WALKER $D20/d120_l_${leg}_p1_028_038/dr $leg:0 $s03 $s06")
     done < switch.txt
     printf '%s\n' "${l[@]}" > sw$arm.txt
-    if [[ $arm == old ]]; then LOGROOT=sw$arm D106_ITER=$IT D123_SLOW=$OLDSLOW D123_STAND= slot "${l[@]}"; else LOGROOT=sw$arm D106_ITER=$IT D123_SLOW=$SLOW D123_STAND=$STAND slot "${l[@]}"; fi
+    if [[ $(ls sw$arm/*/finished.txt 2>/dev/null | wc -l) == ${#l[@]} ]]; then :  # rerun: no slot calls when all are done
+    elif [[ $arm == old ]]; then LOGROOT=sw$arm D106_ITER=$IT D123_SLOW=$OLDSLOW D123_STAND= slot "${l[@]}"; else LOGROOT=sw$arm D106_ITER=$IT D123_SLOW=$SLOW D123_STAND=$STAND slot "${l[@]}"; fi
     [[ $(ls sw$arm/*/finished.txt 2>/dev/null | wc -l) == ${#l[@]} ]] || { echo "missing switch logs $arm"; exit 1; }
     for f in sw$arm/*/truth.txt; do
         grep -q "teacher:$D20/d120_l_[FR][RL]_p1_028_038/dr/[0-9_-]*/$IT vary" "$f" || { echo "teacher check failed $arm $f"; exit 1; }
@@ -64,7 +65,15 @@ for arm in old new; do
     ks=$(grep -l "D125 stand after the switch: speed scale 0" sw$arm/*/s0[36]/run.log 2>/dev/null | wc -l)
     echo "$(date -Iseconds) $arm: slow-command lines ($sp m/s) in $k slot logs, stand lines in $ks slot logs" >> slowcheck.txt
     ((k >= ${#l[@]})) || { echo "slow-command line missing $arm ($k)"; exit 1; }
-    if [[ $arm == new ]]; then ((ks == k)) || { echo "stand line missing ($ks of $k)"; exit 1; }; else ((ks == 0)) || { echo "old arm stands ($ks)"; exit 1; }; fi
+    if [[ $arm == new ]]; then  # execution fix: a stand that runs past the end of its slot has no slow-command line
+        e=0; for f in $(grep -l "D125 stand after the switch" sw$arm/*/s0[36]/run.log); do
+            grep -q "D123 slow command after the switch" "$f" && continue
+            to=$(grep -o "to tick [0-9]*" "$f" | head -1 | cut -d' ' -f3); n=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['control_ticks'])" "$(dirname "$f")/summary.json")
+            ((to > n)) || { echo "stand without walk inside the slot: $f (to $to, ticks $n)"; exit 1; }; e=$((e + 1))
+        done
+        echo "$(date -Iseconds) new: $e slot logs end during the stand (stand window past the last tick)" >> slowcheck.txt
+        ((ks == k + e)) || { echo "stand line missing ($ks of $k + $e)"; exit 1; }
+    else ((ks == 0)) || { echo "old arm stands ($ks)"; exit 1; }; fi
     echo "$(date -Iseconds) finished switch logs $arm (${#l[@]})"
     docker run --rm -v "$root:/run" -w /run simdist:latest python scripts/d112_switch_report.py logs sw$arm switch.txt > l4_$arm.tmp 2>&1 && mv l4_$arm.tmp l4_$arm.txt || exit 1
 done
