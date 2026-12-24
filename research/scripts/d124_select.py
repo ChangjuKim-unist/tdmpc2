@@ -3,7 +3,9 @@ H = U(0.28, 0.32) with the heavy-nuisance DR (d124_h030_ens, design-124 run); L 
 in the design-122 run). P = the design-117 true-size ensembles. Per cell (0.30, 0.33, 0.36, 0.43 x n, 0) design-89 non-inferiority
 (d89_report.noninf). Rule: GO if H is non-inferior at 0.30 n and L is non-inferior at 0.30 0 (the cells where each one is used for a
 true 0.30 session); else STOP. Prints the table and "STAGE_A GO" or "STAGE_A STOP".
+Design 126: D124_H = the H prefix (default d124_h030), tested in the run given as D124_RUN.
 Usage (simdist image, from scripts/): d124_select.py D117_RUN D122_RUN D124_RUN OFF"""
+import os
 import sys
 from pathlib import Path
 
@@ -27,7 +29,7 @@ def main():
         for c in "n0":
             p = R.rows_of(d17, cap, refs[cap] + "_ens3", f"{c}_s{off}")
             cells = []
-            for name, root, pre in (("H", d24, "d124_h030"), ("L", d22, "d122_t030")):
+            for name, root, pre in (("H", d24, os.environ.get("D124_H", "d124_h030")), ("L", d22, "d122_t030")):
                 x = R.rows_of(root, cap, pre + "_ens", f"{c}_s{off}")
                 r = N.noninf(x, p)
                 ok[(name, cap, c)] = r["ok"]

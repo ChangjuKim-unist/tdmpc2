@@ -8,7 +8,7 @@ Per session (replicate A):
 Writes a routed view OUT as d121_route.py: specialist sessions get "lo" = their own ranges.txt key (H 0.2798, L 0.2799; the range shown
 and "covered" use U(0.28, 0.32)), class label "X→H|L"; eval, refs.txt, broad.txt linked from RUN; ranges.txt = RUN's plus the two
 specialist lines. Prints the route table, the route counts and the nuisance-class table (offset class against the true condition).
-Host python3. Usage: d124_route.py RUN OUT"""
+Design 126: D124_H = the H prefix (default d124_h030). Host python3. Usage: d124_route.py RUN OUT"""
 import json
 import os
 import sys
@@ -16,7 +16,7 @@ from pathlib import Path
 
 OFF_T = 0.105
 LO, HI = 0.28, 0.32
-SPEC = {"H": (0.2798, "d124_h030"), "L": (0.2799, "d122_t030")}
+SPEC = {"H": (0.2798, os.environ.get("D124_H", "d124_h030")), "L": (0.2799, "d122_t030")}
 
 
 def route(s):

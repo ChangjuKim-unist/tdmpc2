@@ -4,6 +4,7 @@
 # first log row of each slot walked by the teacher (-1 = never, 0 = whole slot). Mounts as d107_log_job.sh plus the teacher folder
 # (as d107_tlog_job.sh). Options SPEEDS (default "0.9 1.2"; slots s03 and s06 in that order) and LOGROOT (default swlogs).
 # Design 123: D123_SLOW (default empty = unchanged) is passed to d112_switch_log.py and, when set, appended to truth.txt as "slow V".
+# Design 125: D123_STAND (default empty = none) is passed the same way and, when set, appended to truth.txt as "stand S".
 # Usage: d112_switch_job.sh GPU NAME ALPHA SEED COND SECONDS MEMBERS TEACHER_DR LEG SW03 SW06   (output in ROOT/LOGROOT/NAME)
 set -uo pipefail
 gpu=$1; name=$2; alpha=$3; seed=$4; cond=$5; sec=$6; members=$7; tdr=$8; leg=$9; sw03=${10}; sw06=${11}
@@ -38,7 +39,7 @@ for slot in s03:$sp1:$sw03 s06:$sp2:$sw06; do
         docker run --rm --init --security-opt "seccomp=$seccomp" --gpus "device=$gpu" --shm-size=2g \
             -e ACCEPT_EULA=Y -e PRIVACY_CONSENT=Y -e PYTHONUNBUFFERED=1 -e PYTHONDONTWRITEBYTECODE=1 \
             -e XLA_PYTHON_CLIENT_PREALLOCATE=false -e "D53_LEG=$leg" -e "D66_NUISANCE=$nui" \
-            -e "D99_MEMBERS=$members" -e "D99_UNIT=$unit" -e "D112_SWITCH=$sw" -e "D123_SLOW=${D123_SLOW:-}" \
+            -e "D99_MEMBERS=$members" -e "D99_UNIT=$unit" -e "D112_SWITCH=$sw" -e "D123_SLOW=${D123_SLOW:-}" -e "D123_STAND=${D123_STAND:-}" \
             -e SIMDIST_RL_DIR=/rl -e "D106_RUN=$trun" -e "D106_ITER=$iter" -v "$tdr/rl:/rl:ro" \
             -v "$sim:/workspace/simdist:ro" -v "$root/scripts:/experiment:ro" -v "$dest:/output" \
             -v "$pilot/../../d42/irg01/scripts/mppi_batch.py:/workspace/simdist/simdist/control/mppi_batch.py:ro" \
@@ -51,5 +52,5 @@ for slot in s03:$sp1:$sw03 s06:$sp2:$sw06; do
     if grep -q -E "fail to launch|Cuda context manager error" "$dest/run.log" 2>/dev/null; then echo "PhysX GPU error in $dest" >&2; exit 1; fi
     test -s "$dest/observations.npz" || exit 1
 done
-printf '%s %s %s %s %s %s speeds %s %s switch %s %s%s\n' "$alpha" "$leg" "${nui:-none}" "$seed" "$sec" "$members/$unit teacher:$tdr/$trun/$iter vary" "$sp1" "$sp2" "$sw03" "$sw06" "${D123_SLOW:+ slow $D123_SLOW}" > "$folder/truth.txt"
+printf '%s %s %s %s %s %s speeds %s %s switch %s %s%s\n' "$alpha" "$leg" "${nui:-none}" "$seed" "$sec" "$members/$unit teacher:$tdr/$trun/$iter vary" "$sp1" "$sp2" "$sw03" "$sw06" "${D123_SLOW:+ slow $D123_SLOW}${D123_STAND:+ stand $D123_STAND}" > "$folder/truth.txt"
 date -Iseconds > "$folder/finished.txt"

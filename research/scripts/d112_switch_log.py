@@ -8,7 +8,9 @@ stiffness it sees is the one it was trained with). D99_MEMBERS and D99_UNIT as d
 SIMDIST_RL_DIR as d106_teacher_log.py. Usage: d112_switch_log.py collect ARGS...   (d36_collect arguments)
 Design 123: D123_SLOW = target forward speed (m/s) after the switch (empty = unchanged). At the switch tick the forward target position
 of the command term is re-anchored at the robot's current forward position (no catch-up of the lag the student built up) and its
-speed scale is set to D123_SLOW / slot speed, so the teacher walks at D123_SLOW for the rest of the slot (resets keep the scale)."""
+speed scale is set to D123_SLOW / slot speed, so the teacher walks at D123_SLOW for the rest of the slot (resets keep the scale).
+Design 125: D123_STAND = seconds of standing first (empty = none): the speed scale is 0 (the target position holds) for that long after
+the switch, then the target position is re-anchored again and the scale becomes D123_SLOW / slot speed."""
 import os
 import sys
 from pathlib import Path
@@ -24,6 +26,7 @@ import d66_nuisance  # noqa: E402
 SWITCH = int(os.environ["D112_SWITCH"])
 RUN, ITER = os.environ["D106_RUN"], int(os.environ["D106_ITER"])
 SLOW = os.environ.get("D123_SLOW", "")  # design 123
+STAND = os.environ.get("D123_STAND", "")  # design 125
 STUDENT_USE = "d112_student"  # any value other than act / init / student_act keeps the planner path (prior_only = the student)
 
 
@@ -60,6 +63,9 @@ def patch_step():
             self.d112_teacher = True
             if SLOW:
                 slow_down(self)
+        if getattr(self, "d125_walk_at", None) is not None and self.total >= self.d125_walk_at:
+            self.d125_walk_at = None
+            slow_down(self)
         self.expert_use = "act" if teacher else STUDENT_USE
         return step(self)
 
@@ -67,24 +73,36 @@ def patch_step():
 
 
 def slow_down(sim):
-    """Design 123: slow command after the switch (see the module docstring)."""
+    """Design 123: slow command after the switch (see the module docstring). Design 125: with D123_STAND the first call stands (scale
+    0, target re-anchored) and schedules the second call, which re-anchors again and walks at D123_SLOW."""
     import numpy as np
     import torch
     assert not sim.cmd_ramp_steps, "D123_SLOW needs sim.cmd_ramp_steps off"
     term = sim.cmd_term
     fv = np.array([v for v, _ in sim.pairs], np.float32)
-    scale = float(SLOW) / fv
-    assert np.all((scale > 0) & (scale <= 1)), scale
+    stand = bool(STAND) and not getattr(sim, "d125_stood", False)
+    if stand:
+        sim.d125_stood = True
+        sim.d125_walk_at = sim.total + max(1, int(round(float(STAND) / float(sim.env.step_dt))))
+        scale = np.zeros_like(fv)
+    else:
+        scale = float(SLOW) / fv
+        assert np.all((scale > 0) & (scale <= 1)), scale
     err = term._compute_errors(range(term.num_envs))["x_error"]
     before = err.detach().cpu().numpy().copy()
     term.x_des -= err
     term.speed_scale = torch.from_numpy(scale.astype(np.float32)).to(term.x_des.device)
-    print(f"D123 slow command after the switch: target {float(SLOW)} m/s, speed scale {np.round(scale, 3).tolist()}, "
-          f"target position re-anchored (x error {np.round(before, 3).tolist()} m -> 0)", flush=True)
+    if stand:
+        print(f"D125 stand after the switch: speed scale 0 from tick {sim.total} to tick {sim.d125_walk_at} ({float(STAND)} s), "
+              f"target position re-anchored (x error {np.round(before, 3).tolist()} m -> 0)", flush=True)
+    else:
+        print(f"D123 slow command after the switch: target {float(SLOW)} m/s, speed scale {np.round(scale, 3).tolist()}, "
+              f"target position re-anchored (x error {np.round(before, 3).tolist()} m -> 0) at tick {sim.total}", flush=True)
 
 
 def main():
     assert len(S.MEMBERS) >= 2 and 0 <= S.UNIT <= 5 and SWITCH >= -1
+    assert not STAND or SLOW, "D123_STAND needs D123_SLOW"
     argv = list(sys.argv)
     sys.path.insert(0, str(Path(paths.SIMDIST_ROOT_PATH) / "scripts"))
     sys.argv = [argv[0], "--headless"]
