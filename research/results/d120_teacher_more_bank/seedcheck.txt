@@ -1,0 +1,9 @@
+run · logs legFL0_0: logs 12, distinct 12
+run · logs legFL0_n: logs 12, distinct 12
+run · logs legFR0_0: logs 12, distinct 12
+run · logs legFR0_n: logs 12, distinct 12
+run · logs legRL0_0: logs 12, distinct 12
+run · logs legRL0_n: logs 12, distinct 12
+run · logs legRR0_0: logs 12, distinct 12
+run · logs legRR0_n: logs 12, distinct 12
+SEEDS distinct (8 cells)
