@@ -87,9 +87,9 @@ echo "$(date -Iseconds) $(grep '^A ' stage_a.txt) · $(grep '^C ' stage_a.txt | 
 for cap in $CAPS; do
     docker run --rm -e "D102_CLASS=$CLASS" -v "$root:/run" -w /run simdist:latest python scripts/d117_identify.py scores.npz identification_$cap.json $cap ${BASE[$cap]} $((BASE[$cap] + 200)) $NN $N0 $NI $TI $NO $TO $KNOWN pcap pcap $READ >> identification.txt 2>&1 || exit 1
 done
+python3 scripts/d100_ranges.py "$td" 128 > ranges.txt || exit 1  # design 128 execution fix: ranges.txt before the routing reads it
 python3 scripts/d127_route.py "$root" "$root/routed" > routes.txt || exit 1
 echo "$(date -Iseconds) finished identification: $(tail -1 routes.txt)"
-python3 scripts/d100_ranges.py "$td" 128 > ranges.txt || exit 1
 j=()
 for s in 1 2 3 4; do while read -r lo hi p; do
     d=${p%%_*}
