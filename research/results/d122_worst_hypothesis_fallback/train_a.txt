@@ -1,0 +1,4 @@
+scripts/d93_slotjob.sh none 4 0.28 0.32 d122_t030_p4 71 72 73 74 75 76
+scripts/d93_slotjob.sh none 5 0.28 0.32 d122_t030_p5 71 72 73 74 75 76
+scripts/d93_slotjob.sh none 6 0.28 0.32 d122_t030_p6 71 72 73 74 75 76
+scripts/d93_slotjob.sh none 7 0.28 0.32 d122_t030_p7 71 72 73 74 75 76
