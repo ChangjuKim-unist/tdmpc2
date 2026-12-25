@@ -48,7 +48,7 @@ for s in 1 2 3 4; do for u in $S; do test -s checkpoints/students/d119_k099_p${s
 python3 scripts/d128_threshold.py "$D17" 85000 > threshold.txt || { echo "threshold failed"; exit 1; }
 RP=$(awk '/^THRESHOLD/ {print $2}' threshold.txt); [[ $RP == 0.721348 ]] || { echo "threshold changed: $RP"; exit 1; }
 if [[ ! -s select.txt ]]; then
-    docker run --rm -e "D127_RP=$RP" -v "$root:/run" -v "$D17:/d17:ro" -v "$D22:/d22:ro" -w /run/scripts simdist:latest \
+    docker run --rm --user "$(id -u):$(id -g)" -e "D127_RP=$RP" -v "$root:/run" -v "$D17:/d17:ro" -v "$D22:/d22:ro" -w /run/scripts simdist:latest \
         python d127_guard.py /run d128_g_ens 85000 /d17 d95_k028_ens /d22 d122_t030_ens $CAPS > guard_a.tmp 2>&1 && mv guard_a.tmp guard_a.txt || { echo "guard failed (stage A)"; exit 1; }
     docker run --rm -e "D127_G=$D127_G" -v "$root:/run" -v "$D17:/d17:ro" -v "$D22:/d22:ro" -w /run/scripts simdist:latest python d127_select.py /d17 /d22 /run 85000 > select.tmp 2>&1 && mv select.tmp select.txt || exit 1
     cat guard_a.txt >> select.txt
@@ -115,7 +115,7 @@ slot "${t[@]}"
 n=$(ls -d eval/*/*/*_s$OFF/finished.txt 2>/dev/null | wc -l)
 ((n == ${#t[@]})) || { echo "missing tests ($n of ${#t[@]})"; exit 1; }
 echo "$(date -Iseconds) finished tests"
-docker run --rm -e "D127_RP=$RP" -v "$root:/run" -w /run/scripts simdist:latest python d127_guard.py /run d128_g_ens $OFF /run d95_k028_ens /run d122_t030_ens $CAPS 1.00 > guard_b.tmp 2>&1 && mv guard_b.tmp guard_b.txt || { echo "guard failed (stage B)"; exit 1; }
+docker run --rm --user "$(id -u):$(id -g)" -e "D127_RP=$RP" -v "$root:/run" -w /run/scripts simdist:latest python d127_guard.py /run d128_g_ens $OFF /run d95_k028_ens /run d122_t030_ens $CAPS 1.00 > guard_b.tmp 2>&1 && mv guard_b.tmp guard_b.txt || { echo "guard failed (stage B)"; exit 1; }
 docker run --rm -e "D96_CAPS=$CAPS" -e "D96_TITLE=설계 128 · 경로 나눔 (K2F)" -v "$root:/run" -w /run/scripts simdist:latest python d96_report.py /run/routed /run/report_routed $OFF > report_routed.txt 2>&1
 docker run --rm -e "D96_CAPS=$CAPS" -e "D96_TITLE=설계 128 · 경로 나눔 없이 (설계 117 꼴 K2, 적기만 함)" -v "$root:/run" -w /run/scripts simdist:latest python d96_report.py /run /run/report $OFF > report.txt 2>&1
 python3 scripts/d116_safety.py > safety.txt 2>&1
