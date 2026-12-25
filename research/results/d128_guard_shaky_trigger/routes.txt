@@ -1,0 +1,32 @@
+|상한 · 세션|조건|첫 묶음|확인 묶음|최종 종류|읽은 크기 c|경로|정책|참값 포함|
+|---|---|---|---|---|---:|---|---|---|
+|0.30 · n1|n|cap|cap|cap→G|0.06|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|0.30 · n2|n|cap|cap|cap→G|0.18|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|0.30 · n3|n|cap|cap|cap→G|0.06|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|0.30 · n4|n|cap|cap|cap→G|0.06|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|0.30 · 01|0|cap|cap|cap→G|0.27|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|0.30 · 02|0|cap|cap|cap→G|0.23|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|0.30 · 03|0|cap|cap|cap→G|0.24|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|0.33 · n1|n|cap|cap|cap|0.33|cap|U(0.31, 0.41)|예|
+|0.33 · n2|n|cap|cap|cap|0.35|cap|U(0.33, 0.43)|예|
+|0.33 · n3|n|cap|cap|cap|0.32|cap|U(0.30, 0.40)|예|
+|0.33 · n4|n|cap|ALL|cap 미확인→G|0.27|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|0.33 · 01|0|cap|cap|cap|0.32|cap|U(0.30, 0.40)|예|
+|0.33 · 02|0|cap|cap|cap|0.33|cap|U(0.31, 0.41)|예|
+|0.33 · 03|0|cap|cap|cap|0.33|cap|U(0.31, 0.41)|예|
+|0.36 · n1|n|cap|cap|cap|0.36|cap|U(0.34, 0.44)|예|
+|0.36 · n2|n|cap|cap|cap|0.38|cap|U(0.36, 0.46)|예|
+|0.36 · n3|n|cap|cap|cap|0.40|cap|U(0.38, 0.48)|아니오|
+|0.36 · n4|n|cap|cap|cap|0.35|cap|U(0.33, 0.43)|예|
+|0.36 · 01|0|cap|cap|cap|0.35|cap|U(0.33, 0.43)|예|
+|0.36 · 02|0|cap|cap|cap|0.34|cap|U(0.32, 0.42)|예|
+|0.36 · 03|0|cap|cap|cap|0.36|cap|U(0.34, 0.44)|예|
+|0.43 · n1|n|cap|cap|cap|0.41|cap|U(0.39, 0.49)|예|
+|0.43 · n2|n|cap|cap|cap|0.43|cap|U(0.41, 0.51)|예|
+|0.43 · n3|n|cap|cap|cap|0.40|cap|U(0.38, 0.48)|예|
+|0.43 · n4|n|cap|cap|cap|0.40|cap|U(0.38, 0.48)|예|
+|0.43 · 01|0|cap|cap|cap|0.47|cap|U(0.45, 0.55)|아니오|
+|0.43 · 02|0|cap|cap|cap|0.51|cap|U(0.49, 0.59)|아니오|
+|0.43 · 03|0|cap|cap|cap|0.47|cap|U(0.45, 0.55)|아니오|
+
+routes cap 20 guard 8
