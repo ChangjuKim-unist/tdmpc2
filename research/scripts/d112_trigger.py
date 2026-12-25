@@ -16,6 +16,10 @@ Modes:
        setting), and SWITCH.txt (NAME LEG SW03 SW06 for every right decision; SW = first teacher row, -1 never, 0 whole slot).
 Design 131: D131_MODEL = the decision model of test mode (default L; C = leg hypotheses fitted only on that leg's walks): L1-L3 and
 SWITCH.txt come from it, the other two models are recorded with the same setting.
+Design 133: D133_DEV_MODELS = the models of dev mode, in order of preference (default "L" = design 112). The grid and constraints run
+on each model; the model whose chosen setting has the best key (the design-112 order: higher minimum right-without-fall share, lower
+mean falls, earlier decision, then larger m, smaller a, larger T) is chosen, ties to the earlier model. Prints SELECTED_MODEL X
+(or NONE) before SELECTED T a m.
 Usage (simdist image): d112_trigger.py dev|test ..."""
 import os
 import sys
@@ -117,7 +121,29 @@ def summary(rows):
 
 
 def dev(paths, M):
-    D = Data(paths, "L", M)
+    models = os.environ.get("D133_DEV_MODELS", "L").split()
+    assert models and all(x in ("L", "C", "F") for x in models), models
+    chosen = None
+    for model in models:
+        r = dev_one(paths, M, model)
+        if r is not None and (chosen is None or r[0] < chosen[0]):
+            chosen = (r[0], model, r[1], r[2])
+    print()
+    if chosen is None:
+        print("SELECTED_MODEL NONE")
+        print("SELECTED NONE")
+        return
+    _, model, (T, a, m), D = chosen
+    print(f"고른 모델 {model} · 설정 T {T} · a {a} · m {m}")
+    table(D, T, a, m)
+    print(f"SELECTED_MODEL {model}")
+    print(f"SELECTED {T} {a} {m}")
+
+
+def dev_one(paths, M, model):
+    """Design-112 grid on one model; returns (key, setting, Data) of the chosen setting or None."""
+    D = Data(paths, model, M)
+    print(f"\n## 모델 {model}")
     print("개발 로그:", ", ".join(f"{g}·{c} {len(v)}" for (g, c), v in sorted({**D.leg, **D.free}.items())))
     print("|T · a · m|다리 판정 (고장 없음 최대 · 상한 최대)|참 다리 최소|판정 전 낙상 없이 참 다리 최소|판정 전 낙상 평균|판정 시각 평균 (초)|제약|")
     print("|---|---:|---:|---:|---:|---:|---|")
@@ -137,14 +163,12 @@ def dev(paths, M):
             key = (-zmin, fmean, tmean, -m, a, -T)
             if best is None or key < best[0]:
                 best = (key, (T, a, m))
-    print()
     if best is None:
-        print("SELECTED NONE")
-        return
+        print(f"모델 {model}: 제약을 지키는 설정 없음")
+        return None
     T, a, m = best[1]
-    print(f"고른 설정 T {T} · a {a} · m {m}")
-    table(D, T, a, m)
-    print(f"SELECTED {T} {a} {m}")
+    print(f"모델 {model}: 고른 설정 T {T} · a {a} · m {m}")
+    return best[0], best[1], D
 
 
 def table(D, T, a, m):
