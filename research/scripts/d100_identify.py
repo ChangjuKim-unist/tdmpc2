@@ -5,13 +5,16 @@ Design 99 identification: d97_identify.py with the log plan chosen in stage A. P
 IPRE{CC}_{cond}_{b + 10 k + j} (TI walking s per speed) and NO offset logs OPRE{KK}_{cond}_{b + 100 + 10 k + j} at the known cap
 KNOWN (TO s per speed); IPRE = pcap (student-walked), OPRE = pcap (student) or cap (planner). Size c = raw - (offset - KNOWN), the
 design-90 calculation; range U(lo, lo + 0.10), lo = max(c - 0.02, 0.28). Output keys as d97_identify.py (read by d96_report.py).
-Usage (simdist image): d99_identify.py SCORES.npz OUT.json TRUE BASE_N BASE_0 NSESS_N NSESS_0 NI TI NO TO KNOWN IPRE OPRE"""
+Usage (simdist image): d99_identify.py SCORES.npz OUT.json TRUE BASE_N BASE_0 NSESS_N NSESS_0 NI TI NO TO KNOWN IPRE OPRE
+Design 132: the class of the identification set comes from d90_lib.Scores.decide_first (per-log vote when D132_VOTE is set, else
+decide unchanged); with the vote each replicate also stores "faults" (single-log faults of the set)."""
 import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import numpy as np  # noqa: E402
+import d90_lib  # noqa: E402
 from d90_lib import Scores  # noqa: E402
 
 DOWN, WIDTH, FLOOR = 0.02, 0.10, 0.28
@@ -39,10 +42,12 @@ def main():
                 raw, offr = read(Z, tests, TI, rep, tau), read(Z, offs, TO, rep, tau)
                 off = round(offr - known, 2)
                 c = round(raw - off, 2)
-                cl, n, und = Z.decide(tests, TI, rep)
+                cl, n, und = Z.decide_first(tests, TI, rep)  # = Z.decide unless D132_VOTE is set (design 132)
                 lo = round(max(c - DOWN, FLOOR), 2)
                 s[rep] = dict(c=c, raw=raw, offset=off, err=round(c - true, 2), cls=cl, ticks=n, undecided=und, lo=lo,
                               lo_nofloor=round(c - DOWN, 2), covered=bool(lo - 1e-6 <= true <= lo + WIDTH + 1e-6))
+                if d90_lib.VOTE:  # design 132: single-log faults of the first set
+                    s[rep]["faults"] = Z.faults(tests, TI, rep)
             ft, fo = Z.falls(tests, TI), Z.falls(offs, TO)
             s.update(falls_ident=ft[0], falls_offset=fo[0], settling=ft[1] + fo[1], walk_s=ft[2] + fo[2])
             if s["A"]["cls"] == "cap":

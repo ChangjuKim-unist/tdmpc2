@@ -1,13 +1,18 @@
 """Design 90 library: cap size from shortened logs, using the per-tick scores of d90_extract.py (numpy only).
 Design 130: D130_DROP06 = path of a file with one log name per line (default empty = off). The s06 slot (1.2 m/s) of those logs counts
 as not walked: no scored ticks, 0 walking seconds, 0 falls (cut, ticks, and so size, falls, decide and d100_identify.read). The slots
-are separate simulation runs with the same seed, so this equals walking only the s03 slot (0.9 m/s) of those logs."""
+are separate simulation runs with the same seed, so this equals walking only the s03 slot (0.9 m/s) of those logs.
+Design 132: D132_VOTE = k (default empty = off), used by Scores.decide_first (the first identification set in d100_identify.py; the
+second set keeps Scores.decide). A fault class decided over several logs stands only if at least k of those logs, each decided alone
+by the same rule (same T, replicate, dropped slots and thresholds), decide some fault class (any class but "none"); otherwise the
+result is "none" (ticks and the undecided flag of the set decision are kept). Scores.faults counts those single-log faults."""
 import os
 
 import numpy as np
 
 _D = os.environ.get("D130_DROP06", "")
 DROP06 = {l.strip() for l in open(_D) if l.strip()} if _D else set()
+VOTE = int(os.environ.get("D132_VOTE", "") or 0)  # design 132 per-log vote, 0 = off
 
 KNOWN = 0.48
 BLOCK, MIN_FAULT, MIN_NONE, MARGIN, ACCEPT = 50, 150, 250, 1.05, 0.98  # design-72 rule
@@ -46,6 +51,17 @@ class Scores:
     def falls(self, names, T):
         c = [self.cut(n, s, T) for n in names for s in ("s03", "s06")]
         return sum(x[2] for x in c), sum(x[3] for x in c), sum(x[1] for x in c)
+
+    def faults(self, names, T, rep):
+        """Design 132: number of the logs whose single-log decision (decide) is a fault class."""
+        return sum(self.decide([x], T, rep)[0] != "none" for x in names)
+
+    def decide_first(self, names, T, rep):
+        """Design 132: decide with the per-log vote (VOTE > 0): a fault class needs VOTE single-log faults, else "none"."""
+        c, n, und = self.decide(names, T, rep)
+        if VOTE and c != "none" and self.faults(names, T, rep) < VOTE:
+            return "none", n, und
+        return c, n, und
 
     def decide(self, names, T, rep):
         """Design-72 sequential class decision over the shortened walks in collection order."""
