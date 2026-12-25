@@ -14,7 +14,10 @@ Modes:
        then larger m, smaller a, larger T. Prints SELECTED T a m or SELECTED NONE.
   test "T a m" SCORES[,SCORES...] SWITCH.txt [M]: criteria L1-L3 on model L, recorded rows (models C and F with the same
        setting), and SWITCH.txt (NAME LEG SW03 SW06 for every right decision; SW = first teacher row, -1 never, 0 whole slot).
+Design 131: D131_MODEL = the decision model of test mode (default L; C = leg hypotheses fitted only on that leg's walks): L1-L3 and
+SWITCH.txt come from it, the other two models are recorded with the same setting.
 Usage (simdist image): d112_trigger.py dev|test ..."""
+import os
 import sys
 from pathlib import Path
 
@@ -170,8 +173,10 @@ def table(D, T, a, m):
 def test(setting, paths, switch_path, M):
     T, a, m = setting.split()
     T, a, m = int(T), float(a), float(m)
-    D = Data(paths, "L", M)
-    print(f"설정 T {T} · a {a} · m {m}, 모델 L, 무작위 묶음 {M}개")
+    model = os.environ.get("D131_MODEL", "L")
+    assert model in ("L", "C", "F"), model
+    D = Data(paths, model, M)
+    print(f"설정 T {T} · a {a} · m {m}, 모델 {model}, 무작위 묶음 {M}개")
     rows = table(D, T, a, m)
     l1 = all(np.mean([r[3] == 0 for r in v]) >= ZERO and np.mean([r[3] for r in v]) <= FALLS for v in rows.values())
     l2 = all(np.mean([r[2] == r[1] for r in v]) >= RIGHT for v in rows.values())
@@ -182,8 +187,11 @@ def test(setting, paths, switch_path, M):
             for n, true, leg, falls, sec, s, t in v:
                 if leg == true:
                     f.write(f"{n} {leg} {t + 1 if s == 's03' else -1} {0 if s == 's03' else t + 1}\n")
-    for rep, label in (("C", "적기만 함 · 모델 C (다리 가설만 그 다리 걷기로 맞춘 모형), 같은 설정"),
+    for rep, label in (("L", "적기만 함 · 모델 L (학생 다리 마비 보정 걷기로 맞춘 모형), 같은 설정"),
+                       ("C", "적기만 함 · 모델 C (다리 가설만 그 다리 걷기로 맞춘 모형), 같은 설정"),
                        ("F", "적기만 함 · 모델 F (재보정 없음), 같은 설정")):
+        if rep == model:
+            continue
         print()
         print(label)
         R = Data(paths, rep, M)
