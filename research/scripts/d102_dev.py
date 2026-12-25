@@ -59,8 +59,8 @@ class Steps:
                              np.array([len(X[i:i + L.BLOCK]) for i in idx]))
         return self.cache[k]
 
-    def run(self, names, T):
-        parts = [self.blocks(n, s, T) for n in names for s in SLOTS]
+    def run(self, names, T, slots=SLOTS):
+        parts = [self.blocks(n, s, T) for n in names for s in slots]
         cum = np.cumsum(np.concatenate([p[0] for p in parts]), 0)
         cnt = np.cumsum(np.concatenate([p[1] for p in parts]))
         b = cum.argmin(1)

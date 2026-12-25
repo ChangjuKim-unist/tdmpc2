@@ -10,7 +10,8 @@ a first-set "cap" stays "cap" only if the second set also says "cap", otherwise 
   false alarm = share of fault-free sets whose confirmed class is not "none" (<= 1 % per condition);
   confusion   = share of leg K_p 0 sets whose confirmed class is "cap" (<= 1 % per leg and condition).
 Reported, not judged: first-set-only numbers, the share of sets that walk the second set, falls per log. Prints "A met" or "A not met".
-Usage (simdist image): d119_stage_a.py FREE.npz [M]"""
+Design 130: D130_CONFIRM_S03=1 (default empty = off) decides every second set from its s03 slots (0.9 m/s) only, as the design-130
+confirmation walk; first sets keep both slots. Usage (simdist image): d119_stage_a.py FREE.npz [M]"""
 import os
 import sys
 from pathlib import Path
@@ -25,6 +26,7 @@ from d102_dev import Steps  # noqa: E402
 a_, m_, n_, t_ = os.environ["D108_SETTING"].split()
 SETTING, T = (float(a_), float(m_), int(n_)), int(t_)
 LIMIT = 0.01
+CONF_SLOTS = ("s03",) if os.environ.get("D130_CONFIRM_S03", "") == "1" else ("s03", "s06")  # design 130
 GROUPS = ("none", "legFL0", "legRR0")
 
 
@@ -63,7 +65,7 @@ def main():
                 L6 = list(rng.choice(Lg, 6, replace=False))
                 S6 = list(rng2.choice([n for n in Lg if n not in L6], 6, replace=False))
                 d1.append(SF.decide(SF.run(L6, T), *SETTING))
-                d2.append(SF.decide(SF.run(S6, T), *SETTING))
+                d2.append(SF.decide(SF.run(S6, T, CONF_SLOTS), *SETTING))
             d1, d2 = np.array(d1), np.array(d2)
             first[(g, c)] = d1
             final[(g, c)] = np.where(d1 == "cap", np.where(d2 == "cap", "cap", "none"), d1)
@@ -72,6 +74,7 @@ def main():
     fa1 = {c: float(np.mean(first[("none", c)] != "none")) for c in "n0"}
     cf1 = {(g, c): float(np.mean(first[(g, c)] == "cap")) for g in GROUPS[1:] for c in "n0"}
     mn = "고장 없음은 끝에서만" if SETTING[2] >= 10 ** 9 else f"고장 없음 최소 {SETTING[2]}틱"
+    print(f"\n확인 걷기 칸: {' '.join(CONF_SLOTS)}")
     print(f"\n판정 설정 ACCEPT {SETTING[0]} · MARGIN {SETTING[1]} · {mn}, 식별 {T}초, 확인 걷기, 무작위 6개 묶음 {M}개")
     print("\n|무엇을 재나|교란|교란 없음|한도|확인 없이 (교란 · 교란 없음)|")
     print("|---|---:|---:|---:|---|")

@@ -1,5 +1,13 @@
-"""Design 90 library: cap size from shortened logs, using the per-tick scores of d90_extract.py (numpy only)."""
+"""Design 90 library: cap size from shortened logs, using the per-tick scores of d90_extract.py (numpy only).
+Design 130: D130_DROP06 = path of a file with one log name per line (default empty = off). The s06 slot (1.2 m/s) of those logs counts
+as not walked: no scored ticks, 0 walking seconds, 0 falls (cut, ticks, and so size, falls, decide and d100_identify.read). The slots
+are separate simulation runs with the same seed, so this equals walking only the s03 slot (0.9 m/s) of those logs."""
+import os
+
 import numpy as np
+
+_D = os.environ.get("D130_DROP06", "")
+DROP06 = {l.strip() for l in open(_D) if l.strip()} if _D else set()
 
 KNOWN = 0.48
 BLOCK, MIN_FAULT, MIN_NONE, MARGIN, ACCEPT = 50, 150, 250, 1.05, 0.98  # design-72 rule
@@ -18,12 +26,16 @@ class Scores:
 
     def cut(self, name, sp, T):
         """(log ticks kept, walking s, walking falls, settling falls) when the walk stops after T walking seconds (None = whole)."""
+        if sp == "s06" and name in DROP06:  # design 130: slot not walked
+            return 0, 0.0, 0, 0
         w = self.z[f"{name}/{sp}/walk"]
         end = len(w) if T is None else min(len(w), int(np.searchsorted(w, round(T * 50))) + 1)
         return end, w[end - 1] / 50, int(self.z[f"{name}/{sp}/fall"][end - 1]), int(self.z[f"{name}/{sp}/setfall"][end - 1])
 
     def ticks(self, name, sp, T):
         t = self.z[f"{name}/{sp}/tick"]
+        if sp == "s06" and name in DROP06:  # design 130: slot not walked
+            return np.zeros(len(t), bool)
         end = self.cut(name, sp, T)[0]
         return np.ones(len(t), bool) if T is None else t < end - 1  # the score of tick t reads t + 1
 
