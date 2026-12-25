@@ -7,6 +7,7 @@
 # Design 99: one short two-speed Go1 log walked by a student ensemble instead of the MPPI planner (d94_log_job.sh with
 # d99_collect_log.py; same seeds, speeds, settling and records). MEMBERS = comma-separated student prefixes, each needing
 # checkpoints/students/PREFIX_{71 + SEED % 6}; the log's unit is SEED % 6. Mounts as d84e_ev_job.sh (students, world models).
+# Design 129: D129_RESTAND (default empty = off) is passed to d107_vary_log.py and, when 1, appended to truth.txt as "restand".
 # Usage: [SPEEDS=...] [LOGROOT=...] d100_log_job.sh GPU NAME ALPHA SEED COND SECONDS MEMBERS [LEG]   (output in ROOT/LOGROOT/NAME)
 set -uo pipefail
 gpu=$1; name=$2; alpha=$3; seed=$4; cond=$5; sec=$6; members=$7; leg=${8:-ALL:1.0}
@@ -38,7 +39,7 @@ for slot in s03:$sp1 s06:$sp2; do
         docker run --rm --init --security-opt "seccomp=$seccomp" --gpus "device=$gpu" --shm-size=2g \
             -e ACCEPT_EULA=Y -e PRIVACY_CONSENT=Y -e PYTHONUNBUFFERED=1 -e PYTHONDONTWRITEBYTECODE=1 \
             -e XLA_PYTHON_CLIENT_PREALLOCATE=false -e "D53_LEG=$leg" -e "D66_NUISANCE=$nui" \
-            -e "D99_MEMBERS=$members" -e "D99_UNIT=$unit" \
+            -e "D99_MEMBERS=$members" -e "D99_UNIT=$unit" -e "D129_RESTAND=${D129_RESTAND:-}" \
             -v "$sim:/workspace/simdist:ro" -v "$root/scripts:/experiment:ro" -v "$dest:/output" \
             -v "$pilot/../../d42/irg01/scripts/mppi_batch.py:/workspace/simdist/simdist/control/mppi_batch.py:ro" \
             -v "$root/checkpoints:/workspace/simdist/checkpoints:ro" -v "$pilot/estimated/models:/workspace/simdist/checkpoints/models:ro" \
@@ -50,5 +51,5 @@ for slot in s03:$sp1 s06:$sp2; do
     if grep -q -E "fail to launch|Cuda context manager error" "$dest/run.log" 2>/dev/null; then echo "PhysX GPU error in $dest" >&2; exit 1; fi
     test -s "$dest/observations.npz" || exit 1
 done
-printf '%s %s %s %s %s %s speeds %s %s\n' "$alpha" "$leg" "${nui:-none}" "$seed" "$sec" "$members/$unit vary" "$sp1" "$sp2" > "$folder/truth.txt"
+printf '%s %s %s %s %s %s speeds %s %s%s\n' "$alpha" "$leg" "${nui:-none}" "$seed" "$sec" "$members/$unit vary" "$sp1" "$sp2" "${D129_RESTAND:+ restand}" > "$folder/truth.txt"
 date -Iseconds > "$folder/finished.txt"

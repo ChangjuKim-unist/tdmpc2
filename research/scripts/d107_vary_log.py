@@ -3,7 +3,10 @@ pitch U(-0.04, 0.04), yaw U(-0.08, 0.08), velocity x and y U(-0.06, 0.06) m/s at
 collector seeds with the log seed). Without it the Go1 simulation env has no reset randomization and no observation noise, so a
 deterministic walker (an RL teacher, or a student ensemble unit) gives the same log for every seed (design 106, unregistered: same
 trajectories to the bit). Kinds: student = d100_collect_log.py (D99_MEMBERS, D99_UNIT), teacher = d106_teacher_log.py (D106_RUN,
-D106_ITER). Usage: d107_vary_log.py student|teacher collect ARGS..."""
+D106_ITER). Usage: d107_vary_log.py student|teacher collect ARGS...
+Design 129: D129_RESTAND=1 (default empty = off) also installs d129_restand (every reset after the first writes the first reset's
+joint state with zero joint velocity)."""
+import os
 import sys
 
 import d36_collect
@@ -19,6 +22,10 @@ def main():
         import simulate_batch
         variation = install_start_variation(simulate_batch)
         print(f"D107 start variation installed (seed {args.seed}): {variation}", flush=True)
+        if os.environ.get("D129_RESTAND", "") == "1":
+            import d129_restand
+            assert d129_restand.install(simulate_batch)
+            print("D129 re-stand installed: every reset after the first writes the first reset's joint state", flush=True)
         return original(args)
 
     d36_collect.run = run

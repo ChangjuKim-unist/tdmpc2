@@ -10,7 +10,12 @@ Design 123: D123_SLOW = target forward speed (m/s) after the switch (empty = unc
 of the command term is re-anchored at the robot's current forward position (no catch-up of the lag the student built up) and its
 speed scale is set to D123_SLOW / slot speed, so the teacher walks at D123_SLOW for the rest of the slot (resets keep the scale).
 Design 125: D123_STAND = seconds of standing first (empty = none): the speed scale is 0 (the target position holds) for that long after
-the switch, then the target position is re-anchored again and the scale becomes D123_SLOW / slot speed."""
+the switch, then the target position is re-anchored again and the scale becomes D123_SLOW / slot speed.
+D129_PLANNER = 1 (default empty = off): from the switch tick the SimDist planner acts instead of the teacher: the controller plans
+(control.prior_only off) with the world model's own policy head as the prior (the student prior is dropped), as the default planner
+walk (designs 94-104); the teacher is loaded but never acts. Combines with D123_SLOW / D123_STAND.
+Design 129: D129_RESTAND=1 (default empty = off) installs d129_restand (every reset after the first writes the first reset's joint
+state with zero joint velocity), as d107_vary_log.py."""
 import os
 import sys
 from pathlib import Path
@@ -27,6 +32,7 @@ SWITCH = int(os.environ["D112_SWITCH"])
 RUN, ITER = os.environ["D106_RUN"], int(os.environ["D106_ITER"])
 SLOW = os.environ.get("D123_SLOW", "")  # design 123
 STAND = os.environ.get("D123_STAND", "")  # design 125
+PLANNER = os.environ.get("D129_PLANNER", "") == "1"  # planner hand-over
 STUDENT_USE = "d112_student"  # any value other than act / init / student_act keeps the planner path (prior_only = the student)
 
 
@@ -59,17 +65,28 @@ def patch_step():
     def switched(self):
         teacher = SWITCH >= 0 and self.total >= SWITCH
         if teacher and not self.d112_teacher:
-            print(f"D112 switch: the teacher acts from tick {self.total}", flush=True)
+            print(f"D112 switch: the {'planner' if PLANNER else 'teacher'} acts from tick {self.total}", flush=True)
             self.d112_teacher = True
+            if PLANNER:
+                to_planner(self)
             if SLOW:
                 slow_down(self)
         if getattr(self, "d125_walk_at", None) is not None and self.total >= self.d125_walk_at:
             self.d125_walk_at = None
             slow_down(self)
-        self.expert_use = "act" if teacher else STUDENT_USE
+        self.expert_use = "act" if teacher and not PLANNER else STUDENT_USE
         return step(self)
 
     B.__init__, B.step = init_checked, switched
+
+
+def to_planner(sim):
+    """Planner hand-over: plan from now on with the world model's policy head as the prior (the default SimDist planner)."""
+    c = sim.controller
+    c.ctrl_cfg = dict(c.ctrl_cfg)
+    c.ctrl_cfg["prior_only"] = False
+    c.external_prior = None
+    print(f"D129 planner hand-over at tick {sim.total}: prior_only {c.ctrl_cfg['prior_only']}, prior = policy head", flush=True)
 
 
 def slow_down(sim):
@@ -109,6 +126,10 @@ def main():
     import simulate_batch  # noqa: F401  (starts the Isaac app)
     variation = install_start_variation(simulate_batch)
     print(f"D107 start variation installed (seed {argv[argv.index('--seed') + 1]}): {variation}", flush=True)
+    if os.environ.get("D129_RESTAND", "") == "1":
+        import d129_restand
+        assert d129_restand.install(simulate_batch)
+        print("D129 re-stand installed: every reset after the first writes the first reset's joint state", flush=True)
     assert d53_legpatch.install()
     nuisance = os.environ.get("D66_NUISANCE", "")
     if nuisance:
