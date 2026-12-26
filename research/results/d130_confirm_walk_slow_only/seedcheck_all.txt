@@ -1,0 +1,15 @@
+run · logs legFL0_0: logs 12, distinct 12
+run · logs legFL0_n: logs 12, distinct 12
+run · logs legRR0_0: logs 12, distinct 12
+run · logs legRR0_n: logs 12, distinct 12
+run · logs none_0: logs 24, distinct 24
+run · logs none_n: logs 24, distinct 24
+run · logs pcap30_0: logs 36, distinct 36
+run · logs pcap30_n: logs 48, distinct 48
+run · logs pcap33_0: logs 36, distinct 36
+run · logs pcap33_n: logs 48, distinct 48
+run · logs pcap36_0: logs 108, distinct 108
+run · logs pcap36_n: logs 144, distinct 144
+run · logs pcap43_0: logs 36, distinct 36
+run · logs pcap43_n: logs 48, distinct 48
+SEEDS distinct (14 cells)

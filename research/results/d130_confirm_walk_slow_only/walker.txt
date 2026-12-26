@@ -1,0 +1,1 @@
+d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 speeds 0.9 1.2 model F_V from d114 logs/v* (start-varied, 4 seeds per type) vary confirmation walk at 0.9 m/s only (second-set s06 not walked), size from both sets, guarded fallback routing (d127_route.py, G = d128_g: d95_k028 until the first walking fall or shaky test, then d122_t030)
