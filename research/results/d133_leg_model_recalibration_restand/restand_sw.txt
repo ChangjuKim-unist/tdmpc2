@@ -1,0 +1,12 @@
+|칸|뒤 리셋 정지 구간|R 맞음|첫 정지 끝 기울기 중앙값 (도)|뒤 정지 끝 기울기 중앙값 (도)|
+|---|---:|---:|---:|---:|
+|sw_legFL0_0|1|100%|14|20|
+|sw_legFL0_n|3|100%|22|19|
+|sw_legFR0_0|1|100%|16|14|
+|sw_legFR0_n|1|100%|20|21|
+|sw_legRL0_0|3|100%|7|5|
+|sw_legRL0_n|2|100%|8|4|
+|sw_legRR0_0|1|100%|6|3|
+|sw_legRR0_n|4|100%|8|3|
+
+R ok (16 of 16 later post-reset holds start from the slot's first joint state)

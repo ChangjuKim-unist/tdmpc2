@@ -1,0 +1,2 @@
+decision models L and C refitted with re-stand calibration walks logs/lcal*_828?? (calibration /mnt/newssd/cjkim/td/d101/run/calib otherwise), development data /mnt/newssd/cjkim/td/d131/run/logs (design 131), dev over L C (design-112 grid); re-stand D129_RESTAND=1 in all logs; teachers /mnt/newssd/cjkim/td/d120/run/d120_l_{FR,FL,RR,RL}_p1_028_038 iteration 7496; hand-over D123_SLOW=0.3 D123_STAND=0.5; free 81001-81124 legs 81201-81912 caps 82001-82712
+selected model L setting 50 0.85 1.02
