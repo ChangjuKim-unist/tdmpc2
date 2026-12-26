@@ -1,0 +1,18 @@
+|상한 · 세션|조건|첫 묶음|확인 묶음|최종 종류|읽은 크기 c|경로|정책|참값 포함|
+|---|---|---|---|---|---:|---|---|---|
+|a35 · n1|n|ALL|–|ALL→G|0.36|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|a35 · n2|n|ALL|–|ALL→G|0.36|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|a35 · n3|n|ALL|–|ALL→G|0.36|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|a35 · n4|n|ALL|–|ALL→G|0.36|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|a35 · 01|0|ALL|–|ALL→G|0.36|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|a35 · 02|0|ALL|–|ALL→G|0.36|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|a35 · 03|0|ALL|–|ALL→G|0.36|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|a75 · n1|n|cap|cap|cap|0.36|cap|U(0.34, 0.44)|아니오|
+|a75 · n2|n|cap|cap|cap|0.35|cap|U(0.33, 0.43)|아니오|
+|a75 · n3|n|cap|cap|cap|0.35|cap|U(0.33, 0.43)|아니오|
+|a75 · n4|n|cap|cap|cap|0.36|cap|U(0.34, 0.44)|아니오|
+|a75 · 01|0|ALL|–|ALL→G|0.33|guard|G (F1 → 첫 낙상 뒤 L)|아니오|
+|a75 · 02|0|ALL|–|ALL→G|0.33|guard|G (F1 → 첫 낙상 뒤 L)|아니오|
+|a75 · 03|0|ALL|–|ALL→G|0.33|guard|G (F1 → 첫 낙상 뒤 L)|아니오|
+
+routes cap 4 guard 10

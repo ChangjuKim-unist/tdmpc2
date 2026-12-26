@@ -1,0 +1,74 @@
+check: fast rule equals d90_lib decide_first in 200 of 200 random sets
+
+leg decision T 50 · a 0.85 · m 1.02 (model L); cap line ACCEPT 0.997 · MARGIN 1.05, walk 10 s per slot, vote 3, second set slots s03; random 6-log sets 2000
+
+|무리 · 조건|로그|로그당 걷기 낙상|로그당 정지 구간 낙상|로그당 걷는 시간 (초)|
+|---|---:|---:|---:|---:|
+|legFL0 · 0|12|2.83|0.33|20|
+|legFL0 · n|12|6.42|1.58|20|
+|legRR0 · 0|12|51.83|46.75|20|
+|legRR0 · n|12|44.83|39.92|20|
+|none · 0|24|0.00|0.00|20|
+|none · n|24|0.00|0.00|20|
+|pcap30 · 0|36|0.56|5.39|20|
+|pcap30 · n|48|0.73|6.90|20|
+|pcap33 · 0|36|0.08|4.67|20|
+|pcap33 · n|48|0.08|7.46|20|
+|pcap36 · 0|108|0.08|0.01|20|
+|pcap36 · n|144|0.01|5.19|20|
+|pcap43 · 0|36|0.00|0.00|20|
+|pcap43 · n|48|0.00|0.04|20|
+
+|무리 · 조건|경로 none|경로 cap|경로 guard (G)|경로 다리 선생 (맞는 다리 · 틀린 다리)|
+|---|---:|---:|---:|---:|
+|legFL0 · 0|0.0%|0.0%|0.0%|100.0% (100.0% · 0.0%)|
+|legFL0 · n|0.0%|0.0%|0.0%|100.0% (100.0% · 0.0%)|
+|legRR0 · 0|0.0%|0.0%|0.0%|100.0% (100.0% · 0.0%)|
+|legRR0 · n|0.0%|0.0%|0.0%|100.0% (100.0% · 0.0%)|
+|none · 0|100.0%|0.0%|0.0%|0.0% (0.0% · 0.0%)|
+|none · n|100.0%|0.0%|0.0%|0.0% (0.0% · 0.0%)|
+|pcap30 · 0|0.0%|100.0%|0.0%|0.0% (0.0% · 0.0%)|
+|pcap30 · n|0.0%|44.0%|56.0%|0.0% (0.0% · 0.0%)|
+|pcap33 · 0|0.0%|100.0%|0.0%|0.0% (0.0% · 0.0%)|
+|pcap33 · n|0.0%|92.8%|7.2%|0.0% (0.0% · 0.0%)|
+|pcap36 · 0|0.0%|100.0%|0.0%|0.0% (0.0% · 0.0%)|
+|pcap36 · n|0.0%|100.0%|0.0%|0.0% (0.0% · 0.0%)|
+|pcap43 · 0|11.0%|75.0%|14.0%|0.0% (0.0% · 0.0%)|
+|pcap43 · n|0.0%|100.0%|0.0%|0.0% (0.0% · 0.0%)|
+
+C met (고장 없음 묶음이 none 밖으로: 0 0.0%, n 0.0%, 한도 1%)
+L3 met (다리가 아닌 묶음의 다리 판정: none·0 0.0%, none·n 0.0%, pcap30·0 0.0%, pcap30·n 0.0%, pcap33·0 0.0%, pcap33·n 0.0%, pcap36·0 0.0%, pcap36·n 0.0%, pcap43·0 0.0%, pcap43·n 0.0%, 한도 1%)
+A met (다리 묶음 맞는 다리 · cap 경로: FL·0 100.0% · 0.0%, FL·n 100.0% · 0.0%, RR·0 100.0% · 0.0%, RR·n 100.0% · 0.0%, 한도 95% 이상 · 1% 이하)
+
+|파일 · 세션|조건|다리 판정 (첫 묶음)|
+|---|---|---|
+|identification_0.30 · n1|n|없음|
+|identification_0.30 · n2|n|없음|
+|identification_0.30 · n3|n|없음|
+|identification_0.30 · n4|n|없음|
+|identification_0.30 · 01|0|없음|
+|identification_0.30 · 02|0|없음|
+|identification_0.30 · 03|0|없음|
+|identification_0.33 · n1|n|없음|
+|identification_0.33 · n2|n|없음|
+|identification_0.33 · n3|n|없음|
+|identification_0.33 · n4|n|없음|
+|identification_0.33 · 01|0|없음|
+|identification_0.33 · 02|0|없음|
+|identification_0.33 · 03|0|없음|
+|identification_0.36 · n1|n|없음|
+|identification_0.36 · n2|n|없음|
+|identification_0.36 · n3|n|없음|
+|identification_0.36 · n4|n|없음|
+|identification_0.36 · 01|0|없음|
+|identification_0.36 · 02|0|없음|
+|identification_0.36 · 03|0|없음|
+|identification_0.43 · n1|n|없음|
+|identification_0.43 · n2|n|없음|
+|identification_0.43 · n3|n|없음|
+|identification_0.43 · n4|n|없음|
+|identification_0.43 · 01|0|없음|
+|identification_0.43 · 02|0|없음|
+|identification_0.43 · 03|0|없음|
+
+SESSIONS fired 0 of 28

@@ -8,8 +8,11 @@ Evaluation names: a{K}_{policy}_ens in RUN/eval/1.00/UNIT/..._{cond}_s{OFF} (eva
 Modes:
   jobs RUN OFF NUI K : prints the d84_job.sh lines of the cap-routed ranges of the a{K} sessions (both conditions, 6 units);
   report RUN OFF SESSIONS.json : K2A table, recorded rows (F1, L, G against nominal per cell), "K2A met" / "K2A not met".
+Design 135: route "nominal" (D135_ALL_NOMINAL in d127_route.py) = the nominal policy; D135_EXTRA = prefixes of recorded arms
+(a{K}_{prefix}_ens) added to the fixed-policy table.
 Host python3 for jobs; simdist image (numpy) for report."""
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -22,7 +25,7 @@ def pre_of(routed):
 
 def policy(s, pre, k):
     r = s["route"]
-    if r == "none":
+    if r in ("none", "nominal"):  # design 135: ALL with c > 0.30 -> nominal
         return f"a{k}_d119_k099_ens"
     if r == "guard":
         return f"a{k}_d128_g_ens"
@@ -74,7 +77,8 @@ def report(run, off, fired_path):
         k = p.stem.split("_a")[1]
         for c in "n0":
             ref = R.rows_of(run, "1.00", f"a{k}_d119_k099_ens", f"{c}_s{off}")
-            for name in (f"a{k}_d95_k028_ens", f"a{k}_d122_t030_ens", f"a{k}_d128_g_ens"):
+            extra = tuple(f"a{k}_{p}_ens" for p in os.environ.get("D135_EXTRA", "").split())  # design 135: recorded arms
+            for name in (f"a{k}_d95_k028_ens", f"a{k}_d122_t030_ens", f"a{k}_d128_g_ens") + extra:
                 r = N.noninf(R.rows_of(run, "1.00", name, f"{c}_s{off}"), ref)
                 print(f"|ALL {k} · {c}|{name}|{r['falls'][0]} / {r['falls'][1]}|{r['mean']:+.2f}|{r['lb1']:+.2f}|{-r['ret_margin']:+.2f}|"
                       f"{'예' if r['ok'] else '아니오'}|")

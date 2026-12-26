@@ -1,0 +1,45 @@
+check: fast rule equals d90_lib decide_first in 200 of 200 random sets
+
+leg decision T 50 · a 0.85 · m 1.02 (model L); cap line ACCEPT 0.997 · MARGIN 1.05, walk 10 s per slot, vote 3, second set slots s03; random 6-log sets 2000
+
+|무리 · 조건|로그|로그당 걷기 낙상|로그당 정지 구간 낙상|로그당 걷는 시간 (초)|
+|---|---:|---:|---:|---:|
+|pall35 · 0|36|13.06|30.69|20|
+|pall35 · n|48|4.50|44.50|20|
+|pall35o36 · 0|18|7.06|19.28|20|
+|pall35o36 · n|24|1.42|5.71|20|
+|pall75 · 0|36|0.00|0.00|20|
+|pall75 · n|48|0.00|0.00|20|
+|pall75o36 · 0|18|0.00|1.56|20|
+|pall75o36 · n|24|0.00|4.67|20|
+
+|무리 · 조건|경로 none|경로 cap|경로 guard (G)|경로 다리 선생 (맞는 다리 · 틀린 다리)|
+|---|---:|---:|---:|---:|
+|pall35 · 0|0.0%|0.0%|100.0%|0.0% (0.0% · 0.0%)|
+|pall35 · n|0.0%|0.0%|100.0%|0.0% (0.0% · 0.0%)|
+|pall35o36 · 0|0.0%|0.0%|100.0%|0.0% (0.0% · 0.0%)|
+|pall35o36 · n|0.0%|0.0%|100.0%|0.0% (0.0% · 0.0%)|
+|pall75 · 0|0.0%|0.0%|100.0%|0.0% (0.0% · 0.0%)|
+|pall75 · n|0.0%|92.9%|7.1%|0.0% (0.0% · 0.0%)|
+|pall75o36 · 0|0.0%|6.8%|93.2%|0.0% (0.0% · 0.0%)|
+|pall75o36 · n|0.0%|100.0%|0.0%|0.0% (0.0% · 0.0%)|
+L3 met (다리가 아닌 묶음의 다리 판정: pall35·0 0.0%, pall35·n 0.0%, pall35o36·0 0.0%, pall35o36·n 0.0%, pall75·0 0.0%, pall75·n 0.0%, pall75o36·0 0.0%, pall75o36·n 0.0%, 한도 1%)
+
+|파일 · 세션|조건|다리 판정 (첫 묶음)|
+|---|---|---|
+|identification_a35 · n1|n|없음|
+|identification_a35 · n2|n|없음|
+|identification_a35 · n3|n|없음|
+|identification_a35 · n4|n|없음|
+|identification_a35 · 01|0|없음|
+|identification_a35 · 02|0|없음|
+|identification_a35 · 03|0|없음|
+|identification_a75 · n1|n|없음|
+|identification_a75 · n2|n|없음|
+|identification_a75 · n3|n|없음|
+|identification_a75 · n4|n|없음|
+|identification_a75 · 01|0|없음|
+|identification_a75 · 02|0|없음|
+|identification_a75 · 03|0|없음|
+
+SESSIONS fired 0 of 14

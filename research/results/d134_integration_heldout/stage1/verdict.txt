@@ -1,0 +1,1 @@
+C 만족 · L3 만족 · K2F-I 만족 · A 만족 · K2A 불만족 · stand STAND artifact (0.30 · n: policy-stand falls per log 0.00, limit 0.25; zero-action hold falls per log 3.7) VERDICT FAIL

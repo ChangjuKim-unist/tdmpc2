@@ -8,6 +8,8 @@
 Writes a routed view OUT as d124_route.py: guard sessions get "lo" = KEY (0.2797; d96_report.py shows it as U(0.28, 0.38), F1's
 range), class label "X→G", "covered" = the true cap inside [0.28, 0.38]; eval, refs.txt, broad.txt linked from RUN; ranges.txt = RUN's
 plus the G line. Prints the route table and the route counts. Design 128: D127_G = the G prefix (default d127_g).
+Design 135: D135_ALL_NOMINAL=1 (default off) routes a first-set ALL decision whose read size c is above 0.30 to the nominal policy
+(route "nominal", no range); ALL with c <= 0.30 stays guard (the same size boundary as confirmed caps).
 Host python3. Usage: d127_route.py RUN OUT"""
 import json
 import os
@@ -17,10 +19,15 @@ from pathlib import Path
 KEY, PRE, LO, HI = 0.2797, os.environ.get("D127_G", "d127_g"), 0.28, 0.38
 
 
+ALL_NOMINAL = os.environ.get("D135_ALL_NOMINAL", "") == "1"  # design 135
+
+
 def route(s):
     a = s["A"]
     if "lo" in s:
         return "cap" if a["c"] > 0.30 + 1e-9 else "guard"
+    if ALL_NOMINAL and a["cls"] == "ALL" and a["c"] > 0.30 + 1e-9:  # design 135: ALL with read size above 0.30 -> nominal
+        return "nominal"
     if a["cls"] != "none" or a.get("unconfirmed"):
         return "guard"
     return "none"

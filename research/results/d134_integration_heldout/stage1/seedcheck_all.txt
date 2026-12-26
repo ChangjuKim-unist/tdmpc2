@@ -1,0 +1,9 @@
+run · logs pall35_0: logs 36, distinct 36
+run · logs pall35_n: logs 48, distinct 48
+run · logs pall35o36_0: logs 18, distinct 18
+run · logs pall35o36_n: logs 24, distinct 24
+run · logs pall75_0: logs 36, distinct 36
+run · logs pall75_n: logs 48, distinct 48
+run · logs pall75o36_0: logs 18, distinct 18
+run · logs pall75o36_n: logs 24, distinct 24
+SEEDS distinct (8 cells)
