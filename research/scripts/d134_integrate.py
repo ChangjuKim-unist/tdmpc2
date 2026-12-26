@@ -45,20 +45,26 @@ def main():
     SF, SL = Steps(F), Series(Z, "L")
     single = {}
 
+    def sdec(names, setting, slots=("s03", "s06")):
+        """Steps.decide; logs with no scored rows decide "none", as d90_lib.Scores.decide (execution fix: re-stand logs can have
+        no walking row within the cut)."""
+        st = SF.run(names, TI, slots)
+        return SF.decide(st, *setting) if len(st[3]) else "none"
+
     def capline(L6, S6):
-        d = SF.decide(SF.run(L6, TI), *SETTING)
+        d = sdec(L6, SETTING)
         if L.VOTE and d != "none":
             k = 0
             for n in L6:
                 if n not in single:
-                    single[n] = SF.decide(SF.run([n], TI), *SETTING)
+                    single[n] = sdec([n], SETTING)
                 k += single[n] != "none"
             if k < L.VOTE:
                 d = "none"
         if d == "none":
             return "none"
         if d == "cap":
-            return "cap" if SF.decide(SF.run(S6, TI, CONF), *SETTING) == "cap" else "guard"
+            return "cap" if sdec(S6, SETTING, CONF) == "cap" else "guard"
         return "guard"
 
     def legdec(L6):
@@ -71,8 +77,8 @@ def main():
     for _ in range(200):
         L6 = list(rng.choice(F.logs, 6, replace=False))
         base = (L.ACCEPT, L.MARGIN, L.MIN_NONE)  # d90_lib's own thresholds, as the d119_stage_a check
-        d = SF.decide(SF.run(L6, TI), *base)
-        if L.VOTE and d != "none" and sum(SF.decide(SF.run([n], TI), *base) != "none" for n in L6) < L.VOTE:
+        d = sdec(L6, base)
+        if L.VOTE and d != "none" and sum(sdec([n], base) != "none" for n in L6) < L.VOTE:
             d = "none"
         agree += d == F.decide_first(L6, TI, "A")[0]
     print(f"check: fast rule equals d90_lib decide_first in {agree} of 200 random sets")
