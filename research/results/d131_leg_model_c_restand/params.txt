@@ -1,0 +1,1 @@
+decision model C (D131_MODEL=C) setting 75 0.85 1.02, calibration /mnt/newssd/cjkim/td/d101/run/calib + /mnt/newssd/cjkim/td/d112/run/logs (lcal, old reset); re-stand D129_RESTAND=1 in all logs; teachers /mnt/newssd/cjkim/td/d120/run/d120_l_{FR,FL,RR,RL}_p1_028_038 iteration 7496; hand-over D123_SLOW=0.3 D123_STAND=0.5; free 73001-73124 legs 73201-73912 caps 74001-74712

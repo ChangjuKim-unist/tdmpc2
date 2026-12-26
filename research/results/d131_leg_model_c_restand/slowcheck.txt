@@ -1,0 +1,1 @@
+2026-12-26T09:35:07+09:00 slow-command lines (0.3 m/s) in 190 slot logs, stand lines in 190, stands past the slot end 0
