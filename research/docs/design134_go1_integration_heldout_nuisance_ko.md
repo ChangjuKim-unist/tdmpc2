@@ -210,3 +210,11 @@
 
 - 단계 I과 h1, h2 드라이버는 슬롯 잠금을 같이 쓰며 함께 돈다. 설계 133의 넘기기 로그가 먼저 돈다.
 - 결과는 `research/results/d134_integration_heldout/`에 둔다.
+
+## 실행 기록
+
+- 12-26 16:50 스모크(gpu1 `/tmp/d123smoke/run`, 시험 자료 아님):
+  - h1 교란 상한 0.36 로그 4초: 두 슬롯 run.log 모두 "condition: fractional delay 0.5 control steps" 줄이 있고, 실행 목표 검증(`d66_validate`)을 지나 "D36 COMPLETE"로 끝났다. truth가 h1 교란을 적는다.
+  - ALL K_p 0.35 평가 1단위(h1 교란): run.log에 "D134 evaluation K_p fault ALL:0.35", d53 패치 줄(12개 env 모두 K_p 0.35), 분수 지연 줄이 있다. `planner_eval.json`에는 `leg_fault`가 적히지 않는다. 기존의 nuisance·ensemble 항목도 적히지 않는 같은 구조라서, 확인은 run.log 줄로 한다.
+  - 평가 로그 이름은 `run.<시각>.log`다. 단계 I 드라이버의 ALL 고장 줄 확인을 이 이름으로 고쳤다(실행 전, 기준 변화 없음).
+  - 서기 로그 하나(상한 0.30 · n, 4초, 명령 0): truth가 "speeds 0.0 0.0"을 적고, `d134_stand.py`가 돈다.

@@ -133,7 +133,8 @@ for K in 35 75; do
     D134_LEG=ALL:0.$K slot "${t[@]}"
     n=$(for x in "${t[@]}"; do set -- $x; echo "eval/$6/$7/$4_$5_s$8/finished.txt"; done | xargs ls 2>/dev/null | wc -l)
     ((n == ${#t[@]})) || { echo "missing tests a$K ($n of ${#t[@]})"; exit 1; }
-    grep -L "ALL:0.$K" $(for x in "${t[@]}"; do set -- $x; echo "eval/$6/$7/$4_$5_s$8/run.log"; done) | grep -q . && { echo "ALL fault line missing in a$K tests"; exit 1; }
+    for x in "${t[@]}"; do set -- $x  # the eval log is run.<time>.log (d84e_ev_job.sh)
+        cat eval/$6/$7/$4_$5_s$8/run.*.log | grep -q "D134 evaluation K_p fault ALL:0.$K" || { echo "ALL fault line missing: eval/$6/$7/$4_$5_s$8"; exit 1; }; done
     docker run --rm --user "$(id -u):$(id -g)" -e "D127_RP=$RP" -v "$root:/run" -w /run/scripts simdist:latest python d127_guard.py /run a${K}_d128_g_ens $OFF /run a${K}_d95_k028_ens /run a${K}_d122_t030_ens 1.00 > guard_a$K.tmp 2>&1 && mv guard_a$K.tmp guard_a$K.txt || { echo "guard failed (a$K)"; exit 1; }
 done
 echo "$(date -Iseconds) finished tests"
