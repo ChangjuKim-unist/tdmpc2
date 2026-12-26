@@ -4,6 +4,7 @@ P(cap) = true-size U(cap - 0.02, cap + 0.02) 3-seed ensemble of the same recipe.
 K2: every session is decided as a cap fault and its ensemble is non-inferior to P(cap) (d89_report.noninf).
 Reported, not judged: no-size-identification policies (broad U(0.28, 1.00), fixed U(0.28, 0.38); 4 seeds each, same recipe) and the
 paired difference of the sessions' ensembles to the broad one, settling falls, falls during the logs, the design 79-88 return rule.
+Design 134: D96_CONDS (default "n0") = the conditions of the run (held-out runs have only "n"); V checks the conditions present.
 Usage: d96_report.py RUN OUT OFF"""
 import json
 import os
@@ -17,6 +18,7 @@ import d79_report as R  # noqa: E402
 import d89_report as N  # noqa: E402
 
 CAPS = tuple(os.environ.get("D96_CAPS", "0.33 0.36 0.43").split())  # design 97: D96_CAPS=0.30
+CONDS = os.environ.get("D96_CONDS", "") or "n0"  # design 134: D96_CONDS=n for runs without clean-condition sessions
 YN = lambda b: "만족" if b else "불만족"  # noqa: E731
 
 
@@ -39,14 +41,15 @@ def main():
     mean = lambda x: float(np.mean([r["ret"] for r in x]))  # noqa: E731
     L, res, V, K2, Q = [], {}, True, True, []
     L += ["## V · 참 크기 앙상블 P", "", "|상한|P 낙상 교란 (안정화)|P 낙상 교란 없음 (안정화)|P return 교란 / 없음|V|", "|---|---:|---:|---:|---|"]
-    P = {(cap, c): ev(cap, f"{refs[cap]}_ens3", c) for cap in CAPS for c in "n0"}
+    P = {(cap, c): ev(cap, f"{refs[cap]}_ens3", c) for cap in CAPS for c in CONDS}
     for cap in CAPS:
-        f = {c: R.falls(P[(cap, c)]) for c in "n0"}
-        v = f["n"] <= 25 and f["0"] <= 5
+        f = {c: R.falls(P[(cap, c)]) for c in CONDS}
+        v = f.get("n", 0) <= 25 and f.get("0", 0) <= 5
         V &= v
         res[f"V_{cap}"] = dict(falls=f, ok=bool(v))
-        L.append(f"|{cap}|{f['n']} ({settling(cap, refs[cap] + '_ens3', 'n')})|{f['0']} ({settling(cap, refs[cap] + '_ens3', '0')})|"
-                 f"{mean(P[(cap, 'n')]):.2f} / {mean(P[(cap, '0')]):.2f}|{YN(v)}|")
+        cell = lambda c: f"{f[c]} ({settling(cap, refs[cap] + '_ens3', c)})" if c in CONDS else "–"  # noqa: E731
+        rm = lambda c: f"{mean(P[(cap, c)]):.2f}" if c in CONDS else "–"  # noqa: E731
+        L.append(f"|{cap}|{cell('n')}|{cell('0')}|{rm('n')} / {rm('0')}|{YN(v)}|")
     adv = []
     for cap in CAPS:
         ident = json.loads((run / f"identification_{cap}.json").read_text())
@@ -55,6 +58,8 @@ def main():
               "|---|---|---:|---|---|---:|---:|---:|---:|---|---|"]
         for key, s in ident.items():
             a, c = s["A"], s["cond"]
+            if c not in CONDS:  # design 134: only the run's conditions
+                continue
             p = P[(cap, c)]
             if "lo" not in s:
                 K2 = False
@@ -74,7 +79,7 @@ def main():
     L += ["", "* 하한 0.28이 작동한 세션.", "", f"K2 · {YN(K2)}", "", "## 크기를 재지 않는 정책 (판정 안 함, 같은 학습법, 4개 앙상블)", "",
           "|상한 · 조건|P 낙상 / return|넓은 U(0.28, 1.00) 낙상 / return|넓은 범위 − P [95%]|고정 U(0.28, 0.38) 낙상 / return|고정 − P [95%]|", "|---|---:|---:|---:|---:|---:|"]
     for cap in CAPS:
-        for c in "n0":
+        for c in CONDS:
             p, b, x = P[(cap, c)], ev(cap, pre_broad(run) + "_ens", c), ev(cap, pre[0.28] + "_ens", c)
             db, dx = R.paired(b, p), R.paired(x, p)
             res[f"broad_{cap}_{c}"], res[f"fixed_{cap}_{c}"] = N.noninf(b, p), N.noninf(x, p)
@@ -91,7 +96,7 @@ def main():
     L += ["", "## 로그에서 (세션당 평균)", "", "|상한 · 조건|걷다가 넘어진 횟수|안정화 구간 낙상|걷는 시간 (초)|크기 오차 평균 [최소, 최대]|", "|---|---:|---:|---:|---:|"]
     for cap in CAPS:
         ident = json.loads((run / f"identification_{cap}.json").read_text())
-        for c in "n0":
+        for c in CONDS:
             S = [s for s in ident.values() if s["cond"] == c]
             e = [s["A"]["err"] for s in S]
             L.append(f"|{cap} · {c}|{np.mean([s['falls_ident'] + s['falls_offset'] for s in S]):.1f}|{np.mean([s['settling'] for s in S]):.1f}|{np.mean([s['walk_s'] for s in S]):.0f}|"
@@ -99,7 +104,7 @@ def main():
     L += ["", "## 동작 품질 (72시험)", "", "|상한 · 학생 · 조건|첫 return|낙상|분당 낙상|평균 전진 (m)|행동 변화|토크 (N·m)|상한 도달 (%)|흔들림 (rad/s)|", "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     L += [R.quality(f"{cap} · P · {c}", x) for (cap, c), x in P.items()]
     L += [R.quality(f"{cap} · {n} · {c}", ev(cap, n, c)) for cap, n, c in sorted(set(Q))]
-    L += [R.quality(f"{cap} · 넓은 범위 · {c}", ev(cap, pre_broad(run) + "_ens", c)) for cap in CAPS for c in "n0"]
+    L += [R.quality(f"{cap} · 넓은 범위 · {c}", ev(cap, pre_broad(run) + "_ens", c)) for cap in CAPS for c in CONDS]
     passed = bool(V and K2)
     L[:0] = [f"# {os.environ.get('D96_TITLE', '한 가지 방법으로 세 상한 (설계 96)')}", "", f"**종합 판정** · {'통과' if passed else '미통과'} (V {YN(V)}, K2 {YN(K2)}).", ""]
     res.update(passed=passed, V=bool(V), K2=bool(K2))

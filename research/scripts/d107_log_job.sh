@@ -18,7 +18,8 @@ seccomp=${SIMDIST_SECCOMP:-$HOME/simdist-docker/seccomp-clone3.json}
 pilot=$newssd/td/d37/pilot01
 sim=$(realpath "${SIMDIST_DIR:-$HOME/simdist}")
 unit=$((seed % 6))
-case "$cond" in n) nui="friction=0.5,add_mass=1.5,delay=1";; 0) nui="";; *) exit 2;; esac
+# Design 134: D134_NUI_N (default empty) replaces the nuisance of condition n (held-out nuisance runs; logs keep the name "n").
+case "$cond" in n) nui="${D134_NUI_N:-friction=0.5,add_mass=1.5,delay=1}";; 0) nui="";; *) exit 2;; esac
 for m in ${members//,/ }; do test -s "$root/checkpoints/students/${m}_$((71 + unit))/params.pkl" || { echo "missing student ${m}_$((71 + unit))" >&2; exit 1; }; done
 mkdir -p "$root/checkpoints/models"  # mount point for the read-only world-model mount
 folder="$root/${LOGROOT:-logs}/$name"

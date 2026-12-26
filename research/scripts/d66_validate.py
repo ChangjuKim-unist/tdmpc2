@@ -44,10 +44,16 @@ def validate(directory, alpha):
         # Design 66: with D66_NUISANCE delay=1 the executed target is the previous commanded action (zero after a reset).
         executed = obs["actions"]
         delay = int(os.environ.get("D66_DELAY", "0"))
+        same = np.r_[False, obs["episode"][1:] == obs["episode"][:-1]]
         if delay:
             assert delay == 1, delay
-            same = np.r_[False, obs["episode"][1:] == obs["episode"][:-1]]
             executed = np.where(same[:, None], np.r_[np.zeros((1, 12), executed.dtype), executed[:-1]], 0.0)
+        # Design 134: fractional delay f (D66_NUISANCE delay=k+f): executed = (1 - f) x delayed + f x the delayed action before it.
+        import d66_nuisance
+        frac = float(d66_nuisance.parse(os.environ.get("D66_NUISANCE", "")).get("act_delay_frac", 0.0))
+        if frac:
+            before = np.where(same[:, None], np.r_[np.zeros((1, 12), executed.dtype), executed[:-1]], 0.0)
+            executed = (1.0 - frac) * executed + frac * before
         expected = executed * phy["action_scale"] + phy["action_offset"]
         np.testing.assert_allclose(target, np.broadcast_to(expected[:, None], target.shape), atol=1e-5)
         raw = phy["stiffness"] * (target - phy["q"]) - phy["damping"] * phy["dq"]

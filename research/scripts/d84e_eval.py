@@ -6,6 +6,8 @@ with the design-66 nuisances (D66_NUISANCE set) or none (empty). Unit i = 0..5 p
 8600 + i and planner seeds 8600 + 10 i .. + 5 (6 starts per speed, speeds 0.3 and 0.6, 20 s, as designs 46-67), so every arm sees
 the same initial states per unit. Quality statistics from d52_eval.configure (unguarded). d37_eval only accepts actual caps
 0.3, 0.4 and 1.0; the choices are dropped for --actual-alpha (its effort-limit assertion still checks 23.7 x cap).
+Design 134: D53_LEG (from D134_LEG in d84e_ev_job.sh, default empty) adds a K_p fault through d53_legpatch (e.g. ALL:0.35); a
+fractional D66_NUISANCE delay is applied through d66_nuisance.patch_conditions.
 Usage: D79_CAP=0.37 D66_NUISANCE=... d79_eval.py STUDENT_PREFIX UNIT"""
 import argparse
 import os
@@ -30,6 +32,7 @@ CAP = float(os.environ["D79_CAP"])
 NUISANCE = d66_nuisance.parse(os.environ.get("D66_NUISANCE", ""))
 OFFSET = int(os.environ["D81P_OFFSET"])
 MEMBERS = [m for m in os.environ["D84_MEMBERS"].split(",") if m]
+LEG = os.environ.get("D53_LEG", "")  # design 134 (empty = no K_p fault)
 
 
 def patch_student(unit):
@@ -64,6 +67,12 @@ def main():
         assert abs(float(cfg["sim"]["motor_strength"]) - CAP) < 1e-9
         if NUISANCE:
             cfg["sim"].update(NUISANCE)
+            if NUISANCE.get("act_delay_frac"):  # design 134: fractional delay
+                d66_nuisance.patch_conditions()
+        if LEG:  # design 134: K_p fault (e.g. ALL:0.35) on top of the cap
+            import d53_legpatch
+            assert d53_legpatch.install()
+            print(f"D134 evaluation K_p fault {LEG}", flush=True)
         print(f"D84 evaluation: ensemble {prefix} ({','.join(MEMBERS)}), actual cap {CAP}, nuisance {NUISANCE or 'none'}, seed offset {OFFSET}", flush=True)
         done = inner(batch, cfg)
 
@@ -71,6 +80,8 @@ def main():
             out = done(sim)
             out["nuisance"] = dict(NUISANCE)
             out["actual_cap"] = CAP
+            if LEG:
+                out["leg_fault"] = LEG
             out["ensemble"] = dict(name=prefix, members=[f"{m}_{71 + unit}" for m in MEMBERS])
             return out
         return finish

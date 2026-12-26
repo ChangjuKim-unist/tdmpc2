@@ -8,7 +8,7 @@ refs = dict(l.split() for l in open("refs.txt"))
 need = set()
 for cap, p in refs.items():
     ident = json.load(open("identification_%s.json" % cap))
-    for c in "n0":
+    for c in os.environ.get("D96_CONDS", "") or "n0":  # design 134: D96_CONDS=n (held-out runs)
         need |= {(cap, p + "_ens3", c, p, 3), (cap, "d96_broad_ens", c, "d96_broad", 4), (cap, pre[0.28] + "_ens", c, pre[0.28], 4)}
     need |= {(cap, pre[s["lo"]] + "_ens", s["cond"], pre[s["lo"]], 4) for s in ident.values() if "lo" in s}
 for cap, name, c, p, n in sorted(need):
