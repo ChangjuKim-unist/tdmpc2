@@ -168,7 +168,7 @@ for u in 0 1 2 3 4 5; do
 done
 printf '%s\n' "${t[@]}" > tests.txt
 slot "${t[@]}"
-n=$(ls -d eval/*/*/*_s$OFF/finished.txt 2>/dev/null | wc -l)
+n=$(for x in "${t[@]}"; do set -- $x; echo "eval/$6/$7/$4_$5_s$8/finished.txt"; done | xargs ls 2>/dev/null | wc -l)  # the test list only (guard outputs share the offset)
 ((n == ${#t[@]})) || { echo "missing tests ($n of ${#t[@]})"; exit 1; }
 echo "$(date -Iseconds) finished tests"
 docker run --rm --user "$(id -u):$(id -g)" -e "D127_RP=$RP" -e D96_CONDS=n -v "$root:/run" -w /run/scripts simdist:latest python d127_guard.py /run d128_g_ens $OFF /run d95_k028_ens /run d122_t030_ens $CAPS 1.00 > guard.tmp 2>&1 && mv guard.tmp guard.txt || { echo "guard failed"; exit 1; }
