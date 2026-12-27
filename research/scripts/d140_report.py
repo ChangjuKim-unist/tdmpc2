@@ -6,7 +6,9 @@ Hypotheses (test set = t1-t4 and h3; dev set recorded with the same numbers):
   H2   return non-inferior to the broad-range policy: over the (cell, unit) pairs of the test set, the one-sided 95% lower bound of the
        mean of (method - broad) unit returns >= -10% of the broad mean unit return;
   H3   gap to the oracle per cell (reported, no criterion).
-Failure map per set: cells ranked by excess falls (method total - oracle) and then by return gap (oracle - method).
+Failure map per set (one session per cell, so rankings use marginals): per fault pooled over the set's nuisances and per nuisance pooled
+over faults, ranked by summed excess falls (method total - oracle) and then by mean return gap (oracle - method); a fault counts as a
+target candidate only if its excess falls are > 0 in at least 2 nuisances of the set ("2+"); the cell table is printed with n.
 Recorded: per fault family the arms' falls, returns and motion quality; decision outcomes, decision time, identification-walk and
 stand-interval falls; a paired bootstrap (cells, 10000 draws, rng 140) of the fall differences.
 Usage (simdist image): d140_report.py ROOT [ROOT ...] > report.txt"""
@@ -77,27 +79,38 @@ def failure_map(rows, label, top):
     for c in rows:
         c["excess"] = falls(c, "method") - falls(c, "oracle")
         c["rgap"] = c["arms"]["oracle"]["ret"] - c["arms"]["method"]["ret"]
+    for key, name in (("cell", "고장별 (교란을 모음)"), ("cond", "교란별 (고장을 모음)")):
+        agg = {}
+        for c in rows:
+            a = agg.setdefault(c[key], dict(ex=0, rg=[], pos=0, n=0, ident=0))
+            a["ex"] += c["excess"]
+            a["rg"].append(c["rgap"])
+            a["pos"] += c["excess"] > 0
+            a["n"] += 1
+            a["ident"] += c["ident_falls"]
+        rk = sorted(agg.items(), key=lambda kv: (-kv[1]["ex"], -np.mean(kv[1]["rg"])))
+        print(f"\n### 실패 지도 · {name} ({label}; 초과 낙상 = 방법 총 낙상 − 오라클 시험 낙상)")
+        print("|순위|" + ("고장" if key == "cell" else "교란") + "|칸 n|초과 낙상 합|초과 > 0인 칸|그중 식별 걷기 낙상|return 차이 평균 (오라클 − 방법)|목표 후보 (2+)|")
+        print("|---:|---|---:|---:|---:|---:|---:|---|")
+        for j, (k, a) in enumerate(rk, 1):
+            cand = "예" if key == "cell" and a["pos"] >= 2 and a["ex"] > 0 else ("–" if key != "cell" else "아니오")
+            print(f"|{j}|{k}|{a['n']}|{a['ex']:+d}|{a['pos']}|{a['ident']}|{np.mean(a['rg']):+.2f}|{cand}|")
+        if key == "cell":
+            tg = [k for k, a in rk if a["pos"] >= 2 and a["ex"] > 0]
+            print(f"\nTARGET {label}: {tg[0] if tg else 'none'}")
     rk = sorted(rows, key=lambda c: (-c["excess"], -c["rgap"]))
-    print(f"\n### 실패 지도 ({label}, 오라클보다 더 넘어진 수 순, 다음 return 차이 순; 위 {top}칸)")
-    print("|순위|조건 · 칸|경로 · 결과|식별 걷기 낙상|방법 시험 낙상|오라클 낙상|초과 낙상|return 차이 (오라클 − 방법)|")
+    print(f"\n### 칸 표 ({label}, 칸마다 세션 n = 1, 팔마다 시험 24회; 초과 낙상 순 위 {top}칸)")
+    print("|순위|교란 · 고장|경로 · 결과|식별 걷기 낙상|방법 시험 낙상|오라클 낙상|초과 낙상|return 차이 (오라클 − 방법)|")
     print("|---:|---|---|---:|---:|---:|---:|---:|")
     for j, c in enumerate(rk[:top], 1):
         print(f"|{j}|{c['cond']} · {c['cell']}|{c['route']} · {c['outcome']}|{c['ident_falls']}|{c['arms']['method']['falls']}|"
               f"{c['arms']['oracle']['falls']}|{c['excess']:+d}|{c['rgap']:+.2f}|")
-    agg = {}
-    for c in rows:
-        a = agg.setdefault(c["cell"], [0, 0.0, 0])
-        a[0] += c["excess"]
-        a[1] += c["rgap"]
-        a[2] += 1
-    print(f"\n고장별 합 ({label}): " + ", ".join(f"{k} 초과 낙상 {v[0]:+d} · return 차이 평균 {v[1] / v[2]:+.2f}"
-                                      for k, v in sorted(agg.items(), key=lambda kv: (-kv[1][0], -kv[1][1]))))
     return rk
 
 
 def families(rows, label):
     print(f"\n### 고장 무리별 ({label})")
-    print("|무리|칸|팔|시험 낙상 (24회당)|정지 구간 낙상|return|행동 변화|토크 (N·m)|흔들림 (rad/s)|속도 추종|")
+    print("|무리|칸 n|팔|시험 낙상 (24회당)|정지 구간 낙상|return|행동 변화|토크 (N·m)|흔들림 (rad/s)|속도 추종|")
     print("|---|---:|---|---:|---:|---:|---:|---:|---:|---:|")
     for k, lab in FAM:
         cs = [c for c in rows if fam(c["cell"]) == k]
@@ -108,15 +121,15 @@ def families(rows, label):
             print(f"|{lab}|{len(cs)}|{ARMK[arm]}|{np.mean([x['falls'] for x in a]):.2f}|{np.mean([x['settling'] for x in a]):.2f}|"
                   f"{np.mean([x['ret'] for x in a]):.2f}|{np.mean([x['action_change'] for x in a]):.3f}|{np.mean([x['torque'] for x in a]):.2f}|"
                   f"{np.mean([x['sway'] for x in a]):.3f}|{np.mean([x['track'] for x in a]):.2f}|")
-    print(f"\n|무리 ({label})|맞음|대체 G|놓침|틀림|판정까지 걷기 평균 (초)|식별 걷기 낙상 평균|식별 정지 구간 낙상 평균|")
-    print("|---|---:|---:|---:|---:|---:|---:|---:|")
+    print(f"\n|무리 ({label})|세션 n|맞음|대체 G|놓침|틀림|판정까지 걷기 평균 (초)|식별 걷기 낙상 평균|식별 정지 구간 낙상 평균|")
+    print("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
     for k, lab in FAM:
         cs = [c for c in rows if fam(c["cell"]) == k]
         if not cs:
             continue
         n = len(cs)
         sh = {o: sum(c["outcome"] == o for c in cs) / n for o in ("right", "fallback", "missed", "wrong")}
-        print(f"|{lab}|{sh['right']:.0%}|{sh['fallback']:.0%}|{sh['missed']:.0%}|{sh['wrong']:.0%}|{np.mean([c['decision_s'] for c in cs]):.1f}|"
+        print(f"|{lab}|{n}|{sh['right']:.0%}|{sh['fallback']:.0%}|{sh['missed']:.0%}|{sh['wrong']:.0%}|{np.mean([c['decision_s'] for c in cs]):.1f}|"
               f"{np.mean([c['ident_falls'] for c in cs]):.2f}|{np.mean([c['ident_settling'] for c in cs]):.2f}|")
 
 
