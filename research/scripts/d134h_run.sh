@@ -171,7 +171,7 @@ slot "${t[@]}"
 n=$(ls -d eval/*/*/*_s$OFF/finished.txt 2>/dev/null | wc -l)
 ((n == ${#t[@]})) || { echo "missing tests ($n of ${#t[@]})"; exit 1; }
 echo "$(date -Iseconds) finished tests"
-docker run --rm --user "$(id -u):$(id -g)" -e "D127_RP=$RP" -v "$root:/run" -w /run/scripts simdist:latest python d127_guard.py /run d128_g_ens $OFF /run d95_k028_ens /run d122_t030_ens $CAPS 1.00 > guard.tmp 2>&1 && mv guard.tmp guard.txt || { echo "guard failed"; exit 1; }
+docker run --rm --user "$(id -u):$(id -g)" -e "D127_RP=$RP" -e D96_CONDS=n -v "$root:/run" -w /run/scripts simdist:latest python d127_guard.py /run d128_g_ens $OFF /run d95_k028_ens /run d122_t030_ens $CAPS 1.00 > guard.tmp 2>&1 && mv guard.tmp guard.txt || { echo "guard failed"; exit 1; }
 docker run --rm -e "D96_CAPS=$CAPS" -e D96_CONDS=n -e "D96_TITLE=설계 134 · 보류 교란 $H · 경로 나눔 (K2F)" -v "$root:/run" -w /run/scripts simdist:latest python d96_report.py /run/routed /run/report_routed $OFF > report_routed.txt 2>&1 || exit 1
 D130_DROP06=drop06.txt D116_CAPS="$CAPS" python3 scripts/d116_safety.py > safety.txt 2>&1 || exit 1
 yn() { grep -q "^$1 met" "$2" && echo 만족 || echo 불만족; }

@@ -8,7 +8,9 @@ both sources. Writes RUN/eval/CAP/UNIT/OUT_COND_sOFF/planner_eval.json (+ finish
 the switch test of each unit (12 = never). Usage (any python3 with json): d127_guard.py OUT_RUN OUT OFF FIRST_RUN FIRST THEN_RUN THEN
 CAPS...
 Design 128: D127_RP = shakiness threshold (default empty = off): the switch test is the first test with a walking fall OR with a
-roll-pitch rate RMS (protocol quality roll_pitch_rate_rms) above D127_RP; that test is still walked by FIRST."""
+roll-pitch rate RMS (protocol quality roll_pitch_rate_rms) above D127_RP; that test is still walked by FIRST.
+Design 134 (stage II execution fix): D96_CONDS = the conditions to build (default "n0" = both, unchanged); the held-out nuisance runs
+test condition n only."""
 import json
 import os
 import math
@@ -58,7 +60,7 @@ def main():
     print("|상한 · 조건|단위별 바꾼 시험 (12 = 안 바꿈; s = 흔들림 신호)|G 낙상 (F1 몫 + L 몫)|")
     print("|---|---|---:|")
     for cap in caps:
-        for c in "n0":
+        for c in os.environ.get("D96_CONDS", "") or "n0":  # design 134: held-out runs test n only
             ks, fa, fb = [], 0, 0
             for u in UNITS:
                 a, b = load(fr, cap, u, first, c, off), load(tr, cap, u, then, c, off)
