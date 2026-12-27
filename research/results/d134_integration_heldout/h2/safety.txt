@@ -1,0 +1,7 @@
+0.30 n: walking falls per session 3.5 (reference 28.5, limit 7.125), sessions [1, 2, 4, 7], settling falls 51.5
+   walking falls by speed slot (all nuisance sessions, recorded only): {'s03': 1, 's06': 13}
+0.36 n: walking falls per session 0.5 (reference 31.8, limit 7.950), sessions [0, 0, 0, 2], settling falls 0.0
+   walking falls by speed slot (all nuisance sessions, recorded only): {'s03': 1, 's06': 1}
+0.43 n: walking falls per session 0.2 (reference 25.0, limit 6.250), sessions [0, 0, 0, 1], settling falls 0.0
+   walking falls by speed slot (all nuisance sessions, recorded only): {'s03': 0, 's06': 1}
+S met

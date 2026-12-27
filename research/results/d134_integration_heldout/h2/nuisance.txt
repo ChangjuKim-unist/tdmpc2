@@ -1,0 +1,1 @@
+test friction=0.4,add_mass=-0.5,delay=1 (held-out h2)

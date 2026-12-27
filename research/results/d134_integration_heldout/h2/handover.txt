@@ -1,0 +1,8 @@
+|다리 · 조건|로그|바꾼 뒤 걷기 낙상|그중 넘기기 낙상 (0.2초 안)|바꿀 때 기울기 중앙값 (도)|바꿀 때 40도 이상|
+|---|---:|---:|---:|---:|---:|
+|legFL0 · n|12|1|1|19|8%|
+|legFR0 · n|12|0|0|14|0%|
+|legRL0 · n|12|0|0|26|0%|
+|legRR0 · n|12|3|3|18|33%|
+
+HANDOVER SHARE 1.00 (4 of 4 walking falls after the switch within 10 ticks of it)
