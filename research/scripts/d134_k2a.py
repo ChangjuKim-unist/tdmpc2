@@ -10,6 +10,10 @@ Modes:
   report RUN OFF SESSIONS.json : K2A table, recorded rows (F1, L, G against nominal per cell), "K2A met" / "K2A not met".
 Design 135: route "nominal" (D135_ALL_NOMINAL in d127_route.py) = the nominal policy; D135_EXTRA = prefixes of recorded arms
 (a{K}_{prefix}_ens) added to the fixed-policy table.
+Design 136: route "allens" (D136_ALL_ENS in d127_route.py) = the ALL specialist ensemble a{K}_d135_all_ens. D136_FV=1 (default off)
+adds two lines after the K2A line: "F met|not met" (sum over sessions of the routed policy's falls < the same sum for the nominal
+policy) and "VA met|not met" (every session's routed policy within the design-103 V limits in its cell: <= 25 falls in the 72 tests
+with nuisance n, <= 5 without; a session with a leg decision does not meet VA).
 Host python3 for jobs; simdist image (numpy) for report."""
 import json
 import os
@@ -29,6 +33,8 @@ def policy(s, pre, k):
         return f"a{k}_d119_k099_ens"
     if r == "guard":
         return f"a{k}_d128_g_ens"
+    if r == "allens":  # design 136: ALL with c > 0.30 -> ALL specialist
+        return f"a{k}_d135_all_ens"
     return f"a{k}_{pre[round(s['lo'], 4)]}_ens"
 
 
@@ -51,6 +57,8 @@ def report(run, off, fired_path):
     routed = run / "routed"
     pre = pre_of(routed)
     ok_all, n = True, 0
+    fsum, nsum, va = 0, 0, True  # design 136 (D136_FV)
+    VLIM = {"n": 25, "0": 5}
     print("|세션|조건|다리 판정|경로|정책|낙상 (정책 / 공칭)|return 차이|한쪽 95% 하한|허용|비열등|")
     print("|---|---|---|---|---|---:|---:|---:|---:|---|")
     for p in sorted(routed.glob("identification_a*.json")):
@@ -62,12 +70,15 @@ def report(run, off, fired_path):
             ref = R.rows_of(run, "1.00", f"a{k}_d119_k099_ens", f"{c}_s{off}")
             if leg:
                 ok_all = False
+                va = False
                 print(f"|a{k} · {key}|{c}|{leg}|다리 선생|–|–|–|–|–|아니오 (다리 경로)|")
                 continue
             name = policy(s, pre, k)
             x = R.rows_of(run, "1.00", name, f"{c}_s{off}")
             r = N.noninf(x, ref)
             ok_all &= r["ok"]
+            fsum, nsum = fsum + r["falls"][0], nsum + r["falls"][1]
+            va &= r["falls"][0] <= VLIM[c]
             print(f"|a{k} · {key}|{c}|없음|{s['route']}|{name}|{r['falls'][0]} / {r['falls'][1]}|{r['mean']:+.2f}|{r['lb1']:+.2f}|"
                   f"{-r['ret_margin']:+.2f}|{'예' if r['ok'] else '아니오'}|")
     print("\n적기만 함 · 칸마다 고정 정책 대 공칭 (같은 ALL 고장)")
@@ -83,6 +94,9 @@ def report(run, off, fired_path):
                 print(f"|ALL {k} · {c}|{name}|{r['falls'][0]} / {r['falls'][1]}|{r['mean']:+.2f}|{r['lb1']:+.2f}|{-r['ret_margin']:+.2f}|"
                       f"{'예' if r['ok'] else '아니오'}|")
     print(f"\nK2A {'met' if ok_all else 'not met'} ({n} sessions)")
+    if os.environ.get("D136_FV", "") == "1":  # design 136
+        print(f"F {'met' if fsum < nsum else 'not met'} (routed policies {fsum} falls vs nominal {nsum}, summed over the sessions)")
+        print(f"VA {'met' if va else 'not met'} (every session's routed policy within 25 falls with nuisance, 5 without)")
 
 
 def main():

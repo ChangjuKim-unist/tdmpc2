@@ -10,6 +10,8 @@ range), class label "X→G", "covered" = the true cap inside [0.28, 0.38]; eval,
 plus the G line. Prints the route table and the route counts. Design 128: D127_G = the G prefix (default d127_g).
 Design 135: D135_ALL_NOMINAL=1 (default off) routes a first-set ALL decision whose read size c is above 0.30 to the nominal policy
 (route "nominal", no range); ALL with c <= 0.30 stays guard (the same size boundary as confirmed caps).
+Design 136: D136_ALL_ENS=1 (default off; takes precedence over D135_ALL_NOMINAL) routes the same sessions (first-set ALL, c > 0.30) to
+the ALL specialist ensemble d135_all (route "allens", no range; all-joint K_p scale U(0.30, 0.80) at the nominal cap).
 Host python3. Usage: d127_route.py RUN OUT"""
 import json
 import os
@@ -20,12 +22,15 @@ KEY, PRE, LO, HI = 0.2797, os.environ.get("D127_G", "d127_g"), 0.28, 0.38
 
 
 ALL_NOMINAL = os.environ.get("D135_ALL_NOMINAL", "") == "1"  # design 135
+ALL_ENS = os.environ.get("D136_ALL_ENS", "") == "1"  # design 136
 
 
 def route(s):
     a = s["A"]
     if "lo" in s:
         return "cap" if a["c"] > 0.30 + 1e-9 else "guard"
+    if ALL_ENS and a["cls"] == "ALL" and a["c"] > 0.30 + 1e-9:  # design 136: ALL with read size above 0.30 -> ALL specialist
+        return "allens"
     if ALL_NOMINAL and a["cls"] == "ALL" and a["c"] > 0.30 + 1e-9:  # design 135: ALL with read size above 0.30 -> nominal
         return "nominal"
     if a["cls"] != "none" or a.get("unconfirmed"):
@@ -62,7 +67,7 @@ def main():
                 s["A"] = dict(a, cls=f"{label}→G", lo_nofloor=KEY, covered=bool(LO - 1e-9 <= s["true"] <= HI + 1e-9))
                 pol = "G (F1 → 첫 낙상 뒤 L)"
             else:
-                pol = f"U({s['lo']:.2f}, {s['lo'] + 0.10:.2f})" if "lo" in s else "공칭"
+                pol = f"U({s['lo']:.2f}, {s['lo'] + 0.10:.2f})" if "lo" in s else ("ALL 앙상블 d135_all" if r == "allens" else "공칭")
             count[r] = count.get(r, 0) + 1
             cov = ("예" if s["A"]["covered"] else "아니오") if "lo" in s else "–"
             print(f"|{cap} · {key}|{s['cond']}|{first}|{a.get('confirm') or '–'}|{s['A']['cls']}|{a['c']:.2f}|{r}|{pol}|{cov}|")
