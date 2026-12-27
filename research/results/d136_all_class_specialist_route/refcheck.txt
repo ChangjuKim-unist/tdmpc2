@@ -1,0 +1,10 @@
+|칸|세션 (경로)|공칭 낙상|참조|G 낙상|ALL 앙상블 낙상|공칭 경로의 낙상 비용 (공칭 − G, 세션당)|
+|---|---|---:|---|---:|---:|---:|
+|ALL 35 · n|n1 (allens), n2 (allens), n3 (allens), n4 (allens)|141|무효 (참조 무효)|36|0|–|
+|ALL 35 · 0|01 (allens), 02 (allens), 03 (allens)|85|무효 (참조 무효)|41|1|–|
+|ALL 50 · n|n1 (allens), n2 (allens), n3 (allens), n4 (allens)|0|유효|70|0|–|
+|ALL 50 · 0|01 (allens), 02 (allens), 03 (allens)|1|유효|42|1|–|
+|ALL 75 · n|n1 (cap), n2 (allens), n3 (cap), n4 (allens)|0|유효|0|0|–|
+|ALL 75 · 0|01 (allens), 02 (allens), 03 (allens)|0|유효|0|0|–|
+
+ALL LINE no nominal route in reference-invalid cells

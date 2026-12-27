@@ -1,0 +1,1 @@
+R 만족 (design-132 session routes under the new rule equal the old ones: routes cap 18 guard 10 vs routes cap 18 guard 10); design 134 ALL sessions now: routes allens 10 cap 4; design 135 ALL sessions now: routes allens 18 cap 3
