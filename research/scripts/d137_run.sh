@@ -6,7 +6,8 @@
 # SELECTED NONE -> stop (stage A). Stage B: the design-134 stage-II procedure at a third held-out nuisance h3 (friction 1.0, +1.0 kg,
 # delay 0; inside the broad nuisance DR) with the chosen setting: calibration walks under h3, fault-free 24, legs 4 x 12 (re-stand),
 # caps 0.30 / 0.36 / 0.43 x 4 sessions, switch logs; criteria A, C, L3, L2, L1, L4n (4 cells, D137_CELLS=4), V, K2F, S as design 134.
-# Seeds 85001-85946, eval offset 82000. Usage: d137_run.sh
+# The current route (design 136: first-set ALL with c > 0.30 -> ALL specialist d135_all, D136_ALL_ENS=1); the ALL specialist is also
+# tested on every cap (recorded misrouting cost). Seeds 85001-85946, eval offset 82000. Usage: d137_run.sh
 set -uo pipefail
 H=h3
 root=$(cd "$(dirname "$0")/.." && pwd); cd "$root"
@@ -20,11 +21,11 @@ export D53_ITERS=1000 D93_ROUNDS=6 D93_ENV_SEEDS=12 D58_STEPS=3000
 export D67_NDR="fric=0.4:1.0,mass=-1.0:3.0,delay=0.5"
 export SPEEDS="0.9 1.2"
 CAPS="0.30 0.36 0.43" S="71 72 73 74 75 76" NN=4 N0=0 NI=6 NO=6 TI=10 TO=10 KNOWN=0.36 READ=lb0.002
-export D127_G=d128_g D100_REUSE="95 96 97 128 130 132 134 135 136" VOTE=3
+export D127_G=d128_g D100_REUSE="95 96 97 128 130 132 134 135 136" VOTE=3 D136_ALL_ENS=1
 CLASS="0.997 1.05 1000000000" IT=7496 SLOW=0.3 STAND=0.5
 WALKER=d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
 MF=d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4; ML=d122_t030_p4,d122_t030_p5,d122_t030_p6,d122_t030_p7
-MN=d119_k099_p1,d119_k099_p2,d119_k099_p3,d119_k099_p4
+MN=d119_k099_p1,d119_k099_p2,d119_k099_p3,d119_k099_p4; MA=d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4
 declare -A BASE=([0.30]=$((B + 400)) [0.36]=$((B + 600)) [0.43]=$((B + 800)))
 echo "$D67_NDR" > ndr.txt; echo "test $NUI (held-out $H)" > nuisance.txt
 docker image inspect simdist:latest --format '{{.Id}}' > image-id.txt
@@ -41,9 +42,10 @@ echo "$(date -Iseconds) d137 ($H) starting (nuisance $NUI, slot locks in $D54_LO
 for s in 1 2 3 4; do cpst d95 d95_k028_p$s; cpst d96 d96_broad_p$s; cpst d119 d119_k099_p$s; done
 for s in 1 2 3; do cpst d96 d96_t036_p$s; cpst d96 d96_t043_p$s; cpst d103 d98_t030_p$s; done
 for s in 4 5 6 7; do cpst d122 d122_t030_p$s; done
+for s in 1 2 3 4; do cpst d135 d135_all_p$s; done
 printf '0.30 d98_t030\n0.36 d96_t036\n0.43 d96_t043\n' > refs.txt
 echo "0.28 1.00 d96_broad" > broad.txt
-for p in d95_k028 d119_k099 d96_broad; do for s in 1 2 3 4; do for u in $S; do test -s checkpoints/students/${p}_p${s}_$u/params.pkl || { echo "missing student ${p}_p${s}_$u"; exit 1; }; done; done; done
+for p in d95_k028 d119_k099 d96_broad d135_all; do for s in 1 2 3 4; do for u in $S; do test -s checkpoints/students/${p}_p${s}_$u/params.pkl || { echo "missing student ${p}_p${s}_$u"; exit 1; }; done; done; done
 for leg in FR FL RR RL; do d=$D20/d120_l_${leg}_p1_028_038/dr; [[ -s $d/rl/$(cat $d/rl_run.txt)/policies/policy_$IT.pt ]] || { echo "missing teacher $leg"; exit 1; }; done
 python3 scripts/d128_threshold.py "$td/d117/run" 85000 > threshold.txt || { echo "threshold failed"; exit 1; }
 RP=$(awk '/^THRESHOLD/ {print $2}' threshold.txt); [[ $RP == 0.721348 ]] || { echo "threshold changed: $RP"; exit 1; }
@@ -167,7 +169,7 @@ mapfile -t t < <(NUI="$NUI" OFF=$OFF D96_CONDS=n python3 scripts/d100_tests.py)
 for u in 0 1 2 3 4 5; do
     t+=("scripts/d84_job.sh D84_MEMBERS=$MF D66_NUISANCE=$NUI d95_k028_ens n 1.00 $u $OFF" "scripts/d84_job.sh D84_MEMBERS=$ML D66_NUISANCE=$NUI d122_t030_ens n 1.00 $u $OFF"
         "scripts/d84_job.sh D84_MEMBERS=$MN D66_NUISANCE=$NUI d119_k099_ens n 1.00 $u $OFF")
-    for cap in $CAPS; do t+=("scripts/d84_job.sh D84_MEMBERS=$ML D66_NUISANCE=$NUI d122_t030_ens n $cap $u $OFF"); done
+    for cap in $CAPS; do t+=("scripts/d84_job.sh D84_MEMBERS=$ML D66_NUISANCE=$NUI d122_t030_ens n $cap $u $OFF" "scripts/d84_job.sh D84_MEMBERS=$MA D66_NUISANCE=$NUI d135_all_ens n $cap $u $OFF"); done  # design 137: the ALL specialist on every cap (misrouting cost, recorded)
 done
 printf '%s\n' "${t[@]}" > tests.txt
 slot "${t[@]}"
