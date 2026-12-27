@@ -31,8 +31,8 @@ TR = (1.2, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0)
 LIMIT, RIGHT = 0.01, 0.95
 
 
-def feature(logdir):
-    o = np.load(Path(logdir) / "s03" / "observations.npz")
+def feature(logdir, slot="s03"):
+    o = np.load(Path(logdir) / slot / "observations.npz")
     s = o["settling"] & (o["episode"] == o["episode"][0])
     first_walk = int(np.argmax(~s)) if (~s).any() else len(s)
     rows = np.nonzero(s[:first_walk])[0]
@@ -42,7 +42,8 @@ def feature(logdir):
     tail = q[n - math.ceil(n / 2):]
     D = np.linalg.norm(tail, axis=2).mean(0)
     fell = bool(o["fall_after"][rows[-1]]) if "fall_after" in o.files else None
-    return dict(D=[float(x) for x in D], n=int(n), fell=fell)
+    P = tail.mean(0)  # design 139: the mean pose (4 legs x 3 joints, rad) of the same rows
+    return dict(D=[float(x) for x in D], n=int(n), fell=fell, P=P.round(6).tolist())
 
 
 def decide(f, ta, tr):

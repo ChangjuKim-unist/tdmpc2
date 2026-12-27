@@ -18,6 +18,9 @@ Recorded: route shares per group, per-log walking and stand-interval (settling) 
 falls in the zero-action holds after every reset, outside S).
 Design 138: D138_PROBE="ta tr" with D138_FEATS=FEATS.json[,...] (d138_probe.py features) replaces the leg decision by the stand
 probe of the set's (session's) first log (default off = design 134). D134_LEG_SET is then not read.
+Design 139: D139_PROBE="ta tr" with D138_FEATS and D139_REFS (d139_probe.py: the stand probe against the site's fault-free
+reference pose) decides first on the set's first log; if it does not fire, rule D (D134_LEG_SET, model L) decides as design 134
+(default off).
 Usage (simdist image): D108_SETTING=... D132_VOTE=3 D130_CONFIRM_S03=1 D134_LEG_SET="50 0.85 1.02" \
     d134_integrate.py FV.npz[,FV2.npz] L.npz[,L2.npz] [identification_X.json ...]"""
 import json
@@ -45,6 +48,12 @@ if PROBE:
 else:
     LT, LA, LM = os.environ["D134_LEG_SET"].split()
     LEGSET = (int(LT), float(LA), float(LM))
+PROBE2 = os.environ.get("D139_PROBE", "")  # design 139
+if PROBE2:
+    assert not PROBE
+    import d139_probe as P2  # noqa: E402
+    QA, QR = (float(x) for x in PROBE2.split())
+    FEATS2, REFS2 = P2.P1.load(os.environ["D138_FEATS"]), P2.refs()
 M = int(os.environ.get("D134_SETS", "") or 2000)
 LIMIT, RIGHT = 0.01, 0.95
 
@@ -80,6 +89,10 @@ def main():
         if PROBE:  # design 138: the stand probe of the first log, decided before its walk
             g = P.decide(FEATS[L6[0]], PA, PR)
             return None if g is None else (g, (0, "s03", FEATS[L6[0]]["n"]))
+        if PROBE2:  # design 139: the reference-pose stand probe of the first log, then rule D
+            g = P2.decide(FEATS2[L6[0]], REFS2[P2.cond_of(L6[0])], QA, QR)
+            if g is not None:
+                return (g, (0, "s03", FEATS2[L6[0]]["n"]))
         st = SL.run(L6)
         k = first(st, *LEGSET)
         return None if k is None else (str(st[3][k]), st[4][k])
@@ -101,7 +114,9 @@ def main():
         groups.setdefault((n.split("_")[0], n.split("_")[1]), []).append(n)
     missing = [n for v in groups.values() for n in v if n not in Z.logs]
     assert not missing, f"logs without model-L scores: {missing[:5]} ({len(missing)})"
-    print((f"\nleg decision stand probe ta {PA} · tr {PR} (design 138)" if PROBE else f"\nleg decision T {LEGSET[0]} · a {LEGSET[1]} · m {LEGSET[2]} (model L)") + f"; cap line ACCEPT {SETTING[0]} · MARGIN {SETTING[1]}, "
+    print((f"\nleg decision stand probe ta {PA} · tr {PR} (design 138)" if PROBE else
+           (f"\nleg decision reference-pose stand probe ta {QA} · tr {QR}, then " if PROBE2 else "\nleg decision ") +
+           f"T {LEGSET[0]} · a {LEGSET[1]} · m {LEGSET[2]} (model L)") + f"; cap line ACCEPT {SETTING[0]} · MARGIN {SETTING[1]}, "
           f"walk {TI} s per slot, vote {L.VOTE}, second set slots {' '.join(CONF)}; random 6-log sets {M}")
 
     print("\n|무리 · 조건|로그|로그당 걷기 낙상|로그당 정지 구간 낙상|로그당 걷는 시간 (초)|")
