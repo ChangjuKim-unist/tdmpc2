@@ -1,0 +1,17 @@
+|설계 · 폴더|칸|로그|서로 다른 궤적|walker|단위 수|같은 단위끼리 같은 로그|
+|---|---|---:|---:|---|---:|---|
+|run · logs|legFL0_n|12|12|student|6|아니오|
+|run · logs|legFR0_n|12|12|student|6|아니오|
+|run · logs|legRL0_n|12|12|student|6|아니오|
+|run · logs|legRR0_n|12|12|student|6|아니오|
+|run · logs|none_n|24|24|student|6|아니오|
+|run · logs|pcap30_n|48|48|student|6|아니오|
+|run · logs|pcap36_n|120|120|student|6|아니오|
+|run · logs|pcap43_n|48|48|student|6|아니오|
+|run · calib|all75_0|1|1|student|1|해당 없음|
+|run · calib|all75_n|1|1|student|1|해당 없음|
+|run · calib|cap40_0|1|1|student|1|해당 없음|
+|run · calib|cap40_n|1|1|student|1|해당 없음|
+|run · calib|nom_0|1|1|student|1|해당 없음|
+|run · calib|nom_n|1|1|student|1|해당 없음|
+partial slots counted (incomplete.json): 0 
