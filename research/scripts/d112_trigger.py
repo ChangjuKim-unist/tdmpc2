@@ -20,6 +20,7 @@ Design 133: D133_DEV_MODELS = the models of dev mode, in order of preference (de
 on each model; the model whose chosen setting has the best key (the design-112 order: higher minimum right-without-fall share, lower
 mean falls, earlier decision, then larger m, smaller a, larger T) is chosen, ties to the earlier model. Prints SELECTED_MODEL X
 (or NONE) before SELECTED T a m.
+Design 137: D137_SEED_TAGS (see seed_tags) keeps the cells of several development nuisances apart (default off = design 112).
 Usage (simdist image): d112_trigger.py dev|test ..."""
 import os
 import sys
@@ -73,10 +74,26 @@ def first(st, T, a, m):
     return int(np.argmax(hit)) if hit.any() else None
 
 
+def seed_tags():
+    """Design 137: D137_SEED_TAGS = "LO-HI:TAG,..." (default empty) relabels the condition of logs whose seed (last name field) lies in
+    [LO, HI] as TAG, so that development data from several nuisances keep separate cells (constraints and the key apply per cell)."""
+    out = []
+    for x in filter(None, os.environ.get("D137_SEED_TAGS", "").split(",")):
+        r, t = x.split(":")
+        lo, hi = r.split("-")
+        out.append((int(lo), int(hi), t))
+    return out
+
+
 def groups(Z):
+    tags = seed_tags()
     g = {}
     for n in Z.logs:
-        g.setdefault((n.split("_")[0], n.split("_")[1]), []).append(n)
+        c = n.split("_")[1]
+        for lo, hi, t in tags:
+            if lo <= int(n.split("_")[-1]) <= hi:
+                c = t
+        g.setdefault((n.split("_")[0], c), []).append(n)
     return {k: sorted(v) for k, v in g.items()}
 
 

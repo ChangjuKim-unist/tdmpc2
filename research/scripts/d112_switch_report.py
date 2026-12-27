@@ -3,7 +3,9 @@ original student log LOGS/NAME and the switch log SWLOGS/sw_NAME (same seed, uni
 Check: every proprio row before the switch equals the original row (slot s03 up to SW03, or the whole s03 when the decision fell in
 s06, then s06 up to SW06); any mismatch prints CHECK FAIL (the switch logs are then not the same trials and L4 is not measured).
 L4: walking falls from the switch on (rows >= SW in the decided slot, plus every walking fall of s06 when the decision fell in s03),
-mean per log <= 0.25 in every leg cell. Usage (simdist image): d112_switch_report.py LOGS SWLOGS SWITCH.txt"""
+mean per log <= 0.25 in every leg cell. Design 137: D137_CELLS = the expected number of leg cells (default 8 = 4 legs x 2 conditions;
+a single-nuisance run has 4). Usage (simdist image): d112_switch_report.py LOGS SWLOGS SWITCH.txt"""
+import os
 import sys
 from pathlib import Path
 
@@ -44,7 +46,7 @@ def main():
         print(f"CHECK FAIL {len(bad)}: {' '.join(bad[:10])}")
         return
     print(f"CHECK ok ({len(lines)} switch logs equal their student logs before the switch)")
-    l4 = all(np.mean(v) <= LIMIT for v in cells.values()) and len(cells) == 8
+    l4 = all(np.mean(v) <= LIMIT for v in cells.values()) and len(cells) == int(os.environ.get("D137_CELLS", "8"))  # design 137
     print(f"L4 {'만족' if l4 else '불만족'}")
 
 
