@@ -1,0 +1,2 @@
+d95_k028_ens fall-free tests at 0.36/0.43: 214; roll-pitch rate RMS median 0.5668, 95th 0.7119, max 0.7213
+THRESHOLD 0.721348

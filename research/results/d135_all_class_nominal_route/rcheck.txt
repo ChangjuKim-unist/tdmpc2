@@ -1,0 +1,1 @@
+R 만족 (design-132 session routes under the new rule equal the old ones: routes cap 18 guard 10 vs routes cap 18 guard 10); design 134 ALL sessions now: routes cap 4 nominal 10

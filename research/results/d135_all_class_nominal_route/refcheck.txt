@@ -1,0 +1,10 @@
+|칸|세션 (경로)|공칭 낙상|참조|G 낙상|ALL 앙상블 낙상|공칭 경로의 낙상 비용 (공칭 − G, 세션당)|
+|---|---|---:|---|---:|---:|---:|
+|ALL 35 · n|n1 (nominal), n2 (nominal), n3 (nominal), n4 (nominal)|176|무효 (참조 무효)|38|1|+138 × 4|
+|ALL 35 · 0|01 (nominal), 02 (nominal), 03 (nominal)|107|무효 (참조 무효)|40|1|+67 × 3|
+|ALL 50 · n|n1 (nominal), n2 (nominal), n3 (nominal), n4 (nominal)|1|유효|61|1|-60 × 4|
+|ALL 50 · 0|01 (nominal), 02 (nominal), 03 (nominal)|0|유효|38|0|-38 × 3|
+|ALL 75 · n|n1 (cap), n2 (cap), n3 (cap), n4 (nominal)|0|유효|0|0|+0 × 1|
+|ALL 75 · 0|01 (nominal), 02 (nominal), 03 (nominal)|1|유효|1|1|+0 × 3|
+
+ALL LINE not solved (a session of a reference-invalid cell went to the nominal route)
