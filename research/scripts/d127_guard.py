@@ -17,7 +17,7 @@ import math
 import sys
 from pathlib import Path
 
-UNITS = range(6)
+UNITS = [int(x) for x in os.environ.get("D127_UNITS", "0 1 2 3 4 5").split()]  # design 140: D127_UNITS (default all 6)
 RP = float(os.environ["D127_RP"]) if os.environ.get("D127_RP") else None  # design 128
 
 

@@ -5,6 +5,8 @@ d102_identify.py); if it is not "cap" the class becomes "none" (key "unconfirmed
 session's range "lo" is removed, so d100_ranges.py, d100_tests.py and d96_report.py treat it as a class failure in K2.
 Falls of the second set: "falls_confirm" counts them only when replicate A walked it (first-set class "cap"), as in deployment;
 "falls_confirm_all" always. Size and range come from the first set (d100_identify.py unchanged).
+Design 140: D140_LAZY=1 (default off) allows a session without its second set when its replicate-A first-set class is not "cap"
+(the set is walked only then); replicate B (recorded) then has no confirmation ("confirm_missing").
 Arguments as d100_identify.py. Usage (simdist image): D102_CLASS="A M N" d116_identify.py SCORES.npz OUT.json TRUE ... READ"""
 import json
 import runpy
@@ -25,18 +27,22 @@ res = json.loads(out.read_text())
 for key, s in res.items():
     cond, k = s["cond"], int(key[1:])
     sec = [f"{ipre}{round(true * 100):02d}_{cond}_{base[cond] + 50 + 10 * k + j}" for j in range(1, NI + 1)]
-    assert all(n in Z.logs for n in sec), sec
-    s["confirm_logs"] = sec
+    have = all(n in Z.logs for n in sec)
     walked = s["A"]["cls"] == "cap"
+    if not have:  # design 140
+        assert __import__("os").environ.get("D140_LAZY", "") == "1" and not walked and not any(n in Z.logs for n in sec), sec
+    s["confirm_logs"] = sec
     for rep in "AB":
         r = s[rep]
-        r["confirm"] = Z.decide(sec, TI, rep)[0] if r["cls"] == "cap" else None
+        if not have:
+            r["confirm_missing"] = True
+        r["confirm"] = Z.decide(sec, TI, rep)[0] if r["cls"] == "cap" and have else None
         r["unconfirmed"] = bool(r["cls"] == "cap" and r["confirm"] != "cap")
         if r["unconfirmed"]:
             r["cls"] = "none"
     if s["A"]["unconfirmed"]:
         s.pop("lo", None)
-    fc = Z.falls(sec, TI)
+    fc = Z.falls(sec, TI) if have else (0, 0, 0.0)
     s["falls_confirm_all"], s["settling_confirm_all"] = fc[0], fc[1]
     s["falls_confirm"], s["settling_confirm"] = (fc[0], fc[1]) if walked else (0, 0)
     print(f"confirm {true:.2f} {key}: A {s['A']['cls']} (second set {s['A']['confirm']}) | B {s['B']['cls']} (second set {s['B']['confirm']}) | "

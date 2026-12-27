@@ -14,6 +14,8 @@ env=(-e "D79_CAP=$cap" -e "D81P_OFFSET=$off" -e "D84_MEMBERS=${D84_MEMBERS:?}")
 case "$cond" in n) env+=(-e "D66_NUISANCE=${D66_NUISANCE:?}");; 0) env+=(-e D66_NUISANCE=);; *) exit 2;; esac
 # Design 134: D134_LEG (default empty) = a K_p fault for d53_legpatch in the evaluation (e.g. ALL:0.35), on top of the cap.
 env+=(-e "D53_LEG=${D134_LEG:-}")
+# Design 140: D129_RESTAND (default empty) = the re-stand harness in the evaluation (d84e_eval.py).
+env+=(-e "D129_RESTAND=${D129_RESTAND:-}")
 for m in ${D84_MEMBERS//,/ }; do test -s "$root/checkpoints/students/${m}_$((71 + unit))/params.pkl"; done
 mkdir -p "$root/checkpoints/models"  # mount point for the read-only world-model mount
 out="$root/eval/$cap/$unit/${prefix}_${cond}_s$off"

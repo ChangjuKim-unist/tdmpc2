@@ -8,6 +8,8 @@ the same initial states per unit. Quality statistics from d52_eval.configure (un
 0.3, 0.4 and 1.0; the choices are dropped for --actual-alpha (its effort-limit assertion still checks 23.7 x cap).
 Design 134: D53_LEG (from D134_LEG in d84e_ev_job.sh, default empty) adds a K_p fault through d53_legpatch (e.g. ALL:0.35); a
 fractional D66_NUISANCE delay is applied through d66_nuisance.patch_conditions.
+Design 140: D129_RESTAND=1 (default empty = off) installs d129_restand (every reset after the first writes the first reset's joint
+state with zero joint velocity), as in the design-129 logs.
 Usage: D79_CAP=0.37 D66_NUISANCE=... d79_eval.py STUDENT_PREFIX UNIT"""
 import argparse
 import os
@@ -73,6 +75,10 @@ def main():
             import d53_legpatch
             assert d53_legpatch.install()
             print(f"D134 evaluation K_p fault {LEG}", flush=True)
+        if os.environ.get("D129_RESTAND", "") == "1":  # design 140
+            import d129_restand
+            assert d129_restand.install(batch)
+            print("D129 re-stand installed: every reset after the first writes the first reset's joint state", flush=True)
         print(f"D84 evaluation: ensemble {prefix} ({','.join(MEMBERS)}), actual cap {CAP}, nuisance {NUISANCE or 'none'}, seed offset {OFFSET}", flush=True)
         done = inner(batch, cfg)
 
@@ -82,6 +88,8 @@ def main():
             out["actual_cap"] = CAP
             if LEG:
                 out["leg_fault"] = LEG
+            if os.environ.get("D129_RESTAND", "") == "1":
+                out["restand"] = True
             out["ensemble"] = dict(name=prefix, members=[f"{m}_{71 + unit}" for m in MEMBERS])
             return out
         return finish
