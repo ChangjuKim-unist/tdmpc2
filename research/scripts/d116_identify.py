@@ -6,7 +6,9 @@ session's range "lo" is removed, so d100_ranges.py, d100_tests.py and d96_report
 Falls of the second set: "falls_confirm" counts them only when replicate A walked it (first-set class "cap"), as in deployment;
 "falls_confirm_all" always. Size and range come from the first set (d100_identify.py unchanged).
 Design 140: D140_LAZY=1 (default off) allows a session without its second set when its replicate-A first-set class is not "cap"
-(the set is walked only then); replicate B (recorded) then has no confirmation ("confirm_missing").
+(the set is walked only then); replicate B (recorded) then has no confirmation ("confirm_missing"). A first-set "cap" session
+without its second set is allowed only when the set was never requested (its names are not in the D130_DROP06 file: phase-1
+identification before the set is walked, or a leg decision came first); its cap class is then kept ("confirm_pending").
 Arguments as d100_identify.py. Usage (simdist image): D102_CLASS="A M N" d116_identify.py SCORES.npz OUT.json TRUE ... READ"""
 import json
 import runpy
@@ -29,15 +31,22 @@ for key, s in res.items():
     sec = [f"{ipre}{round(true * 100):02d}_{cond}_{base[cond] + 50 + 10 * k + j}" for j in range(1, NI + 1)]
     have = all(n in Z.logs for n in sec)
     walked = s["A"]["cls"] == "cap"
+    pending = False
     if not have:  # design 140
-        assert __import__("os").environ.get("D140_LAZY", "") == "1" and not walked and not any(n in Z.logs for n in sec), sec
+        env = __import__("os").environ
+        asked = set(open(env["D130_DROP06"]).read().split()) if env.get("D130_DROP06") else set()
+        assert env.get("D140_LAZY", "") == "1" and not any(n in Z.logs for n in sec), sec
+        assert not (walked and any(n in asked for n in sec)), ("second set requested but missing", sec)
+        pending = walked  # first-set cap whose second set was never requested (phase 1, or a leg decision came first)
     s["confirm_logs"] = sec
     for rep in "AB":
         r = s[rep]
         if not have:
             r["confirm_missing"] = True
         r["confirm"] = Z.decide(sec, TI, rep)[0] if r["cls"] == "cap" and have else None
-        r["unconfirmed"] = bool(r["cls"] == "cap" and r["confirm"] != "cap")
+        if pending and r["cls"] == "cap":
+            r["confirm_pending"] = True
+        r["unconfirmed"] = bool(r["cls"] == "cap" and r["confirm"] != "cap" and not r.get("confirm_pending"))
         if r["unconfirmed"]:
             r["cls"] = "none"
     if s["A"]["unconfirmed"]:

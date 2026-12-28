@@ -32,7 +32,7 @@ for c in $CONDS; do
     r=$td/d140/c_$c; mkdir -p "$r"
     [[ -d $r/scripts ]] || cp -r scripts "$r/"
     if [[ ! -s $r/ident_done.txt ]]; then
-        (bash "$r/scripts/d140_cond.sh" "$c" ident >> "$r/ident.log" 2>&1; echo "$(date -Iseconds) $c ident exit $?" >> conds.log) &
+        (bash "$r/scripts/d140_cond.sh" "$c" ident >> "$r/ident.log" 2>&1; st=$?; echo "$(date -Iseconds) $c ident exit $st" >> conds.log) &
     fi
 done
 wait
@@ -58,7 +58,7 @@ echo "$(date -Iseconds) finished retraining ($(grep -vc '^none$' retrain.txt) jo
 for c in $CONDS; do
     r=$td/d140/c_$c
     if [[ ! -s $r/test_done.txt ]]; then
-        (bash "$r/scripts/d140_cond.sh" "$c" test >> "$r/test.log" 2>&1; echo "$(date -Iseconds) $c test exit $?" >> conds.log) &
+        (bash "$r/scripts/d140_cond.sh" "$c" test >> "$r/test.log" 2>&1; st=$?; echo "$(date -Iseconds) $c test exit $st" >> conds.log) &
     fi
 done
 wait

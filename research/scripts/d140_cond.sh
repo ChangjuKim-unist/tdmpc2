@@ -20,7 +20,14 @@ export D134_NUI_N=$NUI D140_NUI=$NUI SPEEDS="0.9 1.2" D127_G=d128_g D136_ALL_ENS
 OFF=140000; D14=$td/d114/run; D20=$td/d120/run; D33=$td/d133/run; CAL101=$td/d101/run/calib
 WALKER=d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
 CLASS="0.997 1.05 1000000000" VOTE=3 READ=lb0.002 LEGSET="50 0.85 1.02" RP=0.721348 TI=10
-slot() { printf '%s\n' "$@" | xargs -P 4 -L 1 bash scripts/d54_slot_t.sh; }
+done_job() {  # the job's output is already finished (the job would only skip; filtered before it waits for a slot, for reruns)
+    case "$(basename "$1")" in
+        d100_log_job.sh|d107_log_job.sh) [[ -s ${LOGROOT:-logs}/$2/finished.txt ]];;
+        d140_ev_job.sh) [[ -s eval/$6/$8/$3_$5_s$9/finished.txt && -s eval/$6/$8/$3_$5_s$9/planner_eval.json ]];;
+        *) false;;
+    esac
+}
+slot() { for x in "$@"; do done_job $x || echo "$x"; done | xargs -r -P 4 -L 1 bash scripts/d54_slot_t.sh; }
 cpst() { for u in 71 72 73 74 75 76; do [[ -s checkpoints/students/$2_$u/params.pkl ]] || { mkdir -p checkpoints/students; cp -rl "$td/$1/run/checkpoints/students/$2_$u" checkpoints/students/ 2> /dev/null || cp -r "$td/$1/run/checkpoints/students/$2_$u" checkpoints/students/; }; done; }
 cpdir() { [[ -s $2/$(basename "$1")/finished.txt ]] || cp -r "$1" "$2/"; }
 dk() { docker run --rm -e D130_DROP06=/run/drop06.txt -v "$root:/run" -w /run simdist:latest "$@"; }
