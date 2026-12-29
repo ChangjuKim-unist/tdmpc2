@@ -1,0 +1,1 @@
+CHECK ok logs t3: 132 logs
