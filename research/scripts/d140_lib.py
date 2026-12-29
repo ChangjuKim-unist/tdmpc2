@@ -3,7 +3,8 @@ Conditions (index i fixes the seeds): dev 0, n, h1, h2, d1, d2; test t1, t2, t3,
 (numpy default_rng(140)); the driver checks that the list below equals its output.
 Faults (index f): none, cap 0.30/0.33/0.36/0.43, leg FR/FL/RR/RL K_p 0, ALL K_p 0.35/0.50/0.75. One session per cell: first set of 6
 logs IPRE{TT}_{C}_{b + 10 + j}, second set IPRE{TT}_{C}_{b + 60 + j} and offset logs OPRE36_{C}_{b + 110 + j} (j = 1..6; the design-117
-naming with k = 1), b = 140000 + 2000 (i + 1) + 150 f. Calibration walks of a new condition: fcal vnom/vcap40/vall75
+naming with k = 1), b = 140000 + 2000 (i + 1) + 150 f (design 141: D140_SEED_BASE replaces 140000; D140_ARMS limits the
+fixed arms). Calibration walks of a new condition: fcal vnom/vcap40/vall75
 170000 + 100 i + 1..4 / 11..14 / 21..24, leg calibration lcal{LEG}_n_170000 + 100 i + 31..38, calib nom_n_7901, cap40_n_7902,
 all75_n_7703 (the names d112_extract.py reads).
 Evaluation (units 0 and 1, offset OFF): arms nominal d119_k099 (4), broad d96_broad (4), oracle (none: nominal; cap: P = d98_t030 /
@@ -54,8 +55,12 @@ def cond(name):
     raise SystemExit("unknown condition %s" % name)
 
 
+SB = int(os.environ.get("D140_SEED_BASE", "") or 140000)  # design 141: fresh-seed rerun (default 140000)
+ARMS = os.environ.get("D140_ARMS", "nominal broad oracle").split()  # design 141: fixed arms evaluated (default all three)
+
+
 def base(i, f):
-    return 140000 + 2000 * (i + 1) + 150 * f
+    return SB + 2000 * (i + 1) + 150 * f
 
 
 def tt(x):
@@ -169,6 +174,7 @@ def main():
         for f, (cell, ipre, true, kp, opre) in enumerate(FAULTS):
             cap = cap_of(true, kp)
             arms = [("%s_ens" % NOMINAL[0], "s", members(*NOMINAL)), ("%s_ens" % BROAD[0], "s", members(*BROAD)), oracle(cell, true, kp, d20)]
+            arms = [a for a, k in zip(arms, ("nominal", "broad", "oracle")) if k in ARMS]  # design 141 option
             seen = set()
             for suf, kind, spec in arms:
                 if suf in seen:

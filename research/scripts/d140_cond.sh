@@ -7,6 +7,8 @@
 #   identification again, harness checks (seeds distinct, re-stand, truth), ranges (d100_ranges, new prefix d140_) -> ident_done.txt.
 # Stage test (after d140_run.sh trained the new ranges): routes (d127_route, D136_ALL_ENS=1, G = d128_g), the method's routed
 #   policy evaluations (+ F1 and L for G, composed by d127_guard), evaluation checks, cells.json (d140_cell.py) -> test_done.txt.
+# Design 141 options (defaults = design 140): D140_SEED_BASE, D140_OFF, D140_ARMS (fixed arms), D140_CAL_FROM (copy a new condition's
+#   calibration walks from DIR/c_NAME), D140_REUSE / D140_NEW (range runs).
 # Usage: d140_cond.sh NAME ident|test
 set -uo pipefail
 NAME=$1; STAGE=$2
@@ -17,7 +19,7 @@ export D54_LOCKDIR=$td/d107/run
 read -r I C SET CALSRC NUI <<< "$(python3 scripts/d140_lib.py cond "$NAME")"
 [[ $NUI == - ]] && NUI=
 export D134_NUI_N=$NUI D140_NUI=$NUI SPEEDS="0.9 1.2" D127_G=d128_g D136_ALL_ENS=1
-OFF=140000; D14=$td/d114/run; D20=$td/d120/run; D33=$td/d133/run; CAL101=$td/d101/run/calib
+OFF=${D140_OFF:-140000}; D14=$td/d114/run; D20=$td/d120/run; D33=$td/d133/run; CAL101=$td/d101/run/calib
 WALKER=d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4
 CLASS="0.997 1.05 1000000000" VOTE=3 READ=lb0.002 LEGSET="50 0.85 1.02" RP=0.721348 TI=10
 done_job() {  # the job's output is already finished (the job would only skip; filtered before it waits for a slot, for reruns)
@@ -30,7 +32,7 @@ done_job() {  # the job's output is already finished (the job would only skip; f
 slot() { for x in "$@"; do done_job $x || echo "$x"; done | xargs -r -P 4 -L 1 bash scripts/d54_slot_t.sh; }
 cpst() { for u in 71 72 73 74 75 76; do [[ -s checkpoints/students/$2_$u/params.pkl ]] || { mkdir -p checkpoints/students; cp -rl "$td/$1/run/checkpoints/students/$2_$u" checkpoints/students/ 2> /dev/null || cp -r "$td/$1/run/checkpoints/students/$2_$u" checkpoints/students/; }; done; }
 cpdir() { [[ -s $2/$(basename "$1")/finished.txt ]] || cp -r "$1" "$2/"; }
-dk() { docker run --rm -e D130_DROP06=/run/drop06.txt -v "$root:/run" -w /run simdist:latest "$@"; }
+dk() { docker run --rm -e D130_DROP06=/run/drop06.txt -e "D140_SEED_BASE=${D140_SEED_BASE:-}" -e "D140_ARMS=${D140_ARMS:-nominal broad oracle}" -v "$root:/run" -w /run simdist:latest "$@"; }
 log() { echo "$(date -Iseconds) $NAME: $*"; }
 ident() {  # identification_CELL.json for every fault (lazy second set and offset walk)
     : > identification.txt
@@ -73,6 +75,9 @@ if [[ $STAGE == ident ]]; then
         d134h1|d134h2) for d in $td/$CALSRC/run/fcal/v*_n_*; do cpdir "$d" fcal; done; for d in $td/$CALSRC/run/calib/*_n_*; do cpdir "$d" calib; done
              for d in $td/$CALSRC/run/lcal/lcal*_n_*; do cpdir "$d" lcal; done;;
     esac
+    if [[ -n ${D140_CAL_FROM:-} && $CALSRC == new ]]; then  # design 141: the condition's calibration walks from an earlier run (same nuisance)
+        for s in fcal calib lcal; do for d in "$D140_CAL_FROM/c_$NAME/$s/"*_n_*; do cpdir "$d" $s; done; done
+    fi
     mapfile -t CJ < <(python3 scripts/d140_lib.py calib "$NAME" $WALKER)
     mapfile -t P1 < <(python3 scripts/d140_lib.py phase1 "$NAME" $WALKER)
     mapfile -t FX < <(python3 scripts/d140_lib.py fixed "$NAME" $OFF $D20)
@@ -119,7 +124,7 @@ if [[ $STAGE == ident ]]; then
     python3 scripts/d108_seedcheck.py < seed_audit.txt > seedcheck.txt || { echo "seed check failed: $(tail -1 seedcheck.txt)"; exit 1; }
     dk python scripts/d129_restand_check.py 'logs/*' > restand.txt 2>&1 || { echo "restand check failed"; exit 1; }
     grep -q '^R ok' restand.txt || { echo "R failed"; exit 1; }
-    D100_REUSE="95 96 97 128 130 132 134h1 140" python3 scripts/d100_ranges.py "$td" 140 > ranges.txt || exit 1
+    D100_REUSE="${D140_REUSE:-95 96 97 128 130 132 134h1 140}" python3 scripts/d100_ranges.py "$td" "${D140_NEW:-140}" > ranges.txt || exit 1
     python3 scripts/d140_lib.py needed "$NAME" sessions.json > needed.txt || exit 1
     log "checks: $(cat check_logs.txt) · $(tail -1 seedcheck.txt) · $(grep '^R ok' restand.txt | head -1); ranges used $(awk '{print $2}' needed.txt | tr '\n' ' ')"
     date -Iseconds > ident_done.txt

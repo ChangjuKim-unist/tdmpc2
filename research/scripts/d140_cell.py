@@ -106,14 +106,17 @@ def main():
         route = r["route"]
         oc = outcome(cell, true, route, s)
         suf_or = L.oracle(cell, true, kp, "")[0]
-        arms = {"nominal": evals(f"{cell}-{L.NOMINAL[0]}_ens", cap, letter, off), "broad": evals(f"{cell}-{L.BROAD[0]}_ens", cap, letter, off),
-                "oracle": evals(f"{cell}-{suf_or}", cap, letter, off), "method": evals(f"{cell}-{r['policy']}", cap, letter, off)}
+        arms = {"nominal": lambda: evals(f"{cell}-{L.NOMINAL[0]}_ens", cap, letter, off), "broad": lambda: evals(f"{cell}-{L.BROAD[0]}_ens", cap, letter, off),
+                "oracle": lambda: evals(f"{cell}-{suf_or}", cap, letter, off)}
+        arms = {k: v() for k, v in arms.items() if k in L.ARMS}  # design 141: D140_ARMS (default all three)
+        arms["method"] = evals(f"{cell}-{r['policy']}", cap, letter, off)
         res["cells"][cell] = dict(
             route=route, policy=r["policy"], outcome=oc, leg=leg, cls_first=s["A"]["cls"], c=s["A"]["c"], lo=s.get("lo"),
             covered=s["A"].get("covered"), ident_falls=int(wf), ident_settling=int(sf), decision_s=float(ws),
             walked={k: len(v) for k, v in walked.items()}, arms=arms, total_method=int(wf) + arms["method"]["falls"])
-        print(f"|{cell}|{route}|{oc}|{ws:.0f}|{wf}|{r['policy']}|{arms['method']['falls']}|{arms['nominal']['falls']}|{arms['broad']['falls']}|"
-              f"{arms['oracle']['falls']}|{arms['method']['ret']:.2f}|{arms['oracle']['ret']:.2f}|")
+        g = lambda a, k, fmt: format(arms[a][k], fmt) if a in arms else "–"  # noqa: E731
+        print(f"|{cell}|{route}|{oc}|{ws:.0f}|{wf}|{r['policy']}|{arms['method']['falls']}|{g('nominal', 'falls', 'd')}|{g('broad', 'falls', 'd')}|"
+              f"{g('oracle', 'falls', 'd')}|{arms['method']['ret']:.2f}|{g('oracle', 'ret', '.2f')}|")
     Path("cells.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
 
 
