@@ -10,7 +10,9 @@
 # two sub-slot locks per GPU (slot{s}.lock, shared with designs without the option, and slot{s}b.lock). A sub-slot is used only if no
 # compute process on that GPU belongs to anyone else (every process must sit in one of our simdist containers, mounts under
 # /mnt/newssd/cjkim/) and the GPU's used memory plus one job's measured peak D54_JOB_MIB (default 5000) stays within 11264 MiB (11 GB).
-# Retraining jobs (not measured two per GPU) stay one per GPU: they hold both sub-slots and wait for the GPU to empty.
+# Only the job types measured two per GPU share a GPU: d107_log_job.sh and d140_ev_job.sh with a student ensemble (KIND s). Every other
+# job (teacher evaluation: 9793 MiB alone; retraining and other types: not measured) stays one per GPU: it holds both sub-slots and
+# waits for the GPU to empty.
 # Scheduling only; jobs and their outputs are unchanged.
 set -uo pipefail
 script=$1; shift
@@ -54,27 +56,28 @@ room() {  # design 142: no one else's process on GPU $1 and room for one more jo
     used=$(nvidia-smi -i "$1" --query-gpu=memory.used --format=csv,noheader,nounits | tr -d ' ')
     ((used + ${D54_JOB_MIB:-5000} <= 11264)) && ours_only "$1"
 }
-excl_gpu() {  # design 142: a retraining job (not measured two per GPU) holds both sub-slots of GPU $1, waits for it to empty, then runs
+excl_gpu() {  # design 142: a job that does not share (see above) takes GPU $1's first sub-slot, then waits for the second (blocking, so the
+    # 30-s pollers cannot overtake it), waits for the GPU to empty, then runs alone; the lock order (first, then b) rules out deadlock
     local s=$1 fa fb used
-    exec {fa}>"${D54_LOCKDIR:-$root}/slot$s.lock"; exec {fb}>"${D54_LOCKDIR:-$root}/slot${s}b.lock"
-    if flock -n "$fa" && flock -n "$fb"; then
-        while true; do
-            used=$(nvidia-smi -i "$s" --query-gpu=memory.used --format=csv,noheader,nounits | tr -d ' ')
-            ((used <= 600)) && break
-            ours_only "$s" || { exec {fa}>&- {fb}>&-; return 99; }  # someone else came: give the GPU back
-            sleep 10
-        done
-        timeout --kill-after=60 "$limit" bash "$script" "$s" "$@"
-        local st=$?
-        exec {fa}>&- {fb}>&-
-        return $st
-    fi
+    shift
+    exec {fa}>"${D54_LOCKDIR:-$root}/slot$s.lock"
+    if ! flock -n "$fa"; then exec {fa}>&-; return 99; fi
+    exec {fb}>"${D54_LOCKDIR:-$root}/slot${s}b.lock"
+    flock "$fb"
+    while true; do
+        used=$(nvidia-smi -i "$s" --query-gpu=memory.used --format=csv,noheader,nounits | tr -d ' ')
+        ((used <= 600)) && break
+        ours_only "$s" || { exec {fa}>&- {fb}>&-; return 99; }  # someone else came: give the GPU back
+        sleep 10
+    done
+    timeout --kill-after=60 "$limit" bash "$script" "$s" "$@"
+    local st=$?
     exec {fa}>&- {fb}>&-
-    return 99
+    return $st
 }
 run_on_free_slot2() {  # design 142: D54_PER_GPU=2
-    local excl=0
-    case "$(basename "$script")" in d93_slotjob.sh|d105_slotjob.sh|d106_slotjob.sh|d106_teacher.sh|d107_slotjob.sh|d107_teacher.sh|d118_teacher.sh) excl=1;; esac
+    local excl=1  # only job types measured two per GPU share a GPU (log job 4557 MiB, student evaluation 4941 MiB at peak alone)
+    case "$(basename "$script")" in d107_log_job.sh) excl=0;; d140_ev_job.sh) [[ $1 == s ]] && excl=0;; esac
     while true; do
         for s in ${D54_SLOTS:-$(cat "$root/slots.txt" 2>/dev/null || echo 0 1 2 3)}; do
             if ((excl)); then
