@@ -2,7 +2,8 @@
 # Design 141 (registered): rule-E stage of one condition root (after d140_cond.sh test): d141_early.py (rule E on the session's logs,
 # check against the frozen read size), the evaluations rule E's routes need (same units and offset; finished ones skipped), G
 # composition (d127_guard) where rule E routes to G and the frozen method did not, the evaluation check, d141_cell.py -> cells_e.json.
-# Usage: d141_cond_e.sh NAME (environment as the d141_run.sh driver: D140_SEED_BASE, D140_OFF, D140_ARMS)
+# Usage: d141_cond_e.sh NAME (environment as the d141_run.sh / d142_run.sh driver: D140_SEED_BASE, D140_OFF, D140_ARMS; design 142 adds
+# D142_CONSEC, D142_J)
 set -uo pipefail
 NAME=$1
 root=$(cd "$(dirname "$0")/.." && pwd); cd "$root"
@@ -17,7 +18,7 @@ log() { echo "$(date -Iseconds) $NAME: $*"; }
 done_job() { [[ $(basename "$1") == d140_ev_job.sh && -s eval/$6/$8/$3_$5_s$9/finished.txt && -s eval/$6/$8/$3_$5_s$9/planner_eval.json ]]; }
 slot() { for x in "$@"; do done_job $x || echo "$x"; done | xargs -r -P 4 -L 1 bash scripts/d54_slot_t.sh; }
 dk() { docker run --rm --user "$(id -u):$(id -g)" -e D132_VOTE=3 -e D130_DROP06=/run/drop06.txt -e "D140_SEED_BASE=${D140_SEED_BASE:-}" \
-    -e "D140_ARMS=${D140_ARMS:-nominal broad oracle}" -v "$root:/run" -w /run simdist:latest "$@"; }
+    -e "D140_ARMS=${D140_ARMS:-nominal broad oracle}" -e "D142_CONSEC=${D142_CONSEC:-}" -e "D142_J=${D142_J:-}" -v "$root:/run" -w /run simdist:latest "$@"; }
 dk python scripts/d141_early.py "$NAME" $OFF > early.txt 2>&1 || { echo "rule E failed"; tail -5 early.txt; exit 1; }
 mapfile -t EJ < evals_early.txt
 if ((${#EJ[@]})); then slot "${EJ[@]}"; fi

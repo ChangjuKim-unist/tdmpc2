@@ -9,8 +9,11 @@ with a leg decision, keep the frozen method unchanged (no rule E).
 Check: for every frozen ALL session the same code with k = 6 and all six offset logs gives the frozen read c (else exit 1).
 Writes early.json (per cell: applies, k, c, route, policy, identification falls / stand falls / walking seconds of the logs rule E
 walks) and prints the evaluation job lines rule E needs (d140_ev_job.sh, same units and offset; the driver skips finished ones).
+Design-142 options (defaults = design 141): D142_CONSEC=1 stops only at the first k (k = 4..6) whose first-(k-1) and first-k classes are
+both ALL (two consecutive ALL); D142_J = number of offset logs walked (the first J of the six; default 1).
 Usage: D132_VOTE=3 d141_early.py NAME OFF"""
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -21,7 +24,9 @@ import d140_lib as L  # noqa: E402
 import d90_lib  # noqa: E402
 
 d90_lib.ACCEPT, d90_lib.MARGIN, d90_lib.MIN_NONE = 0.997, 1.05, 1000000000
-TAU, KMIN, J = 0.002, 3, 1
+TAU, KMIN = 0.002, 3
+J = int(os.environ.get("D142_J", "") or 1)  # design 142
+CONSEC = os.environ.get("D142_CONSEC", "") == "1"  # design 142
 
 
 def read(Z, names, T, rep="A", tau=TAU):
@@ -55,7 +60,13 @@ def main():
         if s["A"]["cls"] == "ALL" and leg is None:  # check against the frozen identification
             c6 = size(Z, first, offs)
             assert abs(c6 - s["A"]["c"]) < 1e-9, (cell, c6, s["A"]["c"])
-        k = None if leg is not None else next((k for k in range(KMIN, L.NI + 1) if Z.decide_first(first[:k], L.TI, "A")[0] == "ALL"), None)
+        if leg is not None:
+            k = None
+        elif CONSEC:  # design 142: two consecutive ALL (first k-1 and first k logs, k-1 >= KMIN)
+            cl = {k: Z.decide_first(first[:k], L.TI, "A")[0] for k in range(KMIN, L.NI + 1)}
+            k = next((k for k in range(KMIN + 1, L.NI + 1) if cl[k - 1] == "ALL" and cl[k] == "ALL"), None)
+        else:
+            k = next((k for k in range(KMIN, L.NI + 1) if Z.decide_first(first[:k], L.TI, "A")[0] == "ALL"), None)
         if k is None:
             out[cell] = dict(applies=False)
             print(f"|{cell}|{leg or '–'}|아님|–|–|{frozen[cell]['route']}|–|")
@@ -76,6 +87,8 @@ def main():
         print(f"|{cell}|–|예|{k}|{c:.2f} ({s['A']['c']:.2f})|{route} ({frozen[cell]['route']})|{fa[0] + fo[0]}|")
     Path("early.json").write_text(json.dumps(out, indent=1) + "\n")
     Path("evals_early.txt").write_text("".join(x + "\n" for x in jobs))
+    if CONSEC or J != 1:
+        print(f"\noptions: two consecutive ALL {CONSEC}, offset logs J {J}")
     print(f"\nRULE E applies {sum(v['applies'] for v in out.values())} of {len(out)}; evaluation lines {len(jobs)}")
 
 

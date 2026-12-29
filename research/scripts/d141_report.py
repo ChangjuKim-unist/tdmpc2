@@ -5,8 +5,10 @@ E2 (non-inferiority): every other cell has rule-E total falls <= frozen total fa
   paired return difference (rule E - frozen, 24 tests on the same seeds) with one-sided 95% lower bound (t, 23 df) >= -10% of the frozen
   mean return's magnitude (identical policies give 0).
 Recorded: totals per fault family, excess falls over the oracle arm (frozen vs rule E), rule-E stop positions, route changes, quality of
-the cells where rule E acts, per-nuisance sums. Usage: d141_report.py ROOT..."""
+the cells where rule E acts, per-nuisance sums. Design-142 options (defaults = design 141): D141_TITLE (report title), D141_RNG
+(bootstrap seed). Usage: d141_report.py ROOT..."""
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -23,9 +25,10 @@ def fam(cell):
 def main():
     C = [json.loads((Path(r) / "cells_e.json").read_text(encoding="utf-8")) for r in sys.argv[1:]]
     rows = [(c["cond"], cell, v) for c in C for cell, v in c["cells"].items()]
-    print(f"# 설계 141 · 규칙 E (ALL 식별 걷기의 순차 멈춤) 대 얼린 방법\n조건: {', '.join(c['cond'] for c in C)}; 칸 {len(rows)}\n")
+    title = os.environ.get("D141_TITLE", "") or "설계 141 · 규칙 E (ALL 식별 걷기의 순차 멈춤) 대 얼린 방법"
+    print(f"# {title}\n조건: {', '.join(c['cond'] for c in C)}; 칸 {len(rows)}\n")
     d = np.array([v["early"]["total"] - v["frozen"]["total"] for _, cell, v in rows if cell == "pall35"], float)
-    rng = np.random.default_rng(141)
+    rng = np.random.default_rng(int(os.environ.get("D141_RNG", "") or 141))
     bs = np.array([rng.choice(d, len(d)).sum() for _ in range(10000)])
     lo, hi = np.percentile(bs, [2.5, 97.5])
     e1 = bool(d.sum() < 0 and hi < 0)
