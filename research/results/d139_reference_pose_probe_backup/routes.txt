@@ -1,0 +1,16 @@
+|상한 · 세션|조건|첫 묶음|확인 묶음|최종 종류|읽은 크기 c|경로|정책|참값 포함|
+|---|---|---|---|---|---:|---|---|---|
+|0.30 · n1|n|cap|cap|cap→G|0.07|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|0.30 · n2|n|cap|ALL|cap 미확인→G|0.14|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|0.30 · n3|n|cap|cap|cap→G|0.10|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|0.30 · n4|n|ALL|–|ALL→G|0.18|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|0.36 · n1|n|cap|cap|cap|0.34|cap|U(0.32, 0.42)|예|
+|0.36 · n2|n|cap|cap|cap|0.42|cap|U(0.40, 0.50)|아니오|
+|0.36 · n3|n|cap|cap|cap|0.36|cap|U(0.34, 0.44)|예|
+|0.36 · n4|n|cap|ALL|cap 미확인→G|0.35|guard|G (F1 → 첫 낙상 뒤 L)|예|
+|0.43 · n1|n|cap|cap|cap|0.39|cap|U(0.37, 0.47)|예|
+|0.43 · n2|n|cap|cap|cap|0.44|cap|U(0.42, 0.52)|예|
+|0.43 · n3|n|cap|cap|cap|0.39|cap|U(0.37, 0.47)|예|
+|0.43 · n4|n|cap|cap|cap|0.48|cap|U(0.46, 0.56)|아니오|
+
+routes cap 7 guard 5
