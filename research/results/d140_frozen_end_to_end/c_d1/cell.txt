@@ -1,0 +1,15 @@
+## 조건 d1 (dev, friction=0.80,add_mass=1.5,delay=0)
+|칸|경로|결과|판정까지 걷기 (초)|식별 걷기 낙상|정책|방법 시험 낙상|공칭|넓은 범위|오라클|방법 return|오라클 return|
+|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
+|none|none|right|120|0|d119_k099_ens|0|0|0|0|48.22|48.22|
+|pcap30|guard|fallback|159|10|d128_g_ens|0|8|7|0|3.54|2.10|
+|pcap33|cap|right|300|3|d96_k032_ens|0|71|15|0|36.63|33.53|
+|pcap36|cap|right|300|0|d96_k032_ens|0|43|0|0|33.93|33.37|
+|pcap43|cap|right|300|0|d96_k035_ens|0|65|0|0|45.95|45.49|
+|legFR0|leg:FR|right|1|0|teacher_FR|2|521|44|2|32.04|32.04|
+|legFL0|leg:FL|right|1|0|teacher_FL|0|179|68|0|34.56|34.56|
+|legRR0|leg:RR|right|1|0|teacher_RR|0|358|310|0|36.36|36.36|
+|legRL0|leg:RL|right|1|0|teacher_RL|0|183|116|0|35.28|35.28|
+|pall35|allens|right|198|91|d135_all_ens|0|44|37|0|33.75|33.75|
+|pall50|allens|right|240|110|d135_all_ens|0|0|1|0|47.69|47.69|
+|pall75|allens|right|240|1|d135_all_ens|0|0|0|0|48.01|48.01|

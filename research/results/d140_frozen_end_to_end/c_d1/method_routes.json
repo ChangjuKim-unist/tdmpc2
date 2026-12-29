@@ -1,0 +1,62 @@
+{
+ "none": {
+  "route": "none",
+  "policy": "d119_k099_ens",
+  "cap": "1.00"
+ },
+ "pcap30": {
+  "route": "guard",
+  "policy": "d128_g_ens",
+  "cap": "0.30"
+ },
+ "pcap33": {
+  "route": "cap",
+  "policy": "d96_k032_ens",
+  "cap": "0.33"
+ },
+ "pcap36": {
+  "route": "cap",
+  "policy": "d96_k032_ens",
+  "cap": "0.36"
+ },
+ "pcap43": {
+  "route": "cap",
+  "policy": "d96_k035_ens",
+  "cap": "0.43"
+ },
+ "legFR0": {
+  "route": "leg:FR",
+  "policy": "teacher_FR",
+  "cap": "1.00"
+ },
+ "legFL0": {
+  "route": "leg:FL",
+  "policy": "teacher_FL",
+  "cap": "1.00"
+ },
+ "legRR0": {
+  "route": "leg:RR",
+  "policy": "teacher_RR",
+  "cap": "1.00"
+ },
+ "legRL0": {
+  "route": "leg:RL",
+  "policy": "teacher_RL",
+  "cap": "1.00"
+ },
+ "pall35": {
+  "route": "allens",
+  "policy": "d135_all_ens",
+  "cap": "1.00"
+ },
+ "pall50": {
+  "route": "allens",
+  "policy": "d135_all_ens",
+  "cap": "1.00"
+ },
+ "pall75": {
+  "route": "allens",
+  "policy": "d135_all_ens",
+  "cap": "1.00"
+ }
+}

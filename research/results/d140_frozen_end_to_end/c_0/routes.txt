@@ -1,0 +1,16 @@
+|상한 · 세션|조건|첫 묶음|확인 묶음|최종 종류|읽은 크기 c|경로|정책|참값 포함|
+|---|---|---|---|---|---:|---|---|---|
+|legFL0 · 01|0|ALL|–|ALL→G|0.20|guard|G (F1 → 첫 낙상 뒤 L)|아니오|
+|legFR0 · 01|0|FR|–|FR→G|0.20|guard|G (F1 → 첫 낙상 뒤 L)|아니오|
+|legRL0 · 01|0|RL|–|RL→G|0.20|guard|G (F1 → 첫 낙상 뒤 L)|아니오|
+|legRR0 · 01|0|ALL|–|ALL→G|0.20|guard|G (F1 → 첫 낙상 뒤 L)|아니오|
+|none · 01|0|none|–|none|0.63|none|공칭|–|
+|pall35 · 01|0|ALL|–|ALL|0.36|allens|ALL 앙상블 d135_all|–|
+|pall50 · 01|0|ALL|–|ALL|0.36|allens|ALL 앙상블 d135_all|–|
+|pall75 · 01|0|ALL|–|ALL|0.33|allens|ALL 앙상블 d135_all|–|
+|pcap30 · 01|0|cap|cap|cap|0.34|cap|U(0.32, 0.42)|아니오|
+|pcap33 · 01|0|cap|cap|cap|0.33|cap|U(0.31, 0.41)|예|
+|pcap36 · 01|0|cap|cap|cap|0.32|cap|U(0.30, 0.40)|예|
+|pcap43 · 01|0|cap|cap|cap|0.46|cap|U(0.44, 0.54)|아니오|
+
+routes allens 3 cap 4 guard 4 none 1
