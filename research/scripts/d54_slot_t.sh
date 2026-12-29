@@ -6,6 +6,12 @@
 # Design 108: D54_LOCKDIR (default the design root) holds the slot locks, so that two designs running at once share one lock per GPU.
 # Design 112: the slots a design may use are D54_SLOTS, else the words of ROOT/slots.txt (read again at every try, so that two
 # designs can split the GPUs while running), else 0 1 2 3. Scheduling only; jobs and their outputs are unchanged.
+# Design 142 (user decision 2026-12-29): D54_PER_GPU=2 (default 1 = the rule above, unchanged) runs up to two of our jobs per GPU through
+# two sub-slot locks per GPU (slot{s}.lock, shared with designs without the option, and slot{s}b.lock). A sub-slot is used only if no
+# compute process on that GPU belongs to anyone else (every process must sit in one of our simdist containers, mounts under
+# /mnt/newssd/cjkim/) and the GPU's used memory plus one job's measured peak D54_JOB_MIB (default 5000) stays within 11264 MiB (11 GB).
+# Retraining jobs (not measured two per GPU) stay one per GPU: they hold both sub-slots and wait for the GPU to empty.
+# Scheduling only; jobs and their outputs are unchanged.
 set -uo pipefail
 script=$1; shift
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -30,7 +36,67 @@ cleanup() {
         if [[ $m == *"$root"* && $m == *"$key"* ]]; then docker stop "$c" > /dev/null; fi
     done
 }
+ours_only() {  # design 142: every compute process on GPU $1 belongs to one of our simdist containers
+    local pids ids pid id ok
+    pids=$(nvidia-smi -i "$1" --query-compute-apps=pid --format=csv,noheader,nounits | tr -d ' ')
+    [[ -z $pids ]] && return 0
+    ids=$(for c in $(docker ps -q --filter ancestor=simdist:latest); do
+        [[ $(docker inspect -f '{{range .Mounts}}{{.Source}} {{end}}' "$c") == *"/mnt/newssd/cjkim/"* ]] && docker inspect -f '{{.Id}}' "$c"; done)
+    for pid in $pids; do
+        ok=0
+        for id in $ids; do grep -q "$id" "/proc/$pid/cgroup" 2> /dev/null && { ok=1; break; }; done
+        ((ok)) || return 1
+    done
+}
+room() {  # design 142: no one else's process on GPU $1 and room for one more job within 11 GB
+    local used
+    used=$(nvidia-smi -i "$1" --query-gpu=memory.used --format=csv,noheader,nounits | tr -d ' ')
+    ((used + ${D54_JOB_MIB:-5000} <= 11264)) && ours_only "$1"
+}
+excl_gpu() {  # design 142: a retraining job (not measured two per GPU) holds both sub-slots of GPU $1, waits for it to empty, then runs
+    local s=$1 fa fb used
+    exec {fa}>"${D54_LOCKDIR:-$root}/slot$s.lock"; exec {fb}>"${D54_LOCKDIR:-$root}/slot${s}b.lock"
+    if flock -n "$fa" && flock -n "$fb"; then
+        while true; do
+            used=$(nvidia-smi -i "$s" --query-gpu=memory.used --format=csv,noheader,nounits | tr -d ' ')
+            ((used <= 600)) && break
+            ours_only "$s" || { exec {fa}>&- {fb}>&-; return 99; }  # someone else came: give the GPU back
+            sleep 10
+        done
+        timeout --kill-after=60 "$limit" bash "$script" "$s" "$@"
+        local st=$?
+        exec {fa}>&- {fb}>&-
+        return $st
+    fi
+    exec {fa}>&- {fb}>&-
+    return 99
+}
+run_on_free_slot2() {  # design 142: D54_PER_GPU=2
+    local excl=0
+    case "$(basename "$script")" in d93_slotjob.sh|d105_slotjob.sh|d106_slotjob.sh|d106_teacher.sh|d107_slotjob.sh|d107_teacher.sh|d118_teacher.sh) excl=1;; esac
+    while true; do
+        for s in ${D54_SLOTS:-$(cat "$root/slots.txt" 2>/dev/null || echo 0 1 2 3)}; do
+            if ((excl)); then
+                excl_gpu "$s" "$@"; local st=$?
+                ((st == 99)) || return $st
+                continue
+            fi
+            for sub in "" b; do
+                exec {fd}>"${D54_LOCKDIR:-$root}/slot$s$sub.lock"
+                if flock -n "$fd" && room "$s"; then
+                    timeout --kill-after=60 "$limit" bash "$script" "$s" "$@"
+                    local st=$?
+                    exec {fd}>&-
+                    return $st
+                fi
+                exec {fd}>&-
+            done
+        done
+        sleep 30
+    done
+}
 run_on_free_slot() {
+    [[ ${D54_PER_GPU:-1} == 2 ]] && { run_on_free_slot2 "$@"; return; }
     while true; do
         for s in ${D54_SLOTS:-$(cat "$root/slots.txt" 2>/dev/null || echo 0 1 2 3)}; do
             exec {fd}>"${D54_LOCKDIR:-$root}/slot$s.lock"
