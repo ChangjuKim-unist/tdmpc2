@@ -1,0 +1,21 @@
+2026-12-29T14:09:41+09:00 waiting for slot 3
+2026-12-29T14:10:52+09:00 holding slot 3
+1798521053 phase single
+log1 A status 0 start 1798521053 end 1798521197 wall 144
+ev1 A status 0 start 1798521197 end 1798521291 wall 94
+t1 A status 0 start 1798521291 end 1798521379 wall 88
+1798521379 phase pair-log
+log2 B status 0 start 1798521379 end 1798521545 wall 166
+log1 B status 0 start 1798521379 end 1798521546 wall 167
+2026-12-29T14:43:30+09:00 stopped by hand: the first wait also waited for the memory poller (script bug); pair-teacher phase removed (one teacher eval peaks at 9793 MiB)
+2026-12-29T14:43:53+09:00 waiting for slot 3
+2026-12-29T14:45:11+09:00 holding slot 3
+1798523111 phase pair-ev
+ev1 B status 0 start 1798523111 end 1798523223 wall 112
+ev2 B status 0 start 1798523111 end 1798523227 wall 116
+1798523227 phase mixed
+ev1 C status 0 start 1798523227 end 1798523333 wall 106
+log1 C status 0 start 1798523227 end 1798523379 wall 152
+1798523379 phase done
+2026-12-29T14:49:39+09:00 released slot 3
+2026-12-29T14:49:53+09:00 smoke done

@@ -1,0 +1,18 @@
+== log none100_n_194011: A (alone) vs B (with a log job) | C (with an evaluation) | d141 (1 per GPU)
+s03/baseline.csv equal | equal | equal
+s03/config.yaml equal | equal | equal
+s03/observations.npz equal | equal | equal
+s03/physics.npz equal | equal | equal
+s03/summary.json equal | equal | equal
+s06/baseline.csv equal | equal | equal
+s06/config.yaml equal | equal | equal
+s06/observations.npz equal | equal | equal
+s06/physics.npz equal | equal | equal
+s06/summary.json equal | equal | equal
+truth.txt equal | equal | equal
+== eval 1.00/0/none-d119_k099_ens_n_s141000
+/s/B/eval/1.00/0/none-d119_k099_ens_n_s141000/planner_eval.json rows equal | quality equal | falls 0 0 | return 48.3169 48.3169
+/s/C/eval/1.00/0/none-d119_k099_ens_n_s141000/planner_eval.json rows equal | quality equal | falls 0 0 | return 48.3169 48.3169
+/c/eval/1.00/0/none-d119_k099_ens_n_s141000/planner_eval.json rows equal | quality equal | falls 0 0 | return 48.3169 48.3169
+== eval 1.00/0/legFR0-teacher_FR_n_s141000
+/c/eval/1.00/0/legFR0-teacher_FR_n_s141000/planner_eval.json rows equal | quality equal | falls 0 0 | return 34.9327 34.9327
