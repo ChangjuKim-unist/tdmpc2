@@ -3,10 +3,13 @@
               the condition's nuisance (or none), the seed of its name, 10 s, and the re-stand word; every first-set log exists.
   evals NAME OFF : every planner_eval.json under eval/ with offset OFF has the nuisance of the condition, the cell's cap and K_p fault,
               the re-stand flag, 12 rows, and (teachers) the acting check; its eval name starts with a registered cell.
+Design 142 (two jobs per GPU): both modes also fail on an Isaac PhysX GPU error ("fail to launch", "Cuda context manager error") in
+the run log of a log slot (s03, s06) or of an evaluation (run*.log); with none (designs 140, 141) the output is unchanged.
 Prints "CHECK ok ..." or "CHECK FAIL ..." (exit 1)."""
 import glob
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -19,6 +22,13 @@ def parse_nui(s):
         k, v = kv.split("=")
         out[k] = float(v)
     return out
+
+
+PHYSX = re.compile("fail to launch|Cuda context manager error")
+
+
+def physx(paths):  # design 142
+    return [p for p in paths if PHYSX.search(open(p, encoding="utf-8", errors="replace").read())]
 
 
 def main():
@@ -49,6 +59,7 @@ def main():
             if not ok:
                 bad.append("truth %s: %s" % (n, " ".join(t)))
             n_ok += ok
+        bad += ["PhysX GPU error in %s" % p for p in physx(sorted(glob.glob("logs/*/s0[36]/run.log")))]  # design 142
         msg = "%d logs" % n_ok
     elif mode == "evals":
         off = sys.argv[3]
@@ -78,6 +89,7 @@ def main():
                 bad.append("eval %s: nuisance %s cap %s leg %s restand %s rows %d" % (p, got, pr["actual_cap"], pr.get("leg_fault"), pr.get("restand"),
                                                                                    len(d["rows"])))
             n_ok += ok
+        bad += ["PhysX GPU error in %s" % p for p in physx(sorted(glob.glob("eval/*/*/*_s%s/run*.log" % off)))]  # design 142
         msg = "%d evaluations" % n_ok
     else:
         raise SystemExit("unknown mode %s" % mode)
