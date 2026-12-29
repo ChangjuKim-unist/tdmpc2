@@ -41,8 +41,9 @@ ours_only() {  # design 142: every compute process on GPU $1 belongs to one of o
     pids=$(nvidia-smi -i "$1" --query-compute-apps=pid --format=csv,noheader,nounits | tr -d ' ')
     [[ -z $pids ]] && return 0
     ids=$(for c in $(docker ps -q --filter ancestor=simdist:latest); do
-        [[ $(docker inspect -f '{{range .Mounts}}{{.Source}} {{end}}' "$c") == *"/mnt/newssd/cjkim/"* ]] && docker inspect -f '{{.Id}}' "$c"; done)
+        [[ $(docker inspect -f '{{range .Mounts}}{{.Source}} {{end}}' "$c" 2> /dev/null) == *"/mnt/newssd/cjkim/"* ]] && docker inspect -f '{{.Id}}' "$c" 2> /dev/null; done)
     for pid in $pids; do
+        [[ -e /proc/$pid ]] || continue  # the process already ended
         ok=0
         for id in $ids; do grep -q "$id" "/proc/$pid/cgroup" 2> /dev/null && { ok=1; break; }; done
         ((ok)) || return 1
