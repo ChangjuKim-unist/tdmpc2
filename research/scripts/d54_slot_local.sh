@@ -4,6 +4,8 @@
 # the attempt in failures.txt and retries once. Concurrency is set by the caller (xargs -P). Usage: d54_slot_local.sh SCRIPT ARGS...
 # Design 143: jobs d105_slotjob.sh (4 h) and d143_log.sh (25 min); with D54_LOCAL_WAIT_MIB set (default unset = no wait, as before),
 # every attempt first waits until the GPU's used memory is at most that many MiB (the display alone uses about 400-500 MiB).
+# Design 144: jobs d107_log_job.sh and d100_log_job.sh (identification and calibration logs; 45 min when SECONDS > 10, else 25 min;
+# key = LOGROOT/NAME).
 set -uo pipefail
 script=$1; shift
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -12,6 +14,8 @@ case "$(basename "$script")" in
     d93_slotjob.sh) limit=4h; key="/$5_$(tag "$3" "$4")";;   # none SEED LO HI PREFIX SEEDS...
     d105_slotjob.sh) limit=4h; key="/$5_$(tag "$3" "$4")";;  # none SEED LO HI PREFIX SEEDS... (design 143)
     d143_log.sh) limit=25m; key="/$2/";;                       # NUI NAME ALPHA SEED COND SECONDS MEMBERS LEG (design 143)
+    d107_log_job.sh|d100_log_job.sh)                            # NAME ALPHA SEED COND SECONDS MEMBERS [LEG] (design 144; LOGROOT)
+        limit=$( (($5 > 10)) && echo 45m || echo 25m); key="/${LOGROOT:-logs}/$1/";;
     d94_log_job.sh) limit=25m; key="/logs/$1/";;               # NAME ALPHA SEED COND SECONDS
     d84_job.sh) limit=25m; key="/eval/$5/$6/$3_$4_s$7";;       # D84_MEMBERS=.. D66_NUISANCE=.. NAME COND CAP UNIT OFFSET
     *) echo "unknown job $script" >&2; exit 2;;
