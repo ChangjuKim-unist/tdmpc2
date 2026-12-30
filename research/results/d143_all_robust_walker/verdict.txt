@@ -1,0 +1,1 @@
+VERDICT W1 met · W2 not met · W3 met -> FAIL
