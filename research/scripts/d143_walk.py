@@ -15,6 +15,12 @@ Criteria (families pooled over cells, nuisances and logs; W and R on the same se
   W3 (walks under ALL, does not just stand): in the ALL family, W mean forward velocity >= 0.8 x R's.
   Pass = W1, W2, W3. Checks (exit 1 on failure): every expected log finished; truth.txt has the cell's cap, K_p fault, nuisance,
   seed, 10 s, the walker's members, speeds 0.9 1.2 and the re-stand word; no PhysX GPU error in any slot run log.
+Execution record (2026-12-30, before any verdict): a slot in which the robot never leaves reset settling (d66_validate raises
+  "no controlled ticks after reset settling"; seen for both walkers at cap 0.30 under d1) writes neither summary.json nor
+  incomplete.json. It is read from observations.npz with the registered definitions: walking seconds 0, walking falls 0, settling
+  falls = all falls, no walking ticks (a log with no walking tick in either slot has forward velocity 0), cap reach undefined
+  (left out of the cap mean). The check accepts such a slot only with that validator message in run.log and settling true on every
+  tick. These slots are counted per walker and family in a separate table (not a criterion).
 Usage: d143_walk.py RUN"""
 import json
 import math
@@ -54,11 +60,30 @@ def plan():
     return out
 
 
+NOTICK = "no controlled ticks after reset settling"
+
+
+def notick(folder, slot):
+    """True when the slot never left reset settling (validator message in run.log, settling on every tick, no summary files)."""
+    d = folder / slot
+    if (d / "summary.json").is_file() or (d / "incomplete.json").is_file() or not (d / "observations.npz").is_file():
+        return False
+    if NOTICK not in (d / "run.log").read_text(errors="replace"):
+        return False
+    with np.load(d / "observations.npz") as z:
+        return bool(z["settling"].astype(bool).all())
+
+
 def one(folder):
-    wf = sf = part = 0
+    wf = sf = part = nt = 0
     act = 0.0
     vx, rp, cap = [], [], []
     for slot in ("s03", "s06"):
+        if notick(folder, slot):  # execution record: never left reset settling; registered definitions read from observations.npz
+            nt += 1
+            with np.load(folder / slot / "observations.npz") as z:
+                sf += int(z["fall_after"].sum())
+            continue
         f = folder / slot / "summary.json"
         if not f.is_file():  # the collector ran out of control steps (6000) before 10 s of walking: partial log (incomplete.json)
             f, part = folder / slot / "incomplete.json", part + 1
@@ -69,9 +94,9 @@ def one(folder):
         with np.load(folder / slot / "observations.npz") as z:
             walk = ~z["settling"].astype(bool)
             vx.append(z["proprio"][walk, 0]); rp.append(np.abs(z["proprio"][walk, 3:5]).mean(1))
-    vx, rp = np.concatenate(vx), np.concatenate(rp)
-    return dict(wf=wf, sf=sf, part=part, act=act, vx=float(vx.mean()) if vx.size else 0.0, rp=float(rp.mean()) if rp.size else 0.0,
-                cap=float(np.mean(cap)))
+    vx, rp = (np.concatenate(vx), np.concatenate(rp)) if vx else (np.zeros(0), np.zeros(0))
+    return dict(wf=wf, sf=sf, part=part, nt=nt, act=act, vx=float(vx.mean()) if vx.size else 0.0,
+                rp=float(rp.mean()) if rp.size else float("nan"), cap=float(np.mean(cap)) if cap else float("nan"))
 
 
 def check(folder, w, alpha, leg, d66, s):
@@ -88,7 +113,7 @@ def check(folder, w, alpha, leg, d66, s):
     for slot in ("s03", "s06"):
         if PHYSX.search((folder / slot / "run.log").read_text(errors="replace")):
             bad.append(f"PhysX GPU error in {slot}")
-        if not ((folder / slot / "summary.json").is_file() or (folder / slot / "incomplete.json").is_file()):
+        if not ((folder / slot / "summary.json").is_file() or (folder / slot / "incomplete.json").is_file() or notick(folder, slot)):
             bad.append(f"no summary in {slot}")
     return bad
 
@@ -124,6 +149,11 @@ def main():
         sm = lambda w, key: sum(r[key] for r in sel(w, cells))  # noqa: E731
         print(f"|{FAMK[k]}|{len(sel('r', cells))}|{tot('r', cells)}|{tot('w', cells)}|{vel('r', cells):.3f}|{vel('w', cells):.3f}|"
               f"{sm('r', 'sf')}|{sm('w', 'sf')}|{sm('r', 'act'):.0f}|{sm('w', 'act'):.0f}|{sm('r', 'part')}|{sm('w', 'part')}|")
+    print("\n## 걷기 틱이 없는 슬롯 (정지 구간을 못 벗어남; 실행 기록, 판정 기준 아님)")
+    print("|무리|R 슬롯|W 슬롯|")
+    print("|---|---:|---:|")
+    for k, cells in FAM.items():
+        print(f"|{FAMK[k]}|{sum(r['nt'] for r in sel('r', cells))}|{sum(r['nt'] for r in sel('w', cells))}|")
     A = FAM["all"]
     rA, wA = tot("r", A), tot("w", A)
     wins = sum(tot("w", A, n) < tot("r", A, n) for n in NUIS)
@@ -150,7 +180,7 @@ def main():
     print("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
     for cell, _, _ in CELLS:
         r_, w_ = sel("r", [cell]), sel("w", [cell])
-        m = lambda xs, k: float(np.mean([x[k] for x in xs]))  # noqa: E731
+        m = lambda xs, k: float(np.nanmean([x[k] for x in xs])) if any(x[k] == x[k] for x in xs) else float("nan")  # noqa: E731
         print(f"|{cell}|{sum(x['wf'] for x in r_)}|{sum(x['wf'] for x in w_)}|{m(r_, 'vx'):.3f}|{m(w_, 'vx'):.3f}|{m(r_, 'rp'):.3f}|"
               f"{m(w_, 'rp'):.3f}|{m(r_, 'cap'):.3f}|{m(w_, 'cap'):.3f}|")
     print("\n## 칸 × 교란 걷기 낙상 R / W (적기만 함)")
