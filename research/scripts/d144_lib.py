@@ -6,7 +6,8 @@ condition (letter 0, no nuisance) and condition n (letter n, nuisance friction 0
      cap40_{C}_{b75 + 2}, all75_{C}_{b74 + 3} (the fixed names d112_extract reads; 70 s), lcal{LEG}_{C}_{B + 30 + k} (two per leg;
      70 s; re-stand); B = 144000 (0) / 144100 (n); b75 = 8100 / 7900, b74 = 7800 / 7700.
   W (d143_ka): fcal only (the F_V model the W path reads), root fcal_w, B = 144200 (0) / 144300 (n).
-Usage: d144_lib.py calib R|W C   (prints "ROOT RESTAND JOB..." lines; ROOT = log root, RESTAND = 1 or -)"""
+Design 145: an optional BASE replaces the seed base B (same offsets; test-condition calibration walks of letter n).
+Usage: d144_lib.py calib R|W C [BASE]   (prints "ROOT RESTAND JOB..." lines; ROOT = log root, RESTAND = 1 or -)"""
 import sys
 
 R = "d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4"
@@ -15,8 +16,8 @@ BASE = {("R", "0"): 144000, ("R", "n"): 144100, ("W", "0"): 144200, ("W", "n"): 
 B75, B74 = {"0": 8100, "n": 7900}, {"0": 7800, "n": 7700}
 
 
-def calib(who, c):
-    walker, b, out = (R if who == "R" else W), BASE[(who, c)], []
+def calib(who, c, base=None):
+    walker, b, out = (R if who == "R" else W), (base if base is not None else BASE[(who, c)]), []
     root = "fcal" if who == "R" else "fcal_w"
     for t, o, al, kp in (("vnom", 0, "1.0", "ALL:1.0"), ("vcap40", 10, "0.4", "ALL:1.0"), ("vall75", 20, "1.0", "ALL:0.75")):
         for j in range(1, 5):
@@ -36,6 +37,6 @@ def calib(who, c):
 
 if __name__ == "__main__":
     if sys.argv[1] == "calib":
-        print("\n".join(calib(sys.argv[2], sys.argv[3])))
+        print("\n".join(calib(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else None)))
     else:
         raise SystemExit("unknown mode")

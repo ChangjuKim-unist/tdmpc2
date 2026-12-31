@@ -2,13 +2,14 @@
 # Design 144 (local RTX 3060): build RUN/c_0 and RUN/c_n, two design-140-form condition roots, each with the repository scripts at the
 # current commit rewritten for this machine (d143_local_setup.sh) and the walkers' students: R = d95_k028_p1..p4 (local mirror of
 # gpu1 td/d95) and W = d143_ka_p1..p4 (trained locally in design 143), units 71-76 (48 params.pkl per root).
+# Design 145: D144_ROOTS = condition names of the roots (default "0 n"; RUN/c_NAME).
 # Usage: d144_local_setup.sh RUN
 set -euo pipefail
 run=$1
 here=$(cd "$(dirname "$0")" && pwd)
 RSRC=/home/rml/td_local/newssd/td/d95/run/checkpoints/students
 WSRC=/home/rml/td_local/d143/run/checkpoints/students
-for c in 0 n; do
+for c in ${D144_ROOTS:-0 n}; do  # design 145
     root=$run/c_$c
     bash "$here/d143_local_setup.sh" "$root"
     mkdir -p "$root/checkpoints/students"

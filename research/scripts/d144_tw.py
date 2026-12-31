@@ -17,7 +17,7 @@ Modes:
   trigger NAME   after phase 1: trigger.json, prints the W first-set jobs ("logs_w 1 JOB").
   woffs NAME     after the W first-set logs are scored: wclass.json, prints the W offset jobs.
   report NAME    after everything: checks (W logs: registered set, finished, truth, re-stand, PhysX), tw.json, tables.
-  verdict ROOT   pools ROOT/c_0 and ROOT/c_n: criteria
+  verdict ROOT   pools ROOT/c_0 and ROOT/c_n (design 145: D144_CONDS = condition names, default "0 n"; D144_TITLE = report title): criteria
      T1 (target): ALL-family (pall35, pall50, pall75) identification walking falls, TW <= 0.5 x F (F > 0).
      T2 (outcomes): in no session is the TW outcome rank below F's (right 2 > fallback 1 > missed = wrong 0).
      T3 (elsewhere): non-ALL identification walking falls, TW <= F + max(2, ceil(0.25 F))."""
@@ -204,7 +204,7 @@ def report(name):
 
 def verdict(root):
     rows = []
-    for c in ("0", "n"):
+    for c in os.environ.get("D144_CONDS", "0 n").split():  # design 145
         d = json.loads((Path(root) / f"c_{c}" / "tw.json").read_text())
         rows += [dict(cond=c, cell=k, **v) for k, v in d["rows"].items()]
     allf = [r for r in rows if r["cell"].startswith("pall")]
@@ -217,7 +217,7 @@ def verdict(root):
     t2 = not worse
     lim = fO + max(2, math.ceil(0.25 * fO))
     t3 = tO <= lim
-    print("# 설계 144 · 두 걷기 정책 식별 (R = d95_k028 먼저, ALL 표가 나오면 W = d143_ka), 개발 교란 0 · n, 로컬\n")
+    print(os.environ.get("D144_TITLE", "# 설계 144 · 두 걷기 정책 식별 (R = d95_k028 먼저, ALL 표가 나오면 W = d143_ka), 개발 교란 0 · n, 로컬") + "\n")
     print("## 고장 무리별 식별 걷기 낙상 (세션 합)")
     print("|무리|세션|F 걷기 낙상|TW 걷기 낙상|F 정지 구간 낙상|TW 정지 구간 낙상|F 판정까지 걷기 (초)|TW 판정까지 걷기 (초)|")
     print("|---|---:|---:|---:|---:|---:|---:|---:|")
