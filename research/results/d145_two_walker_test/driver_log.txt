@@ -1,0 +1,10 @@
+2027-01-01T05:18:53+09:00 d145 local starting (repo 183b2508b3894296c7fdc24fa3e8da34b9419843), conditions t4 t1
+2027-01-01T05:18:54+09:00 c_t4 finished R calibration (23 walks, nuisance friction=0.47,add_mass=-0.6,delay=1)
+2027-01-01T05:20:00+09:00 c_t4 phase 1 done; SESSIONS fired 4 of 12; switched sessions 3
+2027-01-01T05:20:12+09:00 c_t4 W path done: W class {"pall35":"ALL","pall50":"ALL","pall75":"ALL"}
+2027-01-01T05:21:25+09:00 c_t4 final: SESSIONS fired 4 of 12; CHECK ok logs t4: 126 logs; SEEDS distinct (21 cells); CHECK ok: 33 W logs (registered set, finished, truth, re-stand, no PhysX error, scored)
+2027-01-01T05:21:26+09:00 c_t1 finished R calibration (23 walks, nuisance friction=0.68,add_mass=-0.1,delay=1)
+2027-01-01T05:22:38+09:00 c_t1 phase 1 done; SESSIONS fired 4 of 12; switched sessions 2
+2027-01-01T05:22:49+09:00 c_t1 W path done: W class {"pall35":"ALL","pall50":"ALL"}
+2027-01-01T05:24:08+09:00 c_t1 final: SESSIONS fired 4 of 12; CHECK ok logs t1: 144 logs; SEEDS distinct (21 cells); CHECK ok: 22 W logs (registered set, finished, truth, re-stand, no PhysX error, scored)
+2027-01-01T05:24:10+09:00 finished report: VERDICT T1 met · T2 met · T3 met -> PASS

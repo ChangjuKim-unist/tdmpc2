@@ -1,0 +1,73 @@
+{
+ "n1": {
+  "cond": "n",
+  "true": 0.0,
+  "known": 0.36,
+  "read": "lb0.002",
+  "ident_logs": [
+   "legRL00_n_281211",
+   "legRL00_n_281212",
+   "legRL00_n_281213",
+   "legRL00_n_281214",
+   "legRL00_n_281215",
+   "legRL00_n_281216"
+  ],
+  "offset_logs": [
+   "legRL00o36_n_281311",
+   "legRL00o36_n_281312",
+   "legRL00o36_n_281313",
+   "legRL00o36_n_281314",
+   "legRL00o36_n_281315",
+   "legRL00o36_n_281316"
+  ],
+  "offset_missing": true,
+  "A": {
+   "c": 0.2,
+   "raw": 0.2,
+   "offset": 0.0,
+   "err": 0.2,
+   "cls": "ALL",
+   "ticks": 150,
+   "undecided": false,
+   "lo": 0.28,
+   "lo_nofloor": 0.18,
+   "covered": false,
+   "faults": 6,
+   "confirm_missing": true,
+   "confirm": null,
+   "unconfirmed": false
+  },
+  "B": {
+   "c": 0.2,
+   "raw": 0.2,
+   "offset": 0.0,
+   "err": 0.2,
+   "cls": "ALL",
+   "ticks": 150,
+   "undecided": false,
+   "lo": 0.28,
+   "lo_nofloor": 0.18,
+   "covered": false,
+   "faults": 6,
+   "confirm_missing": true,
+   "confirm": null,
+   "unconfirmed": false
+  },
+  "falls_ident": 37,
+  "falls_offset": 0,
+  "settling": 0,
+  "walk_s": 120.0,
+  "confirm_logs": [
+   "legRL00_n_281261",
+   "legRL00_n_281262",
+   "legRL00_n_281263",
+   "legRL00_n_281264",
+   "legRL00_n_281265",
+   "legRL00_n_281266"
+  ],
+  "falls_confirm_all": 0,
+  "settling_confirm_all": 0,
+  "falls_confirm": 0,
+  "settling_confirm": 0
+ }
+}

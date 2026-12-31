@@ -1,0 +1,83 @@
+{
+ "n1": {
+  "cond": "n",
+  "true": 0.33,
+  "known": 0.36,
+  "read": "lb0.002",
+  "ident_logs": [
+   "pcap33_n_280311",
+   "pcap33_n_280312",
+   "pcap33_n_280313",
+   "pcap33_n_280314",
+   "pcap33_n_280315",
+   "pcap33_n_280316"
+  ],
+  "offset_logs": [
+   "pcap36_n_280411",
+   "pcap36_n_280412",
+   "pcap36_n_280413",
+   "pcap36_n_280414",
+   "pcap36_n_280415",
+   "pcap36_n_280416"
+  ],
+  "A": {
+   "c": 0.31,
+   "raw": 0.47,
+   "offset": 0.16,
+   "err": -0.02,
+   "cls": "cap",
+   "ticks": 547,
+   "undecided": false,
+   "lo": 0.29,
+   "lo_nofloor": 0.29,
+   "covered": true,
+   "faults": 6,
+   "confirm": "cap",
+   "unconfirmed": false,
+   "c_first": 0.32,
+   "raw_first": 0.48,
+   "err_first": -0.01,
+   "lo_first": 0.3,
+   "lo_nofloor_first": 0.3,
+   "covered_first": true
+  },
+  "B": {
+   "c": 0.32,
+   "raw": 0.47,
+   "offset": 0.15,
+   "err": -0.01,
+   "cls": "cap",
+   "ticks": 547,
+   "undecided": false,
+   "lo": 0.3,
+   "lo_nofloor": 0.3,
+   "covered": true,
+   "faults": 6,
+   "confirm": "cap",
+   "unconfirmed": false,
+   "c_first": 0.32,
+   "raw_first": 0.47,
+   "err_first": -0.01,
+   "lo_first": 0.3,
+   "lo_nofloor_first": 0.3,
+   "covered_first": true
+  },
+  "falls_ident": 0,
+  "falls_offset": 0,
+  "settling": 16,
+  "walk_s": 240.0,
+  "lo": 0.29,
+  "confirm_logs": [
+   "pcap33_n_280361",
+   "pcap33_n_280362",
+   "pcap33_n_280363",
+   "pcap33_n_280364",
+   "pcap33_n_280365",
+   "pcap33_n_280366"
+  ],
+  "falls_confirm_all": 0,
+  "settling_confirm_all": 0,
+  "falls_confirm": 0,
+  "settling_confirm": 0
+ }
+}

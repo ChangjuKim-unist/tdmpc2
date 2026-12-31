@@ -1,0 +1,22 @@
+run · logs legFL00_n: logs 6, distinct 6
+run · logs legFR00_n: logs 6, distinct 6
+run · logs legRL00_n: logs 6, distinct 6
+run · logs legRR00_n: logs 6, distinct 6
+run · logs none100_n: logs 6, distinct 6
+run · logs pall35_n: logs 6, distinct 6
+run · logs pall35o36_n: logs 6, distinct 6
+run · logs pall50_n: logs 6, distinct 6
+run · logs pall50o36_n: logs 6, distinct 6
+run · logs pall75_n: logs 6, distinct 6
+run · logs pall75o36_n: logs 6, distinct 6
+run · logs pcap30_n: logs 10, distinct 10
+run · logs pcap33_n: logs 12, distinct 12
+run · logs pcap36_n: logs 30, distinct 30
+run · logs pcap43_n: logs 6, distinct 6
+run · calib all75_0: logs 1, distinct 1
+run · calib all75_n: logs 1, distinct 1
+run · calib cap40_0: logs 1, distinct 1
+run · calib cap40_n: logs 1, distinct 1
+run · calib nom_0: logs 1, distinct 1
+run · calib nom_n: logs 1, distinct 1
+SEEDS distinct (21 cells)
