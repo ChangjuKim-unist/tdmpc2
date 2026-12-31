@@ -9,7 +9,8 @@
 #   W path (W first-set logs, W scoring, W class, W offset logs, W scoring);
 #   frozen second set and offset walk, scoring, identification, leg decisions again, harness checks, d144_tw.py report.
 # Then d144_tw.py verdict over the conditions (D144_CONDS) -> verdict.txt. One simulator job at a time (d54_slot_local.sh).
-# Usage (in RUN): bash c_t4/scripts/d145_local_run.sh
+# Design 146: D145_CONDS="t2 t3 h3" and D145_TITLE (verdict title; default the design-145 title).
+# Usage (in RUN): bash c_t4/scripts/d145_local_run.sh   (design 146: D145_CONDS="t2 t3 h3" ... bash c_t2/scripts/d145_local_run.sh)
 set -uo pipefail
 RUN=$(pwd)
 exec 9>"$RUN/driver.lock"; flock -n 9 || { echo "driver already running"; exit 1; }
@@ -138,7 +139,7 @@ for X in $CONDS; do
 done
 cd "$RUN" || exit 1
 first=${CONDS%% *}
-docker run --rm -e "D144_CONDS=$CONDS" -e "D144_TITLE=# 설계 145 · 두 걷기 정책 식별, 시험 교란 ($CONDS), 새 시드, 로컬" -v "$RUN:/r" -w "/r/c_$first" simdist:latest \
+docker run --rm -e "D144_CONDS=$CONDS" -e "D144_TITLE=${D145_TITLE:-# 설계 145 · 두 걷기 정책 식별, 시험 교란 ($CONDS), 새 시드, 로컬}" -v "$RUN:/r" -w "/r/c_$first" simdist:latest \
     python scripts/d144_tw.py verdict /r > verdict_report.txt 2>&1 || fail "verdict"
 grep '^VERDICT' verdict_report.txt > verdict.txt
 log "finished report: $(cat verdict.txt)"
