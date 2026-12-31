@@ -1,0 +1,57 @@
+check: fast rule equals d90_lib decide_first in 200 of 200 random sets
+
+leg decision T 50 · a 0.85 · m 1.02 (model L); cap line ACCEPT 0.997 · MARGIN 1.05, walk 10 s per slot, vote 3, second set slots s03; random 6-log sets 2000
+
+|무리 · 조건|로그|로그당 걷기 낙상|로그당 정지 구간 낙상|로그당 걷는 시간 (초)|
+|---|---:|---:|---:|---:|
+|legFL00 · 0|6|0.83|0.00|20|
+|legFR00 · 0|6|2.50|0.00|20|
+|legRL00 · 0|6|2.00|0.00|20|
+|legRR00 · 0|6|4.33|0.00|20|
+|none100 · 0|6|0.00|0.00|20|
+|pall35 · 0|6|15.67|174.50|20|
+|pall35o36 · 0|6|12.33|157.67|20|
+|pall50 · 0|6|1.00|0.00|20|
+|pall50o36 · 0|6|1.33|32.50|20|
+|pall75 · 0|6|0.00|0.00|20|
+|pall75o36 · 0|6|0.00|0.00|20|
+|pcap30 · 0|12|0.33|35.25|15|
+|pcap33 · 0|12|0.08|37.75|15|
+|pcap36 · 0|36|0.03|0.08|18|
+|pcap43 · 0|12|0.08|0.00|15|
+skip ('legFL00', '0'): 6 logs (< 12)
+skip ('legFR00', '0'): 6 logs (< 12)
+skip ('legRL00', '0'): 6 logs (< 12)
+skip ('legRR00', '0'): 6 logs (< 12)
+skip ('none100', '0'): 6 logs (< 12)
+skip ('pall35', '0'): 6 logs (< 12)
+skip ('pall35o36', '0'): 6 logs (< 12)
+skip ('pall50', '0'): 6 logs (< 12)
+skip ('pall50o36', '0'): 6 logs (< 12)
+skip ('pall75', '0'): 6 logs (< 12)
+skip ('pall75o36', '0'): 6 logs (< 12)
+
+|무리 · 조건|경로 none|경로 cap|경로 guard (G)|경로 다리 선생 (맞는 다리 · 틀린 다리)|
+|---|---:|---:|---:|---:|
+|pcap30 · 0|0.0%|100.0%|0.0%|0.0% (0.0% · 0.0%)|
+|pcap33 · 0|0.0%|100.0%|0.0%|0.0% (0.0% · 0.0%)|
+|pcap36 · 0|0.0%|100.0%|0.0%|0.0% (0.0% · 0.0%)|
+|pcap43 · 0|10.8%|67.8%|21.3%|0.0% (0.0% · 0.0%)|
+L3 met (다리가 아닌 묶음의 다리 판정: pcap30·0 0.0%, pcap33·0 0.0%, pcap36·0 0.0%, pcap43·0 0.0%, 한도 1%)
+
+|파일 · 세션|조건|다리 판정 (첫 묶음)|
+|---|---|---|
+|identification_legFL0 · 01|0|FL (로그 1, s03, 틱 76)|
+|identification_legFR0 · 01|0|FR (로그 1, s03, 틱 76)|
+|identification_legRL0 · 01|0|RL (로그 1, s03, 틱 76)|
+|identification_legRR0 · 01|0|RR (로그 1, s03, 틱 76)|
+|identification_none · 01|0|없음|
+|identification_pall35 · 01|0|없음|
+|identification_pall50 · 01|0|없음|
+|identification_pall75 · 01|0|없음|
+|identification_pcap30 · 01|0|없음|
+|identification_pcap33 · 01|0|없음|
+|identification_pcap36 · 01|0|없음|
+|identification_pcap43 · 01|0|없음|
+
+SESSIONS fired 4 of 12

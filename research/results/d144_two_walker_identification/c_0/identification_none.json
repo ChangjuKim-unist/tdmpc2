@@ -1,0 +1,73 @@
+{
+ "01": {
+  "cond": "0",
+  "true": 1.0,
+  "known": 0.36,
+  "read": "lb0.002",
+  "ident_logs": [
+   "none100_0_252011",
+   "none100_0_252012",
+   "none100_0_252013",
+   "none100_0_252014",
+   "none100_0_252015",
+   "none100_0_252016"
+  ],
+  "offset_logs": [
+   "noneo36_0_252111",
+   "noneo36_0_252112",
+   "noneo36_0_252113",
+   "noneo36_0_252114",
+   "noneo36_0_252115",
+   "noneo36_0_252116"
+  ],
+  "offset_missing": true,
+  "A": {
+   "c": 0.63,
+   "raw": 0.63,
+   "offset": 0.0,
+   "err": -0.37,
+   "cls": "none",
+   "ticks": 5964,
+   "undecided": true,
+   "lo": 0.61,
+   "lo_nofloor": 0.61,
+   "covered": false,
+   "faults": 0,
+   "confirm_missing": true,
+   "confirm": null,
+   "unconfirmed": false
+  },
+  "B": {
+   "c": 0.63,
+   "raw": 0.63,
+   "offset": 0.0,
+   "err": -0.37,
+   "cls": "none",
+   "ticks": 5964,
+   "undecided": true,
+   "lo": 0.61,
+   "lo_nofloor": 0.61,
+   "covered": false,
+   "faults": 0,
+   "confirm_missing": true,
+   "confirm": null,
+   "unconfirmed": false
+  },
+  "falls_ident": 0,
+  "falls_offset": 0,
+  "settling": 0,
+  "walk_s": 120.0,
+  "confirm_logs": [
+   "none100_0_252061",
+   "none100_0_252062",
+   "none100_0_252063",
+   "none100_0_252064",
+   "none100_0_252065",
+   "none100_0_252066"
+  ],
+  "falls_confirm_all": 0,
+  "settling_confirm_all": 0,
+  "falls_confirm": 0,
+  "settling_confirm": 0
+ }
+}

@@ -1,0 +1,3 @@
+d143_local_setup.sh
+d98_local_setup.sh
+td4.sh

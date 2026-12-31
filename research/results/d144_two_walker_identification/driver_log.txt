@@ -1,0 +1,10 @@
+2026-12-31T00:33:52+09:00 d144 local starting (repo a90cc18a17d006c48937cbae193d3cbd95af0b32)
+2026-12-31T03:52:00+09:00 finished R calibration (46 walks)
+2026-12-31T05:40:52+09:00 c_0 phase 1 done; SESSIONS fired 4 of 12; switched sessions 3
+2026-12-31T08:05:54+09:00 c_n phase 1 done; SESSIONS fired 4 of 12; switched sessions 3
+2026-12-31T09:47:41+09:00 finished W calibration (24 walks)
+2026-12-31T10:32:03+09:00 c_0 W path done: W class {"pall35":"ALL","pall50":"ALL","pall75":"ALL"}
+2026-12-31T11:40:14+09:00 c_n W path done: W class {"pall35":"ALL","pall50":"ALL","pall75":"ALL"}
+2026-12-31T13:21:00+09:00 c_0 final: SESSIONS fired 4 of 12; CHECK ok logs 0: 138 logs; SEEDS distinct (21 cells); CHECK ok: 33 W logs (registered set, finished, truth, re-stand, no PhysX error, scored)
+2026-12-31T15:12:51+09:00 c_n final: SESSIONS fired 4 of 12; CHECK ok logs n: 126 logs; SEEDS distinct (21 cells); CHECK ok: 33 W logs (registered set, finished, truth, re-stand, no PhysX error, scored)
+2026-12-31T15:12:53+09:00 finished report: VERDICT T1 met · T2 met · T3 met -> PASS
