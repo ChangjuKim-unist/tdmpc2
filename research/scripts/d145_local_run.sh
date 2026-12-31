@@ -130,7 +130,8 @@ for X in $CONDS; do
     grep -q '^R ok' restand.txt || fail "c_$X re-stand (R)"
     if ls logs_w/*/finished.txt > /dev/null 2>&1; then
         dk python scripts/d129_restand_check.py 'logs_w/*' > restand_w.txt 2>&1 || fail "c_$X restand check (W)"
-        grep -q '^R ok' restand_w.txt || fail "c_$X re-stand (W)"
+        # execution record 2027-01-01: W logs without any later reset (W never fell) give "R FAIL (0 of 0 ...)"; nothing to check then
+        grep -q '^R ok' restand_w.txt || grep -q '^R FAIL (0 of 0 later' restand_w.txt || fail "c_$X re-stand (W)"
     fi
     dk python scripts/d144_tw.py report "$X" > report.txt 2>&1 || fail "c_$X report: $(tail -3 report.txt)"
     log "c_$X final: $(grep '^SESSIONS' integ_2.txt); $(head -1 check_logs.txt); $(tail -1 seedcheck.txt); $(head -1 report.txt)"

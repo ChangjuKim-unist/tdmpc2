@@ -93,3 +93,10 @@
 
 - 로컬 `/home/rml/td_local/d145/run`. `D144_ROOTS="t4 t1" bash research/scripts/d144_local_setup.sh /home/rml/td_local/d145/run` 뒤 그 폴더에서 `bash c_t4/scripts/d145_local_run.sh`.
 - 결과는 `research/results/d145_two_walker_test/`에 둔다.
+
+## 실행 기록
+
+- 2026-12-31 15:20 시작(repo 183b250). t4: R 보정 17:00, 1단계 19:12(전환 3), W 단계 20:49, 최종 22:20(확인 모두 통과). t1: R 보정 00:00, 1단계 01:52(전환 2), W 단계 03:16.
+- **확인 실패와 수정 (2027-01-01 05:18, 판정 전).** t1 W 로그의 다시 세우기 확인(`d129_restand_check`)이 "R FAIL (0 of 0 …)"로 멈췄다. t1의 W 로그는 한 번도 넘어지지 않아 뒤 리셋 정지 구간이 0개였고, 이 확인은 0개일 때 실패로 찍힌다(`good = later > 0 and …`). 확인할 대상이 없을 뿐 하네스 오류가 아니다. W 로그의 다시 세우기 단어는 `d144_tw.py report`의 truth 확인이 따로 본다.
+  - 수정: `d145_local_run.sh`가 W 로그에서 "R FAIL (0 of 0 later" 줄도 받는다(R 로그 확인과 `d129_restand_check.py`는 그대로). 고친 스크립트로 운전을 다시 시작한다. 끝난 로그는 건너뛰고, 점수 · 식별 · 보고는 다시 계산한다.
+  - 판정 숫자는 보지 않았다(t1 보고 전에 멈춤, t4 보고표는 열지 않음).
