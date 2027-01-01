@@ -162,6 +162,7 @@ log "stage 3 TW done: $(for X in $CONDS; do echo -n "$X $(head -1 "$D/c_$X/repor
 for X in $CONDS; do
     cd "$D/c_$X" || exit 1
     cond "$X"
+    export D140_NUI="$NUI" D134_NUI_N="$NUI"  # design 148 fix: evaluation jobs of letter n need the nuisance (d140_ev_job.sh); d147 ran none
     dk python scripts/d147_sb.py etplan "$X" > et.txt 2>&1 || fail "c_$X ET plan: $(tail -3 et.txt)"
     evrun evals_et.txt
     while read -r line; do [[ -n $line ]] && { set -- $line; [[ -s eval/$6/$8/$3_$5_s$9/finished.txt ]] || fail "c_$X ET evaluation $3 unit $8"; }; done < evals_et.txt
