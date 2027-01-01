@@ -6,7 +6,10 @@
 #   1 the frozen method end to end with the design-140 per-condition driver (d140_cond.sh ident / test) in the design-141 form: fresh seeds
 #     (D140_SEED_BASE 300000), evaluation offset 149000, the oracle arm only (D140_ARMS), the calibration walks of the same nuisance copied
 #     from design 140 (D140_CAL_FROM), range runs 95 96 97 128 130 132 134h1 139 140 141 + new prefix d149_ (retrained when a route needs
-#     it, as design 141). PhysX retry loop v2 on td/d149 (stopped after part 1).
+#     it, as design 141). PhysX retry loop v2 on td/d149 (stopped after part 1). Execution aid (2027-01-02, after t2 and t4 ident stopped on
+#     one first-set log each whose PhysX reruns finished too late or failed again): a failed ident/test round reruns the condition's
+#     unfinished log jobs and evaluations alone (same job lines and seeds; PhysX slot folders renamed to *.physxTS first) and runs the
+#     stage again, at most 3 rounds.
 #   2 the W students d143_ka (td/d143/run) hard-linked and the W calibration walks of the same nuisance copied from design 147
 #     (td/d147/c_X/fcal_w, bases 347000 / 347200-347600); then d147_run.sh with D147_DIR=td/d149 (stage 1 finds the copied walks finished,
 #     stage 2 rule E' = d141_cond_e.sh D142_CONSEC=1 D142_J=2, stage 3 TW, stage 4 ET evaluations and sb.json, stage 5 alone audit of its
@@ -34,6 +37,56 @@ S="71 72 73 74 75 76"
 log() { echo "$(date -Iseconds) $*"; }
 fail() { echo "$(date -Iseconds) FAILED: $*"; exit 1; }
 slot() { printf '%s\n' "$@" | xargs -P 4 -L 1 bash scripts/d54_slot_t.sh; }
+PAT='fail to launch|Cuda context manager error'
+nui_of() { local x; x=$(python3 scripts/d140_lib.py cond "$1" | awk '{print $5}'); [[ $x == - ]] && x=; echo "$x"; }
+solo_rerun() {  # condition: its unfinished log jobs (logs_phase1/2.txt) and evaluations (evals_*.txt), alone, PhysX outputs renamed first
+    local c=$1 r=$D/c_$1 nui line n s e t
+    nui=$(nui_of "$c")
+    for f in "$r"/logs_phase1.txt "$r"/logs_phase2.txt; do
+        [[ -f $f ]] || continue
+        while read -r line; do
+            [[ -n $line ]] || continue
+            set -- $line; n=$2
+            [[ -s $r/logs/$n/finished.txt ]] && continue
+            for s in "$r/logs/$n"/s0[0-9]; do
+                if [[ -d $s ]] && grep -qsE "$PAT" "$s/run.log"; then t=$(date +%s); mv "$s" "$s.physxTS$t" && echo "$(date -Iseconds) renamed ${s#$D/} -> $(basename "$s").physxTS$t (PhysX GPU error)" >> physx_retry.txt; fi
+            done
+            echo "$(date -Iseconds) solo rerun in $c: $line" >> physx_retry.txt
+            (cd "$r" && env -u D54_PER_GPU LOGROOT=logs D129_RESTAND=1 D134_NUI_N="$nui" D140_NUI="$nui" bash scripts/d54_slot_t.sh $line < /dev/null > /dev/null 2>&1) &
+        done < "$f"
+    done
+    for f in "$r"/evals_*.txt; do
+        [[ -f $f ]] || continue
+        while read -r line; do
+            [[ -n $line ]] || continue
+            set -- $line
+            [[ $(basename "$1") == d140_ev_job.sh ]] || continue
+            e=$r/eval/$6/$8/$3_$5_s$9
+            [[ -s $e/finished.txt && -s $e/planner_eval.json ]] && continue
+            if [[ -d $e ]] && grep -qsE "$PAT" "$e"/run*.log; then t=$(date +%s); mv "$e" "$e.physxTS$t" && echo "$(date -Iseconds) renamed ${e#$D/} -> $(basename "$e").physxTS$t (PhysX GPU error)" >> physx_retry.txt; fi
+            echo "$(date -Iseconds) solo rerun in $c: $line" >> physx_retry.txt
+            (cd "$r" && env -u D54_PER_GPU D134_NUI_N="$nui" D140_NUI="$nui" bash scripts/d54_slot_t.sh $line < /dev/null > /dev/null 2>&1) &
+        done < "$f"
+    done
+    wait
+}
+stage_with_retry() {  # ident|test: d140_cond.sh for the conditions without STAGE_done.txt; after a failed round, the condition's
+    local st=$1 round c bad      # unfinished jobs are rerun alone and the stage is run again (at most 2 more rounds)
+    for round in 1 2 3; do
+        for c in $CONDS; do
+            [[ -s $D/c_$c/${st}_done.txt ]] && continue
+            (bash "$D/c_$c/scripts/d140_cond.sh" "$c" "$st" >> "$D/c_$c/$st.log" 2>&1; x=$?; echo "$(date -Iseconds) $c $st exit $x (round $round)" >> conds.log) &
+        done
+        wait
+        bad=""; for c in $CONDS; do [[ -s $D/c_$c/${st}_done.txt ]] || bad="$bad $c"; done
+        [[ -z $bad ]] && return 0
+        ((round < 3)) || break
+        log "$st stage round $round failed:$bad -> unfinished jobs rerun alone, then $st again"
+        for c in $bad; do solo_rerun "$c" & done
+        wait
+    done
+    fail "$st stage:$bad"
+}
 log "d149 stage B starting (repo $(cat repo_commit.txt), conditions $CONDS, seed base $D140_SEED_BASE, offset $D140_OFF, design-146 flag $(cat d146_tw.txt 2> /dev/null || echo pending))"
 # ---- part 0: checks ----
 docker image inspect simdist:latest --format '{{.Id}}' > image-id.txt
@@ -54,17 +107,13 @@ assert got == want and len(got) == 6, (got, want)
 EOF
 # ---- part 1: frozen method (design-141 form) ----
 if [[ ! -s part1_done.txt ]]; then
+    if [[ -s retry1.pid ]] && kill -0 "$(cat retry1.pid)" 2> /dev/null; then kill "$(cat retry1.pid)"; fi  # a loop left by an earlier start
     (nohup bash "$root/scripts/d142_physx_retry2.sh" "$D" "$D140_OFF" >> physx_retry.out 2>&1 < /dev/null & echo $! > retry1.pid)
     for c in $CONDS; do
         r=$D/c_$c; mkdir -p "$r"
         [[ -d $r/scripts ]] || cp -r scripts "$r/"
-        if [[ ! -s $r/ident_done.txt ]]; then
-            (bash "$r/scripts/d140_cond.sh" "$c" ident >> "$r/ident.log" 2>&1; st=$?; echo "$(date -Iseconds) $c ident exit $st" >> conds.log) &
-        fi
     done
-    wait
-    bad=""; for c in $CONDS; do [[ -s $D/c_$c/ident_done.txt ]] || bad="$bad $c"; done
-    [[ -z $bad ]] || fail "ident stage:$bad"
+    stage_with_retry ident
     log "finished ident stages"
     cat "$D"/c_*/needed.txt | awk '$2 ~ /^d149_/' | sort -u > retrain_ranges.txt
     export D53_ITERS=1000 D93_ROUNDS=6 D93_ENV_SEEDS=12 D58_STEPS=3000 D67_NDR="fric=0.4:1.0,mass=-1.0:3.0,delay=0.5" SPEEDS="0.9 1.2"
@@ -80,15 +129,7 @@ if [[ ! -s part1_done.txt ]]; then
         done
     done < retrain_ranges.txt
     log "finished retraining ($(grep -vc '^none$' retrain.txt) jobs: $(awk '{print $2}' retrain_ranges.txt | tr '\n' ' '))"
-    for c in $CONDS; do
-        r=$D/c_$c
-        if [[ ! -s $r/test_done.txt ]]; then
-            (bash "$r/scripts/d140_cond.sh" "$c" test >> "$r/test.log" 2>&1; st=$?; echo "$(date -Iseconds) $c test exit $st" >> conds.log) &
-        fi
-    done
-    wait
-    bad=""; for c in $CONDS; do [[ -s $D/c_$c/test_done.txt ]] || bad="$bad $c"; done
-    [[ -z $bad ]] || fail "test stage:$bad"
+    stage_with_retry test
     [[ -s retry1.pid ]] && kill "$(cat retry1.pid)" 2> /dev/null
     date -Iseconds > part1_done.txt
     log "finished test stages (frozen method)"
