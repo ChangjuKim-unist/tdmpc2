@@ -15,19 +15,26 @@
 # Jobs run two per GPU (D54_PER_GPU=2, user decision 2026-12-29); a job left unfinished is retried once alone, after renaming slot folders
 # with an Isaac PhysX GPU error to *.physxTS (never deleted). The report (d147_sb.py report, with D147_TW=1 only if design 146 passes)
 # is run once after the design-146 verdict, outside this driver. Usage (in td/d147/run): bash scripts/d147_run.sh
+# Design 148 options (unset = design 147): D147_DIR = design folder (default td/d147); D147_W0 = W calibration base of letter 0 (default
+# 347000) and D147_WNBASE = base of letter n at condition index 0 (default D147_W0 - 400, i.e. 347000 + 100 (i - 4)); D147_REPRO = the
+# compare.txt of an earlier reproduction check of the same design-140 outputs to reuse for stage 0. A condition without a nuisance
+# (dev 0) walks its letter-n calibration under the nuisance of condition n, as design 140 did.
 set -uo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd); cd "$root"
 exec 9>driver.lock; flock -n 9 || { echo "driver already running"; exit 1; }
-td=/mnt/newssd/cjkim/td; D=$td/d147
+td=/mnt/newssd/cjkim/td; D=${D147_DIR:-$td/d147}
 CONDS=${D147_CONDS:-t1 t2 t3 t4 h3}
 export D54_LOCKDIR=$td/d107/run D54_PER_GPU=2 D140_OFF=140000 D142_CONSEC=1 D142_J=2 SPEEDS="0.9 1.2" D140_ARMS="nominal broad oracle"
 unset D140_SEED_BASE  # design 140: 140000
-W0=347000
+W0=${D147_W0:-347000}; WNB=${D147_WNBASE:-$((W0 - 400))}
 PAT='fail to launch|Cuda context manager error'
 log() { echo "$(date -Iseconds) $*"; }
 fail() { echo "$(date -Iseconds) FAILED: $*"; exit 1; }
 dk() { docker run --rm --user "$(id -u):$(id -g)" -e D132_VOTE=3 -e D130_DROP06=/run/drop06.txt -e D136_ALL_ENS=1 -v "$PWD:/run" -w /run simdist:latest "$@"; }
-cond() { read -r I C SET CALSRC NUI <<< "$(python3 scripts/d140_lib.py cond "$1")"; [[ $NUI == - ]] && NUI=; BW=$((W0 + 100 * (I - 4))); }
+cond() {
+    read -r I C SET CALSRC NUI <<< "$(python3 scripts/d140_lib.py cond "$1")"; [[ $NUI == - ]] && NUI=; BW=$((WNB + 100 * I))
+    NUIC=${NUI:-$(python3 scripts/d140_lib.py cond n | awk '{print $5}')}  # letter-n calibration nuisance (design 148: dev 0 uses n's)
+}
 fin() { local n=0 lr rs job; while read -r lr rs job; do [[ -n ${lr:-} ]] || continue; set -- $job; [[ -s $lr/$2/finished.txt ]] && n=$((n + 1)); done < "$1"; echo $n; }
 runlines() {  # FILE NUI (in a condition root): "ROOT RS JOB..." log lines; pass 1 two per GPU, pass 2 one solo retry of unfinished jobs
     local f=$1 nui=$2 pass lr rs job s t
@@ -84,7 +91,10 @@ log "d147 starting (repo $(cat repo_commit.txt), conditions $CONDS, two jobs per
 docker image inspect simdist:latest --format '{{.Id}}' > image-id.txt
 cmp -s image-id.txt "$td/d140/run/image-id.txt" || fail "simdist image differs from design 140"
 # ---- stage 0: reproduction check of the reused design-140 outputs ----
-if ! grep -q "^ALONE AUDIT within tolerance\|^ALONE AUDIT identical" repro/compare.txt 2> /dev/null; then
+if [[ -n ${D147_REPRO:-} ]]; then  # design 148
+    grep -q "^ALONE AUDIT within tolerance\|^ALONE AUDIT identical" "$D147_REPRO" || fail "reused reproduction check did not pass"
+    mkdir -p repro && cp "$D147_REPRO" repro/compare.txt
+elif ! grep -q "^ALONE AUDIT within tolerance\|^ALONE AUDIT identical" repro/compare.txt 2> /dev/null; then
     D142_AUDIT_DIR=$root/repro D142_CMP_DIR=$root/scripts D142_TOL=1.0 bash scripts/d142_alone_audit.sh "$td/d140" 140000 4 8 147 > repro.out 2>&1 \
         || fail "reproduction check: $(tail -1 repro/compare.txt 2> /dev/null)"
 fi
@@ -97,7 +107,7 @@ for X in $CONDS; do
         cond "$X"
         python3 scripts/d144_lib.py calib W n $BW > jobs_wcal_n.txt
         [[ $X == "$first" ]] && python3 scripts/d144_lib.py calib W 0 $W0 > jobs_wcal_0.txt && runlines jobs_wcal_0.txt ""
-        runlines jobs_wcal_n.txt "$NUI"
+        runlines jobs_wcal_n.txt "$NUIC"
     ) &
 done
 wait
@@ -106,7 +116,7 @@ for X in $CONDS; do
     cond "$X"
     [[ $X == "$first" ]] || for d in "$D/c_$first"/fcal_w/v*_0_*; do [[ -s $d/finished.txt ]] && { [[ -e fcal_w/$(basename "$d") ]] || cp -r "$d" fcal_w/; }; done
     (($(ls -d fcal_w/v*_0_*/finished.txt 2> /dev/null | wc -l) == 12 && $(ls -d fcal_w/v*_n_*/finished.txt 2> /dev/null | wc -l) == 12)) || fail "c_$X W calibration walks"
-    for t in fcal_w/v*_n_*/truth.txt; do grep -q " $NUI " "$t" && grep -q "d143_ka_p1" "$t" || fail "c_$X W calibration truth $t"; done
+    for t in fcal_w/v*_n_*/truth.txt; do grep -q " $NUIC " "$t" && grep -q "d143_ka_p1" "$t" || fail "c_$X W calibration truth $t"; done
     ! grep -lsE "$PAT" fcal_w/*/s0[0-9]/run.log > /dev/null || fail "c_$X PhysX error in a W calibration walk"
 done
 cd "$root" || exit 1
