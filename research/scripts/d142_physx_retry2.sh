@@ -53,7 +53,7 @@ while [[ ! -e $D/run/finished.txt ]]; do
         done
         for e in "$c"/eval/*/*/*_s"$OFF"; do
             [[ -d $e ]] || continue
-            cat "$e"/run*.log 2> /dev/null | grep -qE "$PAT" || continue
+            grep -qsE "$PAT" "$e"/run*.log || continue  # 2027-01-01: was cat | grep -q, which under pipefail missed matches (SIGPIPE)
             mounted "$e" && continue
             b=$(basename "$e"); u=$(basename "$(dirname "$e")"); cap=$(basename "$(dirname "$(dirname "$e")")")
             pgrep -f "d84e_ev_job.sh [0-9] ${b%_*_s$OFF} [0n] $cap $u $OFF" | incond "$c" && continue
