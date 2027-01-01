@@ -8,18 +8,24 @@
 # falls and seeds identical, per-episode return difference <= 1.0, logs identical at array level); d149_gs.py stagea -> report_a.txt.
 # Jobs run two per GPU (D54_PER_GPU=2, user decision 2026-12-29); a job left unfinished is retried once alone after renaming slot folders
 # with an Isaac PhysX GPU error to *.physxTS (never deleted). Usage (in td/d149/a/run): bash scripts/d149_stage_a.sh
+# Stage B options (unset = stage A): D149_SEED_BASE (exported as D140_SEED_BASE, also into the containers), D149_OFF (evaluation offset,
+# default 140000), D149_W0 / D149_WNB (W calibration bases, default 348000 / 348100), D149_REF (design folder whose evaluations count as
+# not new in the audit sample, default td/d148), D149_TAG (suffix of the audit folder, lock, physx and finished files), D149_MODE (report
+# mode of d149_gs.py, default stagea; stageb writes report_b.txt), D149_TW (passed to the report).
 set -uo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd); cd "$root"
-exec 9>driver.lock; flock -n 9 || { echo "driver already running"; exit 1; }
+TAG=${D149_TAG:-}; MODE=${D149_MODE:-stagea}
+exec 9>"driver$TAG.lock"; flock -n 9 || { echo "driver already running"; exit 1; }
 td=/mnt/newssd/cjkim/td; D=${D149_A:-$td/d149/a}
 CONDS=${D149_CONDS:-0 n h1 h2 d1 d2}
 export D54_LOCKDIR=$td/d107/run D54_PER_GPU=2 SPEEDS="0.9 1.2"
-unset D140_SEED_BASE  # design 140: 140000
-W0=348000; WNB=348100  # design-148 W calibration bases
+if [[ -n ${D149_SEED_BASE:-} ]]; then export D140_SEED_BASE=$D149_SEED_BASE; else unset D140_SEED_BASE; fi  # stage A: 140000
+OFF=${D149_OFF:-140000}; REF=${D149_REF:-$td/d148}
+W0=${D149_W0:-348000}; WNB=${D149_WNB:-348100}  # W calibration bases (stage A: design 148's)
 PAT='fail to launch|Cuda context manager error'
 log() { echo "$(date -Iseconds) $*"; }
 fail() { echo "$(date -Iseconds) FAILED: $*"; exit 1; }
-dk() { docker run --rm --user "$(id -u):$(id -g)" -e D132_VOTE=3 -e D130_DROP06=/run/drop06.txt -e D136_ALL_ENS=1 -e D149_OFF=140000 -v "$PWD:/run" -w /run simdist:latest "$@"; }
+dk() { docker run --rm --user "$(id -u):$(id -g)" -e D132_VOTE=3 -e D130_DROP06=/run/drop06.txt -e D136_ALL_ENS=1 -e "D140_SEED_BASE=${D140_SEED_BASE:-}" -e "D149_OFF=$OFF" -v "$PWD:/run" -w /run simdist:latest "$@"; }
 cond() { read -r I C SET CALSRC NUI <<< "$(python3 scripts/d140_lib.py cond "$1")"; [[ $NUI == - ]] && NUI=; BW=$((WNB + 100 * I)); }
 fin() { local n=0 lr rs job; while read -r lr rs job; do [[ -n ${lr:-} ]] || continue; set -- $job; [[ -s $lr/$2/finished.txt ]] && n=$((n + 1)); done < "$1"; echo $n; }
 runlines() {  # FILE NUI (in a condition root): "ROOT RS JOB..." log lines; pass 1 two per GPU, pass 2 one solo retry of unfinished jobs
@@ -74,7 +80,7 @@ score_w1() {  # in a condition root (BW set): the logs_w1 logs with the design-1
     grep -q "model F_V n A: \['vnom_n_$((BW + 1))'" extract_w1.log || { echo "W F_V calibration of n not used"; return 1; }
     grep -q "model F_V 0 A: \['vnom_0_$((W0 + 1))'" extract_w1.log || { echo "W F_V calibration of 0 not used"; return 1; }
 }
-log "d149 stage A starting (repo $(cat repo_commit.txt), conditions $CONDS, two jobs per GPU)"
+log "d149 $MODE starting (repo $(cat repo_commit.txt), conditions $CONDS, two jobs per GPU)"
 docker image inspect simdist:latest --format '{{.Id}}' > image-id.txt
 cmp -s image-id.txt "$td/d140/run/image-id.txt" || fail "simdist image differs from design 140"
 # ---- W logs of G ----
@@ -113,18 +119,18 @@ for X in $CONDS; do
     dk python scripts/d149_gs.py guards "$X" > guard_cells_g.txt || fail "c_$X guards"
     while read -r cell cap; do
         docker run --rm --user "$(id -u):$(id -g)" -e "D127_RP=0.721348" -e D96_CONDS=$C -e "D127_UNITS=0 1" -v "$PWD:/run" -w /run/scripts simdist:latest \
-            python d127_guard.py /run "$cell-d128_g_ens" 140000 /run "$cell-d95_k028_ens" /run "$cell-d122_t030_ens" "$cap" >> guard_g.txt 2>&1 || fail "c_$X guard $cell"
+            python d127_guard.py /run "$cell-d128_g_ens" "$OFF" /run "$cell-d95_k028_ens" /run "$cell-d122_t030_ens" "$cap" >> guard_g.txt 2>&1 || fail "c_$X guard $cell"
     done < guard_cells_g.txt
-    python3 scripts/d140_check.py evals "$X" 140000 > check_evals_g.txt || fail "c_$X evaluation check: $(tail -3 check_evals_g.txt)"
+    python3 scripts/d140_check.py evals "$X" "$OFF" > check_evals_g.txt || fail "c_$X evaluation check: $(tail -3 check_evals_g.txt)"
     dk python scripts/d149_gs.py cells "$X" > gs_cells.txt 2>&1 || fail "c_$X cells: $(tail -3 gs_cells.txt)"
 done
 cd "$root" || exit 1
 log "G done: $(for X in $CONDS; do echo -n "$X $(head -1 "$D/c_$X/gs_plan.txt" | cut -c1-90); "; done)"
 # ---- alone-rerun audit of this stage's own two-per-GPU outputs ----
-A=$root/alone_audit; mkdir -p "$A"
-python3 - "$D" "$CONDS" > "$A/sample.txt" <<'EOF' || fail "audit sampling"
+A=$root/alone_audit$TAG; mkdir -p "$A"
+python3 - "$D" "$CONDS" "$REF" > "$A/sample.txt" <<'EOF' || fail "audit sampling"
 import os, random, sys
-D, conds = sys.argv[1], sys.argv[2].split()
+D, conds, ref = sys.argv[1], sys.argv[2].split(), sys.argv[3]
 logs, evs = [], []
 for c in conds:
     r = f"{D}/c_{c}"
@@ -136,7 +142,7 @@ for c in conds:
     for l in open(f"{r}/evals_g.txt") if os.path.exists(f"{r}/evals_g.txt") else []:
         w = l.split()
         e = "eval/%s/%s/%s_%s_s%s" % (w[5], w[7], w[2], w[4], w[8])
-        if os.path.isfile(f"{r}/{e}/planner_eval.json") and not os.path.exists(f"/mnt/newssd/cjkim/td/d148/c_{c}/{e}"):
+        if os.path.isfile(f"{r}/{e}/planner_eval.json") and not os.path.exists(f"{ref}/c_{c}/{e}"):
             evs.append((c, l.strip()))
 logs, evs = sorted(set(logs)), sorted(set(evs))
 rng = random.Random(149)
@@ -173,7 +179,8 @@ log "alone audit: $(tail -1 "$A/compare.txt")"
 {
     echo "PHYSX log slot runs with the error (logs_w1): $(ls "$D"/c_*/logs_w1/*/s0[0-9]*/run.log 2> /dev/null | xargs -r grep -lE "$PAT" | wc -l) of $(ls -d "$D"/c_*/logs_w1/*/s0[0-9]* 2> /dev/null | wc -l)"
     echo "PHYSX renamed outputs $(grep -c -- '->' physx_retry.txt 2> /dev/null || echo 0), solo retries $(grep -c 'solo retry' physx_retry.txt 2> /dev/null || echo 0)"
-} > physx.txt
-docker run --rm -e "D149_CONDS=$CONDS" -v "$D:/r" -w /r/run simdist:latest python scripts/d149_gs.py stagea /r > report_a.txt 2>&1 || fail "stage A report: $(tail -3 report_a.txt)"
-date -Iseconds > finished_a.txt
-log "stage A finished: $(grep '^VERDICT' report_a.txt)"
+} > "physx$TAG.txt"
+rep=report_${MODE#stage}.txt
+docker run --rm -e "D149_CONDS=$CONDS" -e "D149_TW=${D149_TW:-}" -v "$D:/r" -w /r/run simdist:latest python scripts/d149_gs.py "$MODE" /r > "$rep" 2>&1 || fail "$MODE report: $(tail -3 "$rep")"
+date -Iseconds > "finished_${MODE#stage}.txt"
+log "$MODE finished: $(grep '^VERDICT' "$rep")"

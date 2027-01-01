@@ -153,6 +153,7 @@ TW의 전환 조건(단일 로그 ALL 표)을 로그 안 ALL 선으로 바꾸고
 ## 실행
 
 - **단계 A:** gpu1 `td/d149/a`. `bash research/scripts/d149_setup_a.sh` 뒤 `td/d149/a/run`에서 `bash scripts/d149_stage_a.sh`.
+- **단계 B(단계 A 통과 때만):** gpu1에서 `mkdir -p td/d149/run && cp -r research/scripts td/d149/run/ && git rev-parse HEAD > td/d149/run/repo_commit.txt` 뒤 `td/d149/run`에서 `D149_TW=0|1 bash scripts/d149_stage_b.sh`(D149_TW는 설계 146 판정).
 - 결과는 `research/results/d149_gated_in_log_switch/`에 둔다.
 
 ## 실행 기록
@@ -165,3 +166,7 @@ TW의 전환 조건(단일 로그 ALL 표)을 로그 안 ALL 선으로 바꾸고
   - 단계 A가 끝나면 같은 확인을 다시 하고 여기에 적는다.
 - 22:39 단계 A가 W 단계에서 멈춤(조건 6개 모두 "W offset logs"). 원인은 코드 버그다. 새로 걸을 W 오프셋이 없을 때 `d149_gs.py woffs`가 빈 줄 하나를 내고, 드라이버가 `grep -c ''`로 그 빈 줄까지 작업으로 세어 끝난 수(0)와 맞지 않았다. 잘못된 값이 나온 것은 아니다. W 로그 1은 7개 모두 끝났고 점수도 매겨졌다.
   - 고침: 작업이 없으면 아무것도 내지 않고(`alltrig`, `woffs`), 드라이버는 빈 줄이 아닌 줄만 센다(`grep -c .`). 끝난 작업은 건너뛰고 드라이버를 다시 시작한다. 숫자는 보지 않았다.
+- 22:5x 단계 B 드라이버를 단계 A 판정 전에 commit했다(등록 명세 그대로).
+  - `d149_stage_b.sh`: 부분 0 확인(이미지, 시드 겹침 검색, draws), 부분 1 설계 141 형식의 얼린 방법(d140_cond.sh ident · 재학습 · test, 시드 300000, 오프셋 149000, 오라클만, 보정은 설계 140에서 복사), 부분 2 W 학생 · 설계 147 W 보정 복사 뒤 `d147_run.sh`(규칙 E′ · TW · ET · 혼자 다시 돌린 확인), 부분 3 G(`d149_stage_a.sh`를 단계 B 옵션으로, 보고 `d149_gs.py stageb`).
+  - 기본값을 지키는 옵션을 더했다. `d147_run.sh`: D147_SEED_BASE · D147_OFF · D147_ARMS · D147_SKIP_REPRO · D147_REF, 그리고 컨테이너에 D140_SEED_BASE를 넘김(설정 안 하면 빈 값이라 140000). `d147_sb.py`: D147_OFF. `d149_stage_a.sh`: D149_SEED_BASE · D149_OFF · D149_W0 · D149_WNB · D149_REF · D149_TAG · D149_MODE · D149_TW. `d149_gs.py`: `stageb` 모드(B1–B4), 표 코드는 `stagea`와 같이 씀.
+  - 코드 시험(등록 안 함): 바꾼 `stagea`가 옛 코드와 같은 출력을 낸다. `stageb`는 코드 시험 사본에서 끝까지 돈다(숫자 의미 없음). 단계 A 실행은 시작할 때의 사본(72dd01e)으로 돈다.

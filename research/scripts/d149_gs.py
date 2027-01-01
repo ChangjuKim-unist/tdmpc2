@@ -26,7 +26,13 @@ Modes:
      A1: no cap session switched by G;
      A2: ALL-family identification walking falls, G <= ET + max(2, ceil(0.25 ET));
      A3: in no cell is G's outcome rank below E's (right 2 > fallback 1 > missed = wrong 0);
-     tables (family falls, outcomes, switched sessions) and a VERDICT line."""
+     tables (family falls, outcomes, switched sessions) and a VERDICT line.
+  stageb ROOT   stage B (test nuisances, fresh seeds): pools ROOT/c_X for X in D149_CONDS (default "t1 t2 t3 t4 h3"): criteria
+     B1 (target): ALL-family identification walking falls, G <= 0.5 x E (E > 0);
+     B2: in no session is G's outcome rank below E's;
+     B3: non-ALL total falls (identification + test), G <= E + max(2, ceil(0.25 E));
+     B4 (only with D149_TW=1, design 146 passed): total falls of all sessions G <= ET and wrong outcomes G <= ET;
+     the same tables and a VERDICT line."""
 import json
 import math
 import os
@@ -252,25 +258,82 @@ def cells(name):
     print(f"gs.json: {name}, arms {', '.join(arms)}")
 
 
-def stagea(root):
-    conds = os.environ.get("D149_CONDS", "0 n h1 h2 d1 d2").split()
+ARMS = ("E", "ET", "G")
+LAB = {"E": "E (얼린 + 규칙 E′)", "ET": "ET (E + TW)", "G": "G (E + ALL 선 전환)"}
+
+
+def fam(cell):
+    return next(k for k, _ in FAMS if cell.startswith(k))
+
+
+def S(rs, a, k):
+    return sum(r["arms"][a][k] for r in rs)
+
+
+def pooled(root, default):
+    conds = os.environ.get("D149_CONDS", default).split()
     rows = []
     for c in conds:
         d = json.loads((Path(root) / f"c_{c}" / "gs.json").read_text(encoding="utf-8"))
         rows += [dict(cond=c, cell=k, **v) for k, v in d["cells"].items()]
-    arms = ("E", "ET", "G")
-    lab = {"E": "E (얼린 + 규칙 E′)", "ET": "ET (E + TW)", "G": "G (E + ALL 선 전환)"}
-    fam = lambda cell: next(k for k, _ in FAMS if cell.startswith(k))  # noqa: E731
-    S = lambda rs, a, k: sum(r["arms"][a][k] for r in rs)  # noqa: E731
+    return conds, rows
+
+
+def worse_than(rows, ref):
+    return [f"{r['cell']} · {r['cond']} ({r['arms'][ref]['outcome']} -> {r['arms']['G']['outcome']})" for r in rows
+            if RANK[r["arms"]["G"]["outcome"]] < RANK[r["arms"][ref]["outcome"]]]
+
+
+def stagea(root):
+    conds, rows = pooled(root, "0 n h1 h2 d1 d2")
     allr = [r for r in rows if fam(r["cell"]) == "pall"]
     capsw = [r for r in rows if fam(r["cell"]) == "pcap" and r["arms"]["G"]["j"]]
     gA, tA = S(allr, "G", "ident_falls"), S(allr, "ET", "ident_falls")
     limA = tA + max(2, math.ceil(0.25 * tA))
-    worse = [f"{r['cell']} · {r['cond']} ({r['arms']['E']['outcome']} -> {r['arms']['G']['outcome']})" for r in rows
-             if RANK[r["arms"]["G"]["outcome"]] < RANK[r["arms"]["E"]["outcome"]]]
+    worse = worse_than(rows, "E")
     a1, a2, a3 = not capsw, gA <= limA, not worse
     print(os.environ.get("D149_TITLE", "# 설계 149 단계 A · ALL 선으로 거르는 로그 안 전환 (G), 설계 140 개발 세션") + "\n")
     print(f"조건 {' '.join(conds)}, 칸 {len(rows)}. E · ET는 설계 148 출력, G는 이 설계.\n")
+    tables(rows)
+    print(f"\nA1 {'met' if a1 else 'not met'}: G가 전환한 상한 세션 {len(capsw)}개" + (f" ({', '.join(r['cell'] + ' · ' + r['cond'] for r in capsw)})" if capsw else ""))
+    print(f"A2 {'met' if a2 else 'not met'}: ALL 무리 식별 걷기 낙상 G {gA} 대 ET {tA} (한도 {limA}; E {S(allr, 'E', 'ident_falls')})")
+    print(f"A3 {'met' if a3 else 'not met'}: 결과 순위가 E보다 낮아진 칸 {len(worse)}개" + (f" ({', '.join(worse)})" if worse else ""))
+    print(f"\nVERDICT A1 {'met' if a1 else 'not met'} · A2 {'met' if a2 else 'not met'} · A3 {'met' if a3 else 'not met'}"
+          f" -> {'PASS' if a1 and a2 and a3 else 'FAIL'}")
+
+
+def stageb(root):
+    tw = os.environ.get("D149_TW", "") == "1"
+    conds, rows = pooled(root, "t1 t2 t3 t4 h3")
+    allr = [r for r in rows if fam(r["cell"]) == "pall"]
+    rest = [r for r in rows if fam(r["cell"]) != "pall"]
+    gA, eA = S(allr, "G", "ident_falls"), S(allr, "E", "ident_falls")
+    gO, eO = S(rest, "G", "total"), S(rest, "E", "total")
+    limO = eO + max(2, math.ceil(0.25 * eO))
+    worse = worse_than(rows, "E")
+    b1, b2, b3 = eA > 0 and gA <= 0.5 * eA, not worse, gO <= limO
+    capsw = [r for r in rows if fam(r["cell"]) == "pcap" and r["arms"]["G"]["j"]]
+    print(os.environ.get("D149_TITLE", "# 설계 149 단계 B · ALL 선으로 거르는 로그 안 전환 (G), 시험 교란 새 시드") + "\n")
+    print(f"조건 {' '.join(conds)}, 세션 {len(rows)}. ET를 판정에 씀(B4): {'예 (설계 146 통과)' if tw else '아니오'}\n")
+    tables(rows)
+    print(f"\n(기준 아님) G가 전환한 상한 세션 {len(capsw)}개" + (f" ({', '.join(r['cell'] + ' · ' + r['cond'] for r in capsw)})" if capsw else ""))
+    print(f"\nB1 {'met' if b1 else 'not met'}: ALL 무리 식별 걷기 낙상 G {gA} 대 E {eA} (허용 {0.5 * eA:.1f})")
+    print(f"B2 {'met' if b2 else 'not met'}: 결과 순위가 E보다 낮아진 세션 {len(worse)}개" + (f" ({', '.join(worse)})" if worse else ""))
+    print(f"B3 {'met' if b3 else 'not met'}: ALL이 아닌 세션 총 낙상 G {gO} 대 E {eO} (허용 {limO})")
+    line = f"VERDICT B1 {'met' if b1 else 'not met'} · B2 {'met' if b2 else 'not met'} · B3 {'met' if b3 else 'not met'}"
+    ok = b1 and b2 and b3
+    if tw:
+        gT, tT = S(rows, "G", "total"), S(rows, "ET", "total")
+        gW, tW = sum(r["arms"]["G"]["outcome"] == "wrong" for r in rows), sum(r["arms"]["ET"]["outcome"] == "wrong" for r in rows)
+        b4 = gT <= tT and gW <= tW
+        print(f"B4 {'met' if b4 else 'not met'}: 총 낙상 G {gT} 대 ET {tT}, 틀림 G {gW} 대 ET {tW}")
+        line += f" · B4 {'met' if b4 else 'not met'}"
+        ok = ok and b4
+    print(f"\n{line} -> {'PASS' if ok else 'FAIL'}")
+
+
+def tables(rows):
+    arms, lab = ARMS, LAB
     print("## 고장 무리별 식별 걷기 낙상 (칸 합)")
     print("|무리|칸|" + "|".join(lab[a] for a in arms) + "|")
     print("|---|---:|" + "---:|" * len(arms))
@@ -302,15 +365,10 @@ def stagea(root):
         g = r["arms"]["G"]
         if g["j"]:
             print(f"|{r['cond']} · {r['cell']}|{g['j']}|{g['wcls']}|{g['c'] if g['c'] is not None else '–'}|{fa(r['arms']['E'])}|{fa(r['arms']['ET'])}|{fa(g)}|")
-    print(f"\nA1 {'met' if a1 else 'not met'}: G가 전환한 상한 세션 {len(capsw)}개" + (f" ({', '.join(r['cell'] + ' · ' + r['cond'] for r in capsw)})" if capsw else ""))
-    print(f"A2 {'met' if a2 else 'not met'}: ALL 무리 식별 걷기 낙상 G {gA} 대 ET {tA} (한도 {limA}; E {S(allr, 'E', 'ident_falls')})")
-    print(f"A3 {'met' if a3 else 'not met'}: 결과 순위가 E보다 낮아진 칸 {len(worse)}개" + (f" ({', '.join(worse)})" if worse else ""))
-    print(f"\nVERDICT A1 {'met' if a1 else 'not met'} · A2 {'met' if a2 else 'not met'} · A3 {'met' if a3 else 'not met'}"
-          f" -> {'PASS' if a1 and a2 and a3 else 'FAIL'}")
 
 
 if __name__ == "__main__":
     mode, arg = sys.argv[1], sys.argv[2]
-    if mode != "stagea":
+    if mode not in ("stagea", "stageb"):
         assert d90_lib.VOTE == 3, "D132_VOTE=3 needed"
-    {"alltrig": alltrig, "woffs": woffs, "plan": plan, "guards": guards, "cells": cells, "stagea": stagea}[mode](arg)
+    {"alltrig": alltrig, "woffs": woffs, "plan": plan, "guards": guards, "cells": cells, "stagea": stagea, "stageb": stageb}[mode](arg)

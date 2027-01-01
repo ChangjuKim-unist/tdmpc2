@@ -19,18 +19,22 @@
 # 347000) and D147_WNBASE = base of letter n at condition index 0 (default D147_W0 - 400, i.e. 347000 + 100 (i - 4)); D147_REPRO = the
 # compare.txt of an earlier reproduction check of the same design-140 outputs to reuse for stage 0. A condition without a nuisance
 # (dev 0) walks its letter-n calibration under the nuisance of condition n, as design 140 did.
+# Design 149 stage B options (unset = as before): D147_SEED_BASE (exported as D140_SEED_BASE, also into the containers), D147_OFF
+# (evaluation offset, default 140000), D147_ARMS (fixed arms, default nominal broad oracle), D147_SKIP_REPRO (fresh sessions: no
+# reproduction check), D147_REF (design folder whose evaluations count as not new in the audit sample, default td/d140).
 set -uo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd); cd "$root"
 exec 9>driver.lock; flock -n 9 || { echo "driver already running"; exit 1; }
 td=/mnt/newssd/cjkim/td; D=${D147_DIR:-$td/d147}
 CONDS=${D147_CONDS:-t1 t2 t3 t4 h3}
-export D54_LOCKDIR=$td/d107/run D54_PER_GPU=2 D140_OFF=140000 D142_CONSEC=1 D142_J=2 SPEEDS="0.9 1.2" D140_ARMS="nominal broad oracle"
-unset D140_SEED_BASE  # design 140: 140000
+OFF=${D147_OFF:-140000}  # design 149 stage B: 149000
+export D54_LOCKDIR=$td/d107/run D54_PER_GPU=2 D140_OFF=$OFF D142_CONSEC=1 D142_J=2 SPEEDS="0.9 1.2" D140_ARMS=${D147_ARMS:-nominal broad oracle}
+if [[ -n ${D147_SEED_BASE:-} ]]; then export D140_SEED_BASE=$D147_SEED_BASE; else unset D140_SEED_BASE; fi  # design 140: 140000
 W0=${D147_W0:-347000}; WNB=${D147_WNBASE:-$((W0 - 400))}
 PAT='fail to launch|Cuda context manager error'
 log() { echo "$(date -Iseconds) $*"; }
 fail() { echo "$(date -Iseconds) FAILED: $*"; exit 1; }
-dk() { docker run --rm --user "$(id -u):$(id -g)" -e D132_VOTE=3 -e D130_DROP06=/run/drop06.txt -e D136_ALL_ENS=1 -v "$PWD:/run" -w /run simdist:latest "$@"; }
+dk() { docker run --rm --user "$(id -u):$(id -g)" -e D132_VOTE=3 -e D130_DROP06=/run/drop06.txt -e D136_ALL_ENS=1 -e "D140_SEED_BASE=${D140_SEED_BASE:-}" -e "D147_OFF=$OFF" -v "$PWD:/run" -w /run simdist:latest "$@"; }
 cond() {
     read -r I C SET CALSRC NUI <<< "$(python3 scripts/d140_lib.py cond "$1")"; [[ $NUI == - ]] && NUI=; BW=$((WNB + 100 * I))
     NUIC=${NUI:-$(python3 scripts/d140_lib.py cond n | awk '{print $5}')}  # letter-n calibration nuisance (design 148: dev 0 uses n's)
@@ -91,7 +95,9 @@ log "d147 starting (repo $(cat repo_commit.txt), conditions $CONDS, two jobs per
 docker image inspect simdist:latest --format '{{.Id}}' > image-id.txt
 cmp -s image-id.txt "$td/d140/run/image-id.txt" || fail "simdist image differs from design 140"
 # ---- stage 0: reproduction check of the reused design-140 outputs ----
-if [[ -n ${D147_REPRO:-} ]]; then  # design 148
+if [[ -n ${D147_SKIP_REPRO:-} ]]; then  # design 149 stage B: fresh sessions, no reused design-140 outputs
+    mkdir -p repro && echo "ALONE AUDIT not needed (fresh sessions, no reused design-140 outputs)" > repro/compare.txt
+elif [[ -n ${D147_REPRO:-} ]]; then  # design 148
     grep -q "^ALONE AUDIT within tolerance\|^ALONE AUDIT identical" "$D147_REPRO" || fail "reused reproduction check did not pass"
     mkdir -p repro && cp "$D147_REPRO" repro/compare.txt
 elif ! grep -q "^ALONE AUDIT within tolerance\|^ALONE AUDIT identical" repro/compare.txt 2> /dev/null; then
@@ -122,7 +128,7 @@ done
 cd "$root" || exit 1
 log "stage 1 W calibration done (12 clean walks + 12 per condition)"
 # ---- stage 2: rule E' ----
-(nohup bash "$root/scripts/d142_physx_retry2.sh" "$D" 140000 >> physx_retry.out 2>&1 < /dev/null &)
+(nohup bash "$root/scripts/d142_physx_retry2.sh" "$D" "$OFF" >> physx_retry.out 2>&1 < /dev/null &)
 for X in $CONDS; do
     [[ -s $D/c_$X/e_done.txt ]] || (bash "$D/c_$X/scripts/d141_cond_e.sh" "$X" >> "$D/c_$X/e.log" 2>&1; echo "$(date -Iseconds) $X rule-E' exit $?" >> conds.log) &
 done
@@ -169,18 +175,18 @@ for X in $CONDS; do
     dk python scripts/d147_sb.py guards "$X" > guard_cells_et.txt || fail "c_$X guards"
     while read -r cell cap; do
         docker run --rm --user "$(id -u):$(id -g)" -e "D127_RP=0.721348" -e D96_CONDS=$C -e "D127_UNITS=0 1" -v "$PWD:/run" -w /run/scripts simdist:latest \
-            python d127_guard.py /run "$cell-d128_g_ens" 140000 /run "$cell-d95_k028_ens" /run "$cell-d122_t030_ens" "$cap" >> guard_et.txt 2>&1 || fail "c_$X guard $cell"
+            python d127_guard.py /run "$cell-d128_g_ens" "$OFF" /run "$cell-d95_k028_ens" /run "$cell-d122_t030_ens" "$cap" >> guard_et.txt 2>&1 || fail "c_$X guard $cell"
     done < guard_cells_et.txt
-    python3 scripts/d140_check.py evals "$X" 140000 > check_evals_et.txt || fail "c_$X evaluation check: $(tail -3 check_evals_et.txt)"
+    python3 scripts/d140_check.py evals "$X" "$OFF" > check_evals_et.txt || fail "c_$X evaluation check: $(tail -3 check_evals_et.txt)"
     dk python scripts/d147_sb.py cells "$X" > sb.txt 2>&1 || fail "c_$X cells: $(tail -3 sb.txt)"
 done
 cd "$root" || exit 1
 log "stage 4 ET done ($(cat "$D"/c_*/evals_et.txt | grep -c .) ET evaluation lines)"
 # ---- stage 5: alone-rerun audit of this design's own two-per-GPU outputs ----
 A=$root/alone_audit; mkdir -p "$A"
-python3 - "$D" "$CONDS" > "$A/sample.txt" <<'EOF' || fail "audit sampling"
+python3 - "$D" "$CONDS" "${D147_REF:-$td/d140}" > "$A/sample.txt" <<'EOF' || fail "audit sampling"
 import os, random, sys
-D, conds = sys.argv[1], sys.argv[2].split()
+D, conds, ref = sys.argv[1], sys.argv[2].split(), sys.argv[3]
 logs, evs = [], []
 for c in conds:
     r = f"{D}/c_{c}"
@@ -193,7 +199,7 @@ for c in conds:
         for l in open(f"{r}/{f}") if os.path.exists(f"{r}/{f}") else []:
             w = l.split()
             e = "eval/%s/%s/%s_%s_s%s" % (w[5], w[7], w[2], w[4], w[8])
-            if os.path.isfile(f"{r}/{e}/planner_eval.json") and not os.path.exists(f"/mnt/newssd/cjkim/td/d140/c_{c}/{e}"):
+            if os.path.isfile(f"{r}/{e}/planner_eval.json") and not os.path.exists(f"{ref}/c_{c}/{e}"):
                 evs.append((c, l.strip()))
 logs, evs = sorted(set(logs)), sorted(set(evs))
 rng = random.Random(147)

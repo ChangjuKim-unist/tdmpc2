@@ -33,7 +33,7 @@ import d140_lib as L  # noqa: E402
 
 FAMS = (("none", "고장 없음"), ("pcap", "상한"), ("leg", "다리 K_p 0"), ("pall", "ALL K_p"))
 RANK = {"right": 2, "fallback": 1, "missed": 0, "wrong": 0}
-OFF = "140000"
+OFF = os.environ.get("D147_OFF", "") or "140000"  # design 149 stage B: 149000
 
 
 def policy_of(route, frozen_route, frozen_policy):
