@@ -48,15 +48,19 @@ loop_start() {  # 8>&-: the loop must not hold driver_b.lock
     (nohup bash "$root/scripts/d142_physx_retry2.sh" "$D" "$D140_OFF" 8>&- >> physx_retry.out 2>&1 < /dev/null & echo $! > retry1.pid); }
 PAT='fail to launch|Cuda context manager error'
 nui_of() { local x; x=$(python3 scripts/d140_lib.py cond "$1" | awk '{print $5}'); [[ $x == - ]] && x=; echo "$x"; }
+running() {  # job line, condition dir: true if a scheduler of this job line already runs there (e.g. one the retry loop resubmitted)
+    local p; for p in $(pgrep -f "d54_slot_t.sh $1\$"); do [[ $(readlink "/proc/$p/cwd" 2> /dev/null) == "$2" ]] && return 0; done; return 1; }
 solo_rerun() {  # condition: its unfinished log jobs (logs_phase1/2.txt) and evaluations (evals_*.txt), alone, PhysX outputs renamed first
     local c=$1 r=$D/c_$1 nui line n s e t
+    local -A seen=()  # a job line listed twice (evals_fixed.txt and evals_method.txt) is started once
     nui=$(nui_of "$c")
     for f in "$r"/logs_phase1.txt "$r"/logs_phase2.txt; do
         [[ -f $f ]] || continue
         while read -r line; do
-            [[ -n $line ]] || continue
+            [[ -n $line && -z ${seen[$line]:-} ]] || continue; seen[$line]=1
             set -- $line; n=$2
             [[ -s $r/logs/$n/finished.txt ]] && continue
+            running "$line" "$r" && { echo "$(date -Iseconds) $c: already rerunning: $line" >> physx_retry.txt; continue; }
             for s in "$r/logs/$n"/s0[0-9]; do
                 if [[ -d $s ]] && grep -qsE "$PAT" "$s/run.log"; then t=$(date +%s); mv "$s" "$s.physxTS$t" && echo "$(date -Iseconds) renamed ${s#$D/} -> $(basename "$s").physxTS$t (PhysX GPU error)" >> physx_retry.txt; fi
             done
@@ -67,10 +71,11 @@ solo_rerun() {  # condition: its unfinished log jobs (logs_phase1/2.txt) and eva
     for f in "$r"/evals_*.txt; do
         [[ -f $f ]] || continue
         while read -r line; do
-            [[ -n $line ]] || continue
+            [[ -n $line && -z ${seen[$line]:-} ]] || continue; seen[$line]=1
             set -- $line
             [[ $(basename "$1") == d140_ev_job.sh ]] || continue
             e=$r/eval/$6/$8/$3_$5_s$9
+            running "$line" "$r" && { echo "$(date -Iseconds) $c: already rerunning: $line" >> physx_retry.txt; continue; }
             if [[ -d $e ]] && grep -qsE "$PAT" "$e"/run*.log; then t=$(date +%s); mv "$e" "$e.physxTS$t" && echo "$(date -Iseconds) renamed ${e#$D/} -> $(basename "$e").physxTS$t (PhysX GPU error)" >> physx_retry.txt; fi
             [[ -s $e/finished.txt && -s $e/planner_eval.json ]] && continue  # after the PhysX test: a finished run may carry the error
             echo "$(date -Iseconds) solo rerun in $c: $line" >> physx_retry.txt
