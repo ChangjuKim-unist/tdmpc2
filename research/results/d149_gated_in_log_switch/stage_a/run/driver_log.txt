@@ -1,0 +1,5 @@
+2027-01-01T22:40:39+09:00 d149 stage A starting (repo 9672ecf140c91a9327110cc45b4b473723e9bb0e, conditions 0 n h1 h2 d1 d2, two jobs per GPU)
+2027-01-01T22:41:07+09:00 W logs done: 0 1+0; n 1+0; h1 1+0; h2 2+0; d1 1+0; d2 1+0; 
+2027-01-01T22:42:43+09:00 G done: 0 G 0: switched 1, W class ALL 1, E+W 0, policy differs from E 0; evaluation lines 0; n G n: switched 1, W class ALL 1, E+W 0, policy differs from E 0; evaluation lines 0; h1 G h1: switched 1, W class ALL 1, E+W 0, policy differs from E 0; evaluation lines 0; h2 G h2: switched 2, W class ALL 2, E+W 0, policy differs from E 0; evaluation lines 0; d1 G d1: switched 1, W class ALL 1, E+W 0, policy differs from E 0; evaluation lines 0; d2 G d2: switched 1, W class ALL 1, E+W 0, policy differs from E 0; evaluation lines 0; 
+2027-01-01T22:46:08+09:00 alone audit: ALONE AUDIT within tolerance (tolerance 1.0): 4 identical, 0 within tolerance, 0 outside, of 4
+2027-01-01T22:46:13+09:00 stage A finished: VERDICT A1 met · A2 met · A3 met -> PASS

@@ -1,0 +1,2 @@
+2027-01-01T22:35:39+09:00 d149 stage A starting (repo 9672ecf140c91a9327110cc45b4b473723e9bb0e, conditions 0 n h1 h2 d1 d2, two jobs per GPU)
+2027-01-01T22:39:25+09:00 FAILED: W stage: 0 (c_0 W offset logs) n (c_n W offset logs) h1 (c_h1 W offset logs) h2 (c_h2 W offset logs) d1 (c_d1 W offset logs) d2 (c_d2 W offset logs)

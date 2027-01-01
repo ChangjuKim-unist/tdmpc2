@@ -1,0 +1,2 @@
+logs_w1 1 scripts/d107_log_job.sh pall35_n_149361 1.0 149361 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.35
+logs_w1 1 scripts/d107_log_job.sh pall50_n_149511 1.0 149511 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.50
