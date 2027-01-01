@@ -75,7 +75,7 @@ stage_with_retry() {  # ident|test: d140_cond.sh for the conditions without STAG
     for round in 1 2 3; do
         for c in $CONDS; do
             [[ -s $D/c_$c/${st}_done.txt ]] && continue
-            (bash "$D/c_$c/scripts/d140_cond.sh" "$c" "$st" >> "$D/c_$c/$st.log" 2>&1; x=$?; echo "$(date -Iseconds) $c $st exit $x (round $round)" >> conds.log) &
+            (bash "$D/c_$c/scripts/d140_cond.sh" "$c" "$st" 8>&- >> "$D/c_$c/$st.log" 2>&1; x=$?; echo "$(date -Iseconds) $c $st exit $x (round $round)" >> conds.log) &
         done
         wait
         bad=""; for c in $CONDS; do [[ -s $D/c_$c/${st}_done.txt ]] || bad="$bad $c"; done
@@ -108,7 +108,7 @@ EOF
 # ---- part 1: frozen method (design-141 form) ----
 if [[ ! -s part1_done.txt ]]; then
     if [[ -s retry1.pid ]] && kill -0 "$(cat retry1.pid)" 2> /dev/null; then kill "$(cat retry1.pid)"; fi  # a loop left by an earlier start
-    (nohup bash "$root/scripts/d142_physx_retry2.sh" "$D" "$D140_OFF" >> physx_retry.out 2>&1 < /dev/null & echo $! > retry1.pid)
+    (nohup bash "$root/scripts/d142_physx_retry2.sh" "$D" "$D140_OFF" 8>&- >> physx_retry.out 2>&1 < /dev/null & echo $! > retry1.pid)  # 8>&-: the loop must not hold driver_b.lock
     for c in $CONDS; do
         r=$D/c_$c; mkdir -p "$r"
         [[ -d $r/scripts ]] || cp -r scripts "$r/"
@@ -145,13 +145,13 @@ for c in $CONDS; do
 done
 if [[ ! -s $root/ready.txt ]]; then
     D147_DIR=$D D147_CONDS="$CONDS" D147_W0=347000 D147_SEED_BASE=$D140_SEED_BASE D147_OFF=$D140_OFF D147_ARMS=oracle D147_SKIP_REPRO=1 D147_REF=$td/d140 \
-        bash scripts/d147_run.sh >> driver_147.log 2>&1 || fail "rule E' / TW / ET (d147_run.sh): $(tail -1 driver_147.log)"
+        bash scripts/d147_run.sh 8>&- >> driver_147.log 2>&1 || fail "rule E' / TW / ET (d147_run.sh): $(tail -1 driver_147.log)"
 fi
 log "rule E', TW, ET done: $(grep -E '^.{25} (stage [2-5]|ready)' driver_147.log | cut -c27-140 | tr '\n' '|')"
 # ---- part 3: G ----
 if [[ ! -s finished_b.txt ]]; then
     D149_A=$D D149_CONDS="$CONDS" D149_SEED_BASE=$D140_SEED_BASE D149_OFF=$D140_OFF D149_W0=347000 D149_WNB=346600 D149_REF=/nonexistent \
-        D149_TAG=_g D149_MODE=stageb D149_TW_FILE=$root/d146_tw.txt bash scripts/d149_stage_a.sh >> driver_g.log 2>&1 || fail "G (d149_stage_a.sh): $(tail -1 driver_g.log)"
+        D149_TAG=_g D149_MODE=stageb D149_TW_FILE=$root/d146_tw.txt bash scripts/d149_stage_a.sh 8>&- >> driver_g.log 2>&1 || fail "G (d149_stage_a.sh): $(tail -1 driver_g.log)"
 fi
 cp report_b.txt report.txt
 grep '^VERDICT' report_b.txt > verdict.txt
