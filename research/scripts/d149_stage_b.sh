@@ -13,13 +13,19 @@
 #     own outputs, tolerance 1.0), seed base / offset / fixed arms / audit reference passed as options, no reproduction check.
 #   3 G: d149_stage_a.sh with D149_A=td/d149 and the stage-B options (W calibration bases of design 147, offset 149000, audit folder
 #     alone_audit_g, report mode stageb -> report_b.txt; D149_TW=1 only if design 146 passed, from D149_TW of this driver).
-# Jobs run two per GPU (D54_PER_GPU=2) with the PhysX safeguards. Usage (in td/d149/run): D149_TW=0|1 bash scripts/d149_stage_b.sh
+# Jobs run two per GPU (D54_PER_GPU=2) with the PhysX safeguards. The ET arm (TW's W logs) is always walked on the same sessions; the
+# design-146 verdict only decides whether the report applies B4: D149_TW=0|1 at launch, or later in RUN/d146_tw.txt (one character,
+# 0 or 1; the report waits for it, main-session decision 2027-01-01 to launch stage B before the design-146 verdict).
+# Usage (in td/d149/run): [D149_TW=0|1] bash scripts/d149_stage_b.sh
 set -uo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd); cd "$root"
 exec 8>driver_b.lock; flock -n 8 || { echo "stage-B driver already running"; exit 1; }
 td=/mnt/newssd/cjkim/td; D=$td/d149
 [[ $root == "$D/run" ]] || { echo "run in $D/run (range students are found under td/d149/run)"; exit 1; }
-[[ ${D149_TW:-} == 0 || ${D149_TW:-} == 1 ]] || { echo "set D149_TW=0 or 1 (design 146 verdict)"; exit 1; }
+if [[ -n ${D149_TW:-} ]]; then
+    [[ $D149_TW == 0 || $D149_TW == 1 ]] || { echo "D149_TW must be 0 or 1 (design 146 verdict)"; exit 1; }
+    [[ -s d146_tw.txt ]] || echo "$D149_TW" > d146_tw.txt
+fi
 [[ -s $D/a/run/finished_a.txt ]] && grep -q "^VERDICT .* -> PASS" "$D/a/run/report_a.txt" || { echo "stage A has not passed"; exit 1; }
 CONDS="t1 t2 t3 t4 h3"
 export D54_LOCKDIR=$td/d107/run D54_PER_GPU=2
@@ -28,7 +34,7 @@ S="71 72 73 74 75 76"
 log() { echo "$(date -Iseconds) $*"; }
 fail() { echo "$(date -Iseconds) FAILED: $*"; exit 1; }
 slot() { printf '%s\n' "$@" | xargs -P 4 -L 1 bash scripts/d54_slot_t.sh; }
-log "d149 stage B starting (repo $(cat repo_commit.txt), conditions $CONDS, seed base $D140_SEED_BASE, offset $D140_OFF, D149_TW=$D149_TW)"
+log "d149 stage B starting (repo $(cat repo_commit.txt), conditions $CONDS, seed base $D140_SEED_BASE, offset $D140_OFF, design-146 flag $(cat d146_tw.txt 2> /dev/null || echo pending))"
 # ---- part 0: checks ----
 docker image inspect simdist:latest --format '{{.Id}}' > image-id.txt
 cmp -s image-id.txt "$td/d140/run/image-id.txt" || fail "simdist image differs from design 140"
@@ -104,7 +110,7 @@ log "rule E', TW, ET done: $(grep -E '^.{25} (stage [2-5]|ready)' driver_147.log
 # ---- part 3: G ----
 if [[ ! -s finished_b.txt ]]; then
     D149_A=$D D149_CONDS="$CONDS" D149_SEED_BASE=$D140_SEED_BASE D149_OFF=$D140_OFF D149_W0=347000 D149_WNB=346600 D149_REF=/nonexistent \
-        D149_TAG=_g D149_MODE=stageb D149_TW=$D149_TW bash scripts/d149_stage_a.sh >> driver_g.log 2>&1 || fail "G (d149_stage_a.sh): $(tail -1 driver_g.log)"
+        D149_TAG=_g D149_MODE=stageb D149_TW_FILE=$root/d146_tw.txt bash scripts/d149_stage_a.sh >> driver_g.log 2>&1 || fail "G (d149_stage_a.sh): $(tail -1 driver_g.log)"
 fi
 cp report_b.txt report.txt
 grep '^VERDICT' report_b.txt > verdict.txt

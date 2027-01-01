@@ -11,7 +11,8 @@
 # Stage B options (unset = stage A): D149_SEED_BASE (exported as D140_SEED_BASE, also into the containers), D149_OFF (evaluation offset,
 # default 140000), D149_W0 / D149_WNB (W calibration bases, default 348000 / 348100), D149_REF (design folder whose evaluations count as
 # not new in the audit sample, default td/d148), D149_TAG (suffix of the audit folder, lock, physx and finished files), D149_MODE (report
-# mode of d149_gs.py, default stagea; stageb writes report_b.txt), D149_TW (passed to the report).
+# mode of d149_gs.py, default stagea; stageb writes report_b.txt), D149_TW (passed to the report), D149_TW_FILE (the report waits until
+# this file holds 0 or 1 and uses it as D149_TW).
 set -uo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd); cd "$root"
 TAG=${D149_TAG:-}; MODE=${D149_MODE:-stagea}
@@ -181,6 +182,11 @@ log "alone audit: $(tail -1 "$A/compare.txt")"
     echo "PHYSX renamed outputs $(grep -c -- '->' physx_retry.txt 2> /dev/null || echo 0), solo retries $(grep -c 'solo retry' physx_retry.txt 2> /dev/null || echo 0)"
 } > "physx$TAG.txt"
 rep=report_${MODE#stage}.txt
+if [[ -n ${D149_TW_FILE:-} ]]; then  # stage B: wait for the design-146 flag (0 or 1) before the report
+    [[ $(cat "$D149_TW_FILE" 2> /dev/null) == [01] ]] || log "report waits for the design-146 flag in $D149_TW_FILE"
+    until [[ $(cat "$D149_TW_FILE" 2> /dev/null) == [01] ]]; do sleep 300; done
+    D149_TW=$(cat "$D149_TW_FILE")
+fi
 docker run --rm -e "D149_CONDS=$CONDS" -e "D149_TW=${D149_TW:-}" -v "$D:/r" -w /r/run simdist:latest python scripts/d149_gs.py "$MODE" /r > "$rep" 2>&1 || fail "$MODE report: $(tail -3 "$rep")"
 date -Iseconds > "finished_${MODE#stage}.txt"
 log "$MODE finished: $(grep '^VERDICT' "$rep")"
