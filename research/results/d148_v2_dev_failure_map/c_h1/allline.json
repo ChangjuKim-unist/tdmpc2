@@ -1,0 +1,126 @@
+{
+ "none": {
+  "fires": false,
+  "block": null,
+  "leg_block": null,
+  "tw_k": null,
+  "tw_wcls": null,
+  "r_falls_logs_1_to_k": null
+ },
+ "pcap30": {
+  "fires": false,
+  "block": null,
+  "leg_block": null,
+  "tw_k": 1,
+  "tw_wcls": "ALL",
+  "r_falls_logs_1_to_k": [
+   0,
+   0
+  ]
+ },
+ "pcap33": {
+  "fires": false,
+  "block": null,
+  "leg_block": null,
+  "tw_k": 3,
+  "tw_wcls": "ALL",
+  "r_falls_logs_1_to_k": [
+   3,
+   648
+  ]
+ },
+ "pcap36": {
+  "fires": false,
+  "block": null,
+  "leg_block": null,
+  "tw_k": null,
+  "tw_wcls": null,
+  "r_falls_logs_1_to_k": null
+ },
+ "pcap43": {
+  "fires": false,
+  "block": null,
+  "leg_block": null,
+  "tw_k": null,
+  "tw_wcls": null,
+  "r_falls_logs_1_to_k": null
+ },
+ "legFR0": {
+  "fires": false,
+  "block": null,
+  "leg_block": 2,
+  "tw_k": null,
+  "tw_wcls": null,
+  "r_falls_logs_1_to_k": null
+ },
+ "legFL0": {
+  "fires": false,
+  "block": null,
+  "leg_block": 1,
+  "tw_k": null,
+  "tw_wcls": null,
+  "r_falls_logs_1_to_k": null
+ },
+ "legRR0": {
+  "fires": true,
+  "block": 8,
+  "leg_block": 1,
+  "tw_k": null,
+  "tw_wcls": null,
+  "r_falls_logs_1_to_k": null,
+  "log": 1,
+  "slot": "s03",
+  "tick": 279,
+  "falls_before": 1,
+  "settling_before": 0,
+  "walk_s_before": 4.6,
+  "first": false,
+  "within_kmax": true
+ },
+ "legRL0": {
+  "fires": false,
+  "block": null,
+  "leg_block": 1,
+  "tw_k": null,
+  "tw_wcls": null,
+  "r_falls_logs_1_to_k": null
+ },
+ "pall35": {
+  "fires": true,
+  "block": 1,
+  "leg_block": null,
+  "tw_k": 1,
+  "tw_wcls": "ALL",
+  "r_falls_logs_1_to_k": [
+   0,
+   64
+  ],
+  "log": 1,
+  "slot": "s03",
+  "tick": 654,
+  "falls_before": 0,
+  "settling_before": 32,
+  "walk_s_before": 1.04,
+  "first": true,
+  "within_kmax": true
+ },
+ "pall50": {
+  "fires": false,
+  "block": null,
+  "leg_block": null,
+  "tw_k": 1,
+  "tw_wcls": "ALL",
+  "r_falls_logs_1_to_k": [
+   7,
+   139
+  ]
+ },
+ "pall75": {
+  "fires": false,
+  "block": null,
+  "leg_block": null,
+  "tw_k": null,
+  "tw_wcls": null,
+  "r_falls_logs_1_to_k": null
+ }
+}

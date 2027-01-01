@@ -1,0 +1,9 @@
+IDENTICAL log /d/c_d1/logs_w/pall35o36_n_151463 (11 files)
+IDENTICAL log /d/c_h1/logs_w/pcap36_n_146263 (11 files)
+IDENTICAL log /d/c_h2/logs_w/pall35_n_149364 (11 files)
+IDENTICAL log /d/c_h2/logs_w/pall35o36_n_149462 (11 files)
+IDENTICAL eval /d/c_h1/eval/0.30/1/pcap30-d135_all_ens_n_s140000 (12 rows)
+IDENTICAL eval /d/c_n/eval/0.30/0/pcap30-d135_all_ens_n_s140000 (12 rows)
+IDENTICAL eval /d/c_n/eval/0.30/1/pcap30-d135_all_ens_n_s140000 (12 rows)
+IDENTICAL eval /d/c_h1/eval/0.30/0/pcap30-d135_all_ens_n_s140000 (12 rows)
+ALONE AUDIT within tolerance (tolerance 1.0): 8 identical, 0 within tolerance, 0 outside, of 8

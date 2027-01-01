@@ -1,0 +1,122 @@
+{
+ "none": {
+  "k": null,
+  "leg": null,
+  "leg_log": null,
+  "votes": [
+   "none",
+   "none",
+   "none"
+  ]
+ },
+ "pcap30": {
+  "k": null,
+  "leg": null,
+  "leg_log": null,
+  "votes": [
+   "cap",
+   "cap",
+   "cap"
+  ]
+ },
+ "pcap33": {
+  "k": null,
+  "leg": null,
+  "leg_log": null,
+  "votes": [
+   "cap",
+   "cap",
+   "cap"
+  ]
+ },
+ "pcap36": {
+  "k": null,
+  "leg": null,
+  "leg_log": null,
+  "votes": [
+   "cap",
+   "cap",
+   "cap"
+  ]
+ },
+ "pcap43": {
+  "k": null,
+  "leg": null,
+  "leg_log": null,
+  "votes": [
+   "cap",
+   "cap",
+   "none"
+  ]
+ },
+ "legFR0": {
+  "k": null,
+  "leg": "FR",
+  "leg_log": 1,
+  "votes": [
+   "FR",
+   "FR",
+   "FR"
+  ]
+ },
+ "legFL0": {
+  "k": null,
+  "leg": "FL",
+  "leg_log": 1,
+  "votes": [
+   "ALL",
+   "ALL",
+   "ALL"
+  ]
+ },
+ "legRR0": {
+  "k": null,
+  "leg": "RR",
+  "leg_log": 1,
+  "votes": [
+   "ALL",
+   "ALL",
+   "ALL"
+  ]
+ },
+ "legRL0": {
+  "k": null,
+  "leg": "RL",
+  "leg_log": 1,
+  "votes": [
+   "RL",
+   "ALL",
+   "RL"
+  ]
+ },
+ "pall35": {
+  "k": 1,
+  "leg": null,
+  "leg_log": null,
+  "votes": [
+   "ALL",
+   "ALL",
+   "ALL"
+  ]
+ },
+ "pall50": {
+  "k": 1,
+  "leg": null,
+  "leg_log": null,
+  "votes": [
+   "ALL",
+   "ALL",
+   "ALL"
+  ]
+ },
+ "pall75": {
+  "k": 1,
+  "leg": null,
+  "leg_log": null,
+  "votes": [
+   "ALL",
+   "ALL",
+   "ALL"
+  ]
+ }
+}

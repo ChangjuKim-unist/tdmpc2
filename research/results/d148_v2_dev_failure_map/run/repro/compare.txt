@@ -1,0 +1,13 @@
+IDENTICAL log /d/c_t3/logs/legFR00_n_158764 (11 files)
+IDENTICAL log /d/c_t3/logs/pcap33_n_158362 (11 files)
+IDENTICAL log /d/c_d2/logs/none100_n_152015 (11 files)
+IDENTICAL log /d/c_h3/logs/pcap36_n_162714 (11 files)
+IDENTICAL eval /d/c_n/eval/1.00/0/legFR0-d96_broad_ens_n_s140000 (12 rows)
+IDENTICAL eval /d/c_t2/eval/1.00/0/pall75-d135_all_ens_n_s140000 (12 rows)
+IDENTICAL eval /d/c_n/eval/1.00/1/legRR0-d96_broad_ens_n_s140000 (12 rows)
+IDENTICAL eval /d/c_d2/eval/0.30/1/pcap30-d96_broad_ens_n_s140000 (12 rows)
+IDENTICAL eval /d/c_t2/eval/0.30/1/pcap30-d96_broad_ens_n_s140000 (12 rows)
+IDENTICAL eval /d/c_t4/eval/1.00/0/none-d119_k099_ens_n_s140000 (12 rows)
+IDENTICAL eval /d/c_h2/eval/1.00/1/pall50-d119_k099_ens_n_s140000 (12 rows)
+IDENTICAL eval /d/c_h3/eval/0.33/0/pcap33-d95_t_ens3_n_s140000 (12 rows)
+ALONE AUDIT within tolerance (tolerance 1.0): 12 identical, 0 within tolerance, 0 outside, of 12

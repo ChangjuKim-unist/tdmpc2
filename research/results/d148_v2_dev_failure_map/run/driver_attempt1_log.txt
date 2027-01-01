@@ -1,0 +1,8 @@
+2027-01-01T17:23:50+09:00 d148 starting (repo 43f3c5ea50504f13cbc9aaa2ae170da40fa04402, conditions 0 n h1 h2 d1 d2; the pipeline lines below are d147_run.sh's)
+2027-01-01T17:23:50+09:00 d147 starting (repo 43f3c5ea50504f13cbc9aaa2ae170da40fa04402, conditions 0 n h1 h2 d1 d2, two jobs per GPU)
+2027-01-01T17:23:51+09:00 stage 0 reproduction check: ALONE AUDIT within tolerance (tolerance 1.0): 12 identical, 0 within tolerance, 0 outside, of 12
+2027-01-01T19:09:12+09:00 stage 1 W calibration done (12 clean walks + 12 per condition)
+2027-01-01T19:09:27+09:00 stage 2 rule E' done
+2027-01-01T21:06:25+09:00 stage 3 TW done: 0 CHECK ok: 33 W logs (registered set, fin; n CHECK ok: 33 W logs (registered set, fin; h1 CHECK ok: 42 W logs (registered set, fin; h2 CHECK ok: 33 W logs (registered set, fin; d1 CHECK ok: 43 W logs (registered set, fin; d2 CHECK ok: 33 W logs (registered set, fin; 
+2027-01-01T21:06:45+09:00 FAILED: c_n ET evaluation pcap30-d135_all_ens unit 0
+2027-01-01T21:06:45+09:00 FAILED: pipeline (d147_run.sh)

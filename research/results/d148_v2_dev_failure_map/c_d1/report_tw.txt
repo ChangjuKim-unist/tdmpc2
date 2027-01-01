@@ -1,0 +1,17 @@
+CHECK ok: 43 W logs (registered set, finished, truth, re-stand, no PhysX error, scored)
+
+## 조건 d1 (friction=0.80,add_mass=1.5,delay=0) · 세션별 (F = 얼린 방법, R만 걷기; TW = 두 걷기 정책)
+|칸|R 로그 1-3 단일 종류|다리 판정 로그|전환 k|W 종류|F 경로 · 결과|TW 경로 · 결과|F c|TW c|F 식별 걷기 낙상|TW 식별 걷기 낙상|F 정지 구간 낙상|TW 정지 구간 낙상|
+|---|---|---:|---:|---|---|---|---:|---:|---:|---:|---:|---:|
+|none|none none none|–|–|–|none · right|none · right|0.68|0.68|0|0|0|0|
+|pcap30|cap ALL cap|–|2|ALL|guard · fallback|guard · fallback|0.10|0.18|10|7|2300|1583|
+|pcap33|cap cap cap|–|–|–|cap · right|cap · right|0.34|0.34|3|3|207|207|
+|pcap36|cap cap cap|–|–|–|cap · right|cap · right|0.34|0.34|0|0|257|257|
+|pcap43|cap cap cap|–|–|–|cap · right|cap · right|0.37|0.37|0|0|34|34|
+|legFR0|FR FR FR|1|–|–|leg:FR · right|leg:FR · right|–|–|0|0|0|0|
+|legFL0|ALL FL FL|1|–|–|leg:FL · right|leg:FL · right|–|–|0|0|0|0|
+|legRR0|RR ALL ALL|1|–|–|leg:RR · right|leg:RR · right|–|–|0|0|0|0|
+|legRL0|ALL ALL ALL|1|–|–|leg:RL · right|leg:RL · right|–|–|0|0|0|0|
+|pall35|ALL ALL ALL|–|1|ALL|allens · right|allens · right|0.36|0.40|91|34|4153|4031|
+|pall50|ALL ALL ALL|–|1|ALL|allens · right|allens · right|0.36|0.48|110|10|1092|101|
+|pall75|ALL ALL ALL|–|1|ALL|allens · right|allens · right|0.38|0.37|1|0|16|16|

@@ -1,0 +1,1 @@
+ALL line d1: fires in 1 of 12 sessions, first and within logs 1-3 in 1

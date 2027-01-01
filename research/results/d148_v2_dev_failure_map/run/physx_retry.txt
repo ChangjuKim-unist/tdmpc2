@@ -1,0 +1,9 @@
+2027-01-01T21:06:45+09:00 /mnt/newssd/cjkim/td/d148/c_n: solo retry scripts/d140_ev_job.sh s pcap30-d135_all_ens d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4 n 0.30 - 0 140000
+2027-01-01T21:06:45+09:00 /mnt/newssd/cjkim/td/d148/c_n: solo retry scripts/d140_ev_job.sh s pcap30-d135_all_ens d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4 n 0.30 - 1 140000
+2027-01-01T21:37:15+09:00 /mnt/newssd/cjkim/td/d148/c_n: renamed eval/0.30/0/pcap30-d135_all_ens_n_s140000 -> pcap30-d135_all_ens_n_s140000.physxTS1798807035 (PhysX GPU error)
+2027-01-01T21:37:15+09:00 /mnt/newssd/cjkim/td/d148/c_n: solo retry scripts/d140_ev_job.sh s pcap30-d135_all_ens d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4 n 0.30 - 0 140000
+2027-01-01T21:41:54+09:00 renamed c_h1/eval/0.30/0/pcap30-d135_all_ens_n_s140000 -> pcap30-d135_all_ens_n_s140000.physx1798807314 (PhysX GPU error)
+2027-01-01T21:41:54+09:00 resubmitted in h1: scripts/d140_ev_job.sh s pcap30-d135_all_ens d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4 n 0.30 - 0 140000
+2027-01-01T22:05:48+09:00 /mnt/newssd/cjkim/td/d148/c_h1: renamed eval/0.30/1/pcap30-d135_all_ens_n_s140000 -> pcap30-d135_all_ens_n_s140000.physxTS1798808748 (PhysX GPU error)
+2027-01-01T22:05:48+09:00 /mnt/newssd/cjkim/td/d148/c_h1: solo retry scripts/d140_ev_job.sh s pcap30-d135_all_ens d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4 n 0.30 - 1 140000
+2027-01-01T22:20:01+09:00 physx retry loop ends

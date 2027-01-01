@@ -1,0 +1,115 @@
+{
+ "none": {
+  "fires": false,
+  "block": null,
+  "leg_block": null,
+  "tw_k": null,
+  "tw_wcls": null,
+  "r_falls_logs_1_to_k": null
+ },
+ "pcap30": {
+  "fires": false,
+  "block": null,
+  "leg_block": null,
+  "tw_k": null,
+  "tw_wcls": null,
+  "r_falls_logs_1_to_k": null
+ },
+ "pcap33": {
+  "fires": false,
+  "block": null,
+  "leg_block": null,
+  "tw_k": null,
+  "tw_wcls": null,
+  "r_falls_logs_1_to_k": null
+ },
+ "pcap36": {
+  "fires": false,
+  "block": null,
+  "leg_block": null,
+  "tw_k": null,
+  "tw_wcls": null,
+  "r_falls_logs_1_to_k": null
+ },
+ "pcap43": {
+  "fires": false,
+  "block": null,
+  "leg_block": null,
+  "tw_k": null,
+  "tw_wcls": null,
+  "r_falls_logs_1_to_k": null
+ },
+ "legFR0": {
+  "fires": false,
+  "block": null,
+  "leg_block": 3,
+  "tw_k": null,
+  "tw_wcls": null,
+  "r_falls_logs_1_to_k": null
+ },
+ "legFL0": {
+  "fires": false,
+  "block": null,
+  "leg_block": 1,
+  "tw_k": null,
+  "tw_wcls": null,
+  "r_falls_logs_1_to_k": null
+ },
+ "legRR0": {
+  "fires": false,
+  "block": null,
+  "leg_block": 1,
+  "tw_k": null,
+  "tw_wcls": null,
+  "r_falls_logs_1_to_k": null
+ },
+ "legRL0": {
+  "fires": false,
+  "block": null,
+  "leg_block": 1,
+  "tw_k": null,
+  "tw_wcls": null,
+  "r_falls_logs_1_to_k": null
+ },
+ "pall35": {
+  "fires": true,
+  "block": 2,
+  "leg_block": null,
+  "tw_k": 1,
+  "tw_wcls": "ALL",
+  "r_falls_logs_1_to_k": [
+   15,
+   143
+  ],
+  "log": 1,
+  "slot": "s03",
+  "tick": 285,
+  "falls_before": 1,
+  "settling_before": 8,
+  "walk_s_before": 1.6,
+  "first": true,
+  "within_kmax": true
+ },
+ "pall50": {
+  "fires": false,
+  "block": null,
+  "leg_block": null,
+  "tw_k": 1,
+  "tw_wcls": "ALL",
+  "r_falls_logs_1_to_k": [
+   2,
+   0
+  ]
+ },
+ "pall75": {
+  "fires": false,
+  "block": null,
+  "leg_block": null,
+  "tw_k": 1,
+  "tw_wcls": "ALL",
+  "r_falls_logs_1_to_k": [
+   0,
+   0
+  ]
+ }
+}
