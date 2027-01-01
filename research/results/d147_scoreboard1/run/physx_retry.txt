@@ -1,0 +1,2 @@
+2027-01-01T17:04:00+09:00 /mnt/newssd/cjkim/td/d147/c_t2: renamed logs_w/pall35o36_n_157461/s06 -> s06.physxTS1798790640 (PhysX GPU error)
+2027-01-01T17:04:00+09:00 /mnt/newssd/cjkim/td/d147/c_t2: solo retry scripts/d107_log_job.sh pall35o36_n_157461 0.36 157461 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.35

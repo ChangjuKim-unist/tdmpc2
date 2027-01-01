@@ -1,0 +1,5 @@
+IDENTICAL log /d/c_t3/logs_w/pall75_n_159665 (11 files)
+IDENTICAL log /d/c_t4/fcal_w/vall75_n_347523 (11 files)
+IDENTICAL log /d/c_t1/fcal_w/vall75_0_347021 (11 files)
+IDENTICAL log /d/c_t2/logs_w/pall35_n_157366 (11 files)
+ALONE AUDIT within tolerance (tolerance 1.0): 4 identical, 0 within tolerance, 0 outside, of 4

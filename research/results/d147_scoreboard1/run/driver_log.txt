@@ -1,0 +1,8 @@
+2027-01-01T14:11:46+09:00 d147 starting (repo 7b1fd8b281b0c029564c6518be771b715418c6a3, conditions t1 t2 t3 t4 h3, two jobs per GPU)
+2027-01-01T14:19:22+09:00 stage 0 reproduction check: ALONE AUDIT within tolerance (tolerance 1.0): 12 identical, 0 within tolerance, 0 outside, of 12
+2027-01-01T15:53:34+09:00 stage 1 W calibration done (12 clean walks + 12 per condition)
+2027-01-01T15:53:48+09:00 stage 2 rule E' done
+2027-01-01T17:06:41+09:00 stage 3 TW done: t1 CHECK ok: 22 W logs (registered set, fin; t2 CHECK ok: 21 W logs (registered set, fin; t3 CHECK ok: 33 W logs (registered set, fin; t4 CHECK ok: 33 W logs (registered set, fin; h3 CHECK ok: 26 W logs (registered set, fin; 
+2027-01-01T17:07:54+09:00 stage 4 ET done (2 ET evaluation lines)
+2027-01-01T17:15:02+09:00 stage 5 alone audit: ALONE AUDIT within tolerance (tolerance 1.0): 4 identical, 0 within tolerance, 0 outside, of 4
+2027-01-01T17:15:03+09:00 ready for the report (after the design-146 verdict): PHYSX log slot runs with the error (W calibration and W logs): 3 of 513 PHYSX renamed outputs 1, solo retries 1, loop resubmissions 0 0 

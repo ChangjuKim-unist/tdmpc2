@@ -1,0 +1,5 @@
+log t3 logs_w 1 scripts/d107_log_job.sh pall75_n_159665 1.0 159665 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.75
+log t4 fcal_w - scripts/d107_log_job.sh vall75_n_347523 1.0 347523 n 70 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.75
+log t1 fcal_w - scripts/d107_log_job.sh vall75_0_347021 1.0 347021 0 70 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.75
+log t2 logs_w 1 scripts/d107_log_job.sh pall35_n_157366 1.0 157366 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.35
+# drawn with random.Random(147) from 207 log jobs and 0 new evaluations of this design
