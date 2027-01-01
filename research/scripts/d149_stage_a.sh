@@ -85,11 +85,11 @@ for X in $CONDS; do
         [[ -s gs_wclass.json && -s gs_w_done.txt ]] && exit 0
         dk python scripts/d149_gs.py alltrig "$X" > jobs_g1.txt 2> gs_trig.err || { echo "c_$X alltrig: $(tail -2 gs_trig.err)" > gs_fail.txt; exit 1; }
         runlines jobs_g1.txt "$NUI"
-        (($(fin jobs_g1.txt) == $(grep -c '' jobs_g1.txt))) || { echo "c_$X W first-set logs" > gs_fail.txt; exit 1; }
+        (($(fin jobs_g1.txt) == $(grep -c . jobs_g1.txt))) || { echo "c_$X W first-set logs" > gs_fail.txt; exit 1; }
         if [[ -s jobs_g1.txt ]]; then score_w1 > score_w1.txt 2>&1 || { echo "c_$X W scoring: $(cat score_w1.txt)" > gs_fail.txt; exit 1; }; fi
         dk python scripts/d149_gs.py woffs "$X" > jobs_g2.txt 2> gs_woffs.err || { echo "c_$X W class: $(tail -2 gs_woffs.err)" > gs_fail.txt; exit 1; }
         runlines jobs_g2.txt "$NUI"
-        (($(fin jobs_g2.txt) == $(grep -c '' jobs_g2.txt))) || { echo "c_$X W offset logs" > gs_fail.txt; exit 1; }
+        (($(fin jobs_g2.txt) == $(grep -c . jobs_g2.txt))) || { echo "c_$X W offset logs" > gs_fail.txt; exit 1; }
         if [[ -s jobs_g2.txt ]]; then score_w1 > score_w1.txt 2>&1 || { echo "c_$X W scoring (offsets): $(cat score_w1.txt)" > gs_fail.txt; exit 1; }; fi
         if [[ -d logs_w1 ]]; then
             dk python scripts/d129_restand_check.py 'logs_w1/*' > restand_w1.txt 2>&1
@@ -101,7 +101,7 @@ done
 wait
 bad=""; for X in $CONDS; do [[ -s $D/c_$X/gs_w_done.txt ]] || bad="$bad $X ($(cat "$D/c_$X/gs_fail.txt" 2> /dev/null))"; done
 [[ -z $bad ]] || fail "W stage:$bad"
-log "W logs done: $(for X in $CONDS; do echo -n "$X $(grep -c '' "$D/c_$X/jobs_g1.txt")+$(grep -c '' "$D/c_$X/jobs_g2.txt"); "; done)"
+log "W logs done: $(for X in $CONDS; do echo -n "$X $(grep -c . "$D/c_$X/jobs_g1.txt")+$(grep -c . "$D/c_$X/jobs_g2.txt"); "; done)"
 # ---- G plan, evaluations, cells ----
 for X in $CONDS; do
     cd "$D/c_$X" || exit 1

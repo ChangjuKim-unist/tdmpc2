@@ -97,7 +97,8 @@ def alltrig(name):
             hf, ho = tw_have(cell, first, offs)
             jobs += [job("logs_w1", n, L.cap_of(true, kp), kp, letter) for n in first[j - 1:] if n not in hf]
     Path("gs_trig.json").write_text(json.dumps(out, indent=1) + "\n")
-    print("\n".join(jobs))
+    if jobs:
+        print("\n".join(jobs))
 
 
 def woffs(name):
@@ -114,7 +115,8 @@ def woffs(name):
         if c == "ALL":
             jobs += [job("logs_w1", n, L.KNOWN, kp, letter) for n in offs if n not in ho]
     Path("gs_wclass.json").write_text(json.dumps(out, indent=1) + "\n")
-    print("\n".join(jobs))
+    if jobs:
+        print("\n".join(jobs))
 
 
 def policy_of(route, e_route, e_policy):
