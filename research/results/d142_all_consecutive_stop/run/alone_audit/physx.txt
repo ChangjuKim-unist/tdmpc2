@@ -1,0 +1,3 @@
+PHYSX log slot runs with the error: 12 of 1309
+PHYSX evaluation runs with the error: 13 of 189
+PHYSX renamed outputs 15, resubmitted jobs 6, scheduler attempt failures (any cause) 23

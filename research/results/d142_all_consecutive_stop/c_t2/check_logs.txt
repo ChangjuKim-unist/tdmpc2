@@ -1,0 +1,1 @@
+CHECK ok logs t2: 120 logs

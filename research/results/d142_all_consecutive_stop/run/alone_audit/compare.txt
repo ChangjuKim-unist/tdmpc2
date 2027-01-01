@@ -1,0 +1,14 @@
+IDENTICAL log /d/c_t4/logs/pcap30_n_230213 (9 files)
+IDENTICAL log /d/c_t3/logs/pcap36_n_228561 (11 files)
+IDENTICAL log /d/c_t1/logs/pall35o36_n_225462 (11 files)
+IDENTICAL log /d/c_t3/logs/pcap36_n_228516 (9 files)
+IDENTICAL eval /d/c_t2/eval/0.33/1/pcap33-d95_k031_ens_n_s142000 (12 rows)
+DIFFERS eval /d/c_t3/eval/1.00/0/pall50-d135_all_ens_n_s142000 (12 rows): rows; quality
+DIFFERS eval /d/c_t3/eval/1.00/1/pall75-d135_all_ens_n_s142000 (12 rows): rows; quality
+IDENTICAL eval /d/c_t2/eval/0.30/1/pcap30-d122_t030_ens_n_s142000 (12 rows)
+DIFFERS eval /d/c_h3/eval/1.00/1/pall75-d135_all_ens_n_s142000 (12 rows): rows; quality
+DIFFERS eval /d/c_h3/eval/0.36/1/pcap36-d96_t036_ens3_n_s142000 (12 rows): rows; quality
+IDENTICAL eval /d/c_t2/eval/0.33/0/pcap33-d95_t_ens3_n_s142000 (12 rows)
+IDENTICAL eval /d/c_t1/eval/0.30/1/pcap30-d95_k031_ens_n_s142000 (12 rows)
+ALONE AUDIT MISMATCH: 8 of 12 identical
+There was an error running python

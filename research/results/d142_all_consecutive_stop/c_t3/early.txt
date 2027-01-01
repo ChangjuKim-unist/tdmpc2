@@ -1,0 +1,19 @@
+## 규칙 E · 조건 t3
+|칸|다리 판정|규칙 E|멈춘 로그 k|c (얼린 c)|경로 (얼린 경로)|식별 걷기 낙상 (얼린 방법 식별 낙상은 cells.json)|
+|---|---|---|---:|---|---|---:|
+|none|–|아님|–|–|none|–|
+|pcap30|–|아님|–|–|guard|–|
+|pcap33|–|아님|–|–|cap|–|
+|pcap36|–|아님|–|–|cap|–|
+|pcap43|–|아님|–|–|cap|–|
+|legFR0|FR|아님|–|–|leg:FR|–|
+|legFL0|FL|아님|–|–|leg:FL|–|
+|legRR0|RR|아님|–|–|leg:RR|–|
+|legRL0|RL|아님|–|–|leg:RL|–|
+|pall35|–|예|4|0.36 (0.36)|allens (allens)|77|
+|pall50|–|예|4|0.36 (0.36)|allens (allens)|1|
+|pall75|–|예|4|0.37 (0.38)|allens (allens)|2|
+
+options: two consecutive ALL True, offset logs J 2
+
+RULE E applies 3 of 12; evaluation lines 6

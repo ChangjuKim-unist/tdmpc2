@@ -1,0 +1,15 @@
+2026-12-29T23:04:11+09:00 d142 starting (conditions t1 t2 t3 t4 h3, slot locks in /mnt/newssd/cjkim/td/d107/run)
+2026-12-30T05:50:38+09:00 finished ident stages
+2026-12-30T05:50:38+09:00 finished retraining (0 jobs: )
+test stage failed: t1 t2 h3
+2027-01-01T12:45:08+09:00 resume after the 12-30 outage and user stop (servers allowed again 2027-01-01 12:43)
+2027-01-01T12:45:08+09:00 d142 starting (conditions t1 t2 t3 t4 h3, slot locks in /mnt/newssd/cjkim/td/d107/run)
+2027-01-01T12:45:13+09:00 finished ident stages
+2027-01-01T12:45:13+09:00 finished retraining (0 jobs: )
+test stage failed: t2
+2027-01-01T12:52:40+09:00 d142 starting (conditions t1 t2 t3 t4 h3, slot locks in /mnt/newssd/cjkim/td/d107/run)
+2027-01-01T12:52:45+09:00 finished ident stages
+2027-01-01T12:52:45+09:00 finished retraining (0 jobs: )
+2027-01-01T12:52:56+09:00 finished test stages
+2027-01-01T12:53:10+09:00 finished rule-E stages
+2027-01-01T12:53:15+09:00 finished report: VERDICT E1 met · E2 met

@@ -1,0 +1,9 @@
+Error: No such object: a4f46c0b222f
+Error: No such object: 4b82f071ae21
+Error: No such object: c69126ca5d59
+Error response from daemon: No such container: 318229a9e735
+missing method evaluations (24 of 26)
+CHECK FAIL evals t2: 2 problems
+  PhysX GPU error in eval/0.43/1/pcap43-d119_k099_ens_n_s142000/run.1798577798.log
+  PhysX GPU error in eval/0.43/1/pcap43-d119_k099_ens_n_s142000/run.1798579304.log
+2027-01-01T12:52:56+09:00 t2: test: routes allens 2 cap 2 guard 6 none 2; CHECK ok evals t2: 38 evaluations

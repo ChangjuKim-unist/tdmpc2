@@ -1,0 +1,6 @@
+2026-12-29T23:04:16+09:00 t4: ident starting (index 9, letter n, set test, calibration new, nuisance friction=0.47,add_mass=-0.6,delay=1, eval offset 142000)
+PhysX GPU error in /mnt/newssd/cjkim/td/d142/c_t4/logs/legFR00_n_230761/s06
+PhysX GPU error in /mnt/newssd/cjkim/td/d142/c_t4/logs/legRR00_n_231061/s03
+2026-12-30T02:06:03+09:00 t4: finished calibration and first-set logs (72), fixed arms 24 of 24
+2026-12-30T03:05:39+09:00 t4: identification: 54 phase-2 lines; SESSIONS fired 4 of 12
+2026-12-30T03:05:50+09:00 t4: checks: CHECK ok logs t4: 126 logs · SEEDS distinct (21 cells) · R ok (233 of 233 later post-reset holds start from the slot's first joint state); ranges used d95_k029 d96_k032 

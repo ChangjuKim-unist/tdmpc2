@@ -1,0 +1,980 @@
+{
+ "cond": "t1",
+ "set": "test",
+ "nuisance": "friction=0.68,add_mass=-0.1,delay=1",
+ "letter": "n",
+ "cells": {
+  "none": {
+   "route": "none",
+   "policy": "d119_k099_ens",
+   "outcome": "right",
+   "leg": null,
+   "cls_first": "none",
+   "c": 0.67,
+   "lo": null,
+   "covered": false,
+   "ident_falls": 0,
+   "ident_settling": 0,
+   "decision_s": 120.0,
+   "walked": {
+    "first": 6,
+    "second": 0,
+    "offset": 0
+   },
+   "arms": {
+    "oracle": {
+     "policy": "none-d119_k099_ens",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 48.31344601783591,
+       "action_change": 0.9617939368081792,
+       "torque": 3.0297513227300406,
+       "sway": 0.2515093328587212,
+       "track": 0.9771667791270464
+      },
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 48.37593847404545,
+       "action_change": 0.9573907470072162,
+       "torque": 3.03607855039578,
+       "sway": 0.23199290457227872,
+       "track": 0.9779329476692314
+      }
+     ],
+     "falls": 0,
+     "settling": 0,
+     "ret": 48.34469224594068,
+     "action_change": 0.9595923419076977,
+     "torque": 3.0329149365629102,
+     "sway": 0.24175111871549995,
+     "track": 0.977549863398139
+    },
+    "method": {
+     "policy": "none-d119_k099_ens",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 48.31344601783591,
+       "action_change": 0.9617939368081792,
+       "torque": 3.0297513227300406,
+       "sway": 0.2515093328587212,
+       "track": 0.9771667791270464
+      },
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 48.37593847404545,
+       "action_change": 0.9573907470072162,
+       "torque": 3.03607855039578,
+       "sway": 0.23199290457227872,
+       "track": 0.9779329476692314
+      }
+     ],
+     "falls": 0,
+     "settling": 0,
+     "ret": 48.34469224594068,
+     "action_change": 0.9595923419076977,
+     "torque": 3.0329149365629102,
+     "sway": 0.24175111871549995,
+     "track": 0.977549863398139
+    }
+   },
+   "total_method": 0
+  },
+  "pcap30": {
+   "route": "cap",
+   "policy": "d95_k031_ens",
+   "outcome": "wrong",
+   "leg": null,
+   "cls_first": "cap",
+   "c": 0.33,
+   "lo": 0.31,
+   "covered": false,
+   "ident_falls": 2,
+   "ident_settling": 332,
+   "decision_s": 300.0,
+   "walked": {
+    "first": 6,
+    "second": 6,
+    "offset": 6
+   },
+   "arms": {
+    "oracle": {
+     "policy": "pcap30-d98_t030_ens3",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 303,
+       "ret": 6.648575251350242,
+       "action_change": 0.3444695177033357,
+       "torque": 1.9289545814312792,
+       "sway": 0.37324888111993726,
+       "track": 0.08106118840137297
+      },
+      {
+       "falls": 0,
+       "settling": 198,
+       "ret": 9.468141827401723,
+       "action_change": 0.5125299291566597,
+       "torque": 2.7203679402240515,
+       "sway": 0.5334746329828046,
+       "track": 0.1199409836911775
+      }
+     ],
+     "falls": 0,
+     "settling": 501,
+     "ret": 8.058358539375982,
+     "action_change": 0.42849972342999776,
+     "torque": 2.324661260827665,
+     "sway": 0.45336175705137094,
+     "track": 0.10050108604627524
+    },
+    "method": {
+     "policy": "pcap30-d95_k031_ens",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 303,
+       "ret": 21.20396786298564,
+       "action_change": 0.5960696830540839,
+       "torque": 2.1057209597155695,
+       "sway": 0.3494607169893944,
+       "track": 0.9650319798762519
+      },
+      {
+       "falls": 0,
+       "settling": 198,
+       "ret": 28.778226333558752,
+       "action_change": 0.8102466836579016,
+       "torque": 2.858723223094309,
+       "sway": 0.4933491598647641,
+       "track": 0.9594176057917795
+      }
+     ],
+     "falls": 0,
+     "settling": 501,
+     "ret": 24.991097098272196,
+     "action_change": 0.7031581833559928,
+     "torque": 2.4822220914049393,
+     "sway": 0.42140493842707927,
+     "track": 0.9622247928340157
+    }
+   },
+   "total_method": 2
+  },
+  "pcap33": {
+   "route": "cap",
+   "policy": "d95_k029_ens",
+   "outcome": "right",
+   "leg": null,
+   "cls_first": "cap",
+   "c": 0.31,
+   "lo": 0.29,
+   "covered": true,
+   "ident_falls": 1,
+   "ident_settling": 1397,
+   "decision_s": 286.02,
+   "walked": {
+    "first": 6,
+    "second": 6,
+    "offset": 6
+   },
+   "arms": {
+    "oracle": {
+     "policy": "pcap33-d95_t_ens3",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 254,
+       "ret": 21.986238048179075,
+       "action_change": 0.6671051291068816,
+       "torque": 2.2865274918026697,
+       "sway": 0.5588896919263148,
+       "track": 0.8991365020522954
+      },
+      {
+       "falls": 0,
+       "settling": 199,
+       "ret": 25.986038990173256,
+       "action_change": 0.6626758759318744,
+       "torque": 2.2726158072740965,
+       "sway": 0.5202021998070094,
+       "track": 0.9555815170694889
+      }
+     ],
+     "falls": 0,
+     "settling": 453,
+     "ret": 23.986138519176166,
+     "action_change": 0.664890502519378,
+     "torque": 2.279571649538383,
+     "sway": 0.539545945866662,
+     "track": 0.9273590095608921
+    },
+    "method": {
+     "policy": "pcap33-d95_k029_ens",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 254,
+       "ret": 22.560298307488363,
+       "action_change": 0.6864493110758542,
+       "torque": 2.45837391811097,
+       "sway": 0.5167423859381072,
+       "track": 0.8967811216301838
+      },
+      {
+       "falls": 0,
+       "settling": 199,
+       "ret": 26.956945970111217,
+       "action_change": 0.7021866039972299,
+       "torque": 2.4638250096581134,
+       "sway": 0.46438305668451046,
+       "track": 0.9614128262517541
+      }
+     ],
+     "falls": 0,
+     "settling": 453,
+     "ret": 24.75862213879979,
+     "action_change": 0.694317957536542,
+     "torque": 2.4610994638845414,
+     "sway": 0.49056272131130885,
+     "track": 0.9290969739409689
+    }
+   },
+   "total_method": 1
+  },
+  "pcap36": {
+   "route": "cap",
+   "policy": "d95_k031_ens",
+   "outcome": "right",
+   "leg": null,
+   "cls_first": "cap",
+   "c": 0.33,
+   "lo": 0.31,
+   "covered": true,
+   "ident_falls": 0,
+   "ident_settling": 0,
+   "decision_s": 300.0,
+   "walked": {
+    "first": 6,
+    "second": 6,
+    "offset": 6
+   },
+   "arms": {
+    "oracle": {
+     "policy": "pcap36-d96_t036_ens3",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 44.51903217586611,
+       "action_change": 0.8643680880686607,
+       "torque": 2.9765418327013813,
+       "sway": 0.4687896626924813,
+       "track": 0.9710018488411337
+      },
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 44.66172289770717,
+       "action_change": 0.8670727570642344,
+       "torque": 2.980147584099871,
+       "sway": 0.4691953909145877,
+       "track": 0.9726590740672206
+      }
+     ],
+     "falls": 0,
+     "settling": 0,
+     "ret": 44.59037753678664,
+     "action_change": 0.8657204225664475,
+     "torque": 2.978344708400626,
+     "sway": 0.4689925268035345,
+     "track": 0.9718304614541772
+    },
+    "method": {
+     "policy": "pcap36-d95_k031_ens",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 43.445873109289096,
+       "action_change": 0.8709099397239374,
+       "torque": 3.152706676113695,
+       "sway": 0.5449809562061272,
+       "track": 0.9708673291391245
+      },
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 43.48949924906094,
+       "action_change": 0.8717233622462609,
+       "torque": 3.147220131032766,
+       "sway": 0.5413462455190684,
+       "track": 0.9723457200532285
+      }
+     ],
+     "falls": 0,
+     "settling": 0,
+     "ret": 43.46768617917502,
+     "action_change": 0.8713166509850991,
+     "torque": 3.1499634035732305,
+     "sway": 0.5431636008625977,
+     "track": 0.9716065245961765
+    }
+   },
+   "total_method": 0
+  },
+  "pcap43": {
+   "route": "none",
+   "policy": "d119_k099_ens",
+   "outcome": "missed",
+   "leg": null,
+   "cls_first": "none",
+   "c": 0.6,
+   "lo": null,
+   "covered": false,
+   "ident_falls": 0,
+   "ident_settling": 0,
+   "decision_s": 120.0,
+   "walked": {
+    "first": 6,
+    "second": 0,
+    "offset": 0
+   },
+   "arms": {
+    "oracle": {
+     "policy": "pcap43-d96_t043_ens3",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 46.935955325345276,
+       "action_change": 0.8777293137728699,
+       "torque": 3.051845004987341,
+       "sway": 0.39144920832475805,
+       "track": 0.9760775669422159
+      },
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 46.75073457881808,
+       "action_change": 0.8756161928432123,
+       "torque": 3.0358944641838,
+       "sway": 0.39441856826986504,
+       "track": 0.9776257288687334
+      }
+     ],
+     "falls": 0,
+     "settling": 0,
+     "ret": 46.84334495208168,
+     "action_change": 0.8766727533080412,
+     "torque": 3.0438697345855705,
+     "sway": 0.3929338882973116,
+     "track": 0.9768516479054747
+    },
+    "method": {
+     "policy": "pcap43-d119_k099_ens",
+     "units": [
+      {
+       "falls": 11,
+       "settling": 0,
+       "ret": 15.781237311619407,
+       "action_change": 1.0629615204209433,
+       "torque": 3.3448452420435477,
+       "sway": 1.2661502036438546,
+       "track": 0.9115298285572115
+      },
+      {
+       "falls": 10,
+       "settling": 0,
+       "ret": 19.382756751185905,
+       "action_change": 1.0665390782771949,
+       "torque": 3.318625733942758,
+       "sway": 1.2683317753416155,
+       "track": 0.9323438052414864
+      }
+     ],
+     "falls": 21,
+     "settling": 0,
+     "ret": 17.581997031402658,
+     "action_change": 1.0647502993490692,
+     "torque": 3.3317354879931527,
+     "sway": 1.267240989492735,
+     "track": 0.9219368168993489
+    }
+   },
+   "total_method": 21
+  },
+  "legFR0": {
+   "route": "leg:FR",
+   "policy": "teacher_FR",
+   "outcome": "right",
+   "leg": "FR",
+   "cls_first": "FR",
+   "c": 0.2,
+   "lo": null,
+   "covered": false,
+   "ident_falls": 0,
+   "ident_settling": 0,
+   "decision_s": 1.04,
+   "walked": {
+    "first": 6,
+    "second": 0,
+    "offset": 0
+   },
+   "arms": {
+    "oracle": {
+     "policy": "legFR0-teacher_FR",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 35.2432437725632,
+       "action_change": 1.0478482916798033,
+       "torque": 3.2494596203382424,
+       "sway": 0.6725438840105727,
+       "track": 0.9733637769910853
+      },
+      {
+       "falls": 1,
+       "settling": 0,
+       "ret": 32.4191810205466,
+       "action_change": 1.0487680402090898,
+       "torque": 3.251839722127574,
+       "sway": 0.7001716118027611,
+       "track": 0.972884032110858
+      }
+     ],
+     "falls": 1,
+     "settling": 0,
+     "ret": 33.8312123965549,
+     "action_change": 1.0483081659444466,
+     "torque": 3.2506496712329085,
+     "sway": 0.6863577479066669,
+     "track": 0.9731239045509716
+    },
+    "method": {
+     "policy": "legFR0-teacher_FR",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 35.2432437725632,
+       "action_change": 1.0478482916798033,
+       "torque": 3.2494596203382424,
+       "sway": 0.6725438840105727,
+       "track": 0.9733637769910853
+      },
+      {
+       "falls": 1,
+       "settling": 0,
+       "ret": 32.4191810205466,
+       "action_change": 1.0487680402090898,
+       "torque": 3.251839722127574,
+       "sway": 0.7001716118027611,
+       "track": 0.972884032110858
+      }
+     ],
+     "falls": 1,
+     "settling": 0,
+     "ret": 33.8312123965549,
+     "action_change": 1.0483081659444466,
+     "torque": 3.2506496712329085,
+     "sway": 0.6863577479066669,
+     "track": 0.9731239045509716
+    }
+   },
+   "total_method": 1
+  },
+  "legFL0": {
+   "route": "leg:FL",
+   "policy": "teacher_FL",
+   "outcome": "right",
+   "leg": "FL",
+   "cls_first": "FL",
+   "c": 0.2,
+   "lo": null,
+   "covered": false,
+   "ident_falls": 0,
+   "ident_settling": 0,
+   "decision_s": 1.04,
+   "walked": {
+    "first": 6,
+    "second": 0,
+    "offset": 0
+   },
+   "arms": {
+    "oracle": {
+     "policy": "legFL0-teacher_FL",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 35.53207290591248,
+       "action_change": 1.07683287563237,
+       "torque": 3.4945687704466533,
+       "sway": 0.7159702357936597,
+       "track": 0.9791407966588298
+      },
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 35.502076767996186,
+       "action_change": 1.077065412668526,
+       "torque": 3.4952161141418174,
+       "sway": 0.7081672600411592,
+       "track": 0.9797187832494578
+      }
+     ],
+     "falls": 0,
+     "settling": 0,
+     "ret": 35.517074836954336,
+     "action_change": 1.076949144150448,
+     "torque": 3.494892442294235,
+     "sway": 0.7120687479174095,
+     "track": 0.9794297899541438
+    },
+    "method": {
+     "policy": "legFL0-teacher_FL",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 35.53207290591248,
+       "action_change": 1.07683287563237,
+       "torque": 3.4945687704466533,
+       "sway": 0.7159702357936597,
+       "track": 0.9791407966588298
+      },
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 35.502076767996186,
+       "action_change": 1.077065412668526,
+       "torque": 3.4952161141418174,
+       "sway": 0.7081672600411592,
+       "track": 0.9797187832494578
+      }
+     ],
+     "falls": 0,
+     "settling": 0,
+     "ret": 35.517074836954336,
+     "action_change": 1.076949144150448,
+     "torque": 3.494892442294235,
+     "sway": 0.7120687479174095,
+     "track": 0.9794297899541438
+    }
+   },
+   "total_method": 0
+  },
+  "legRR0": {
+   "route": "leg:RR",
+   "policy": "teacher_RR",
+   "outcome": "right",
+   "leg": "RR",
+   "cls_first": "RR",
+   "c": 0.2,
+   "lo": null,
+   "covered": false,
+   "ident_falls": 0,
+   "ident_settling": 0,
+   "decision_s": 1.04,
+   "walked": {
+    "first": 6,
+    "second": 0,
+    "offset": 0
+   },
+   "arms": {
+    "oracle": {
+     "policy": "legRR0-teacher_RR",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 34.930892496061155,
+       "action_change": 1.0327509649713058,
+       "torque": 2.733922599185664,
+       "sway": 0.5957056874939249,
+       "track": 0.9727548112418832
+      },
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 35.04422574700826,
+       "action_change": 1.0298947471182165,
+       "torque": 2.7178278327355403,
+       "sway": 0.6031662704072959,
+       "track": 0.9736411279051477
+      }
+     ],
+     "falls": 0,
+     "settling": 0,
+     "ret": 34.98755912153471,
+     "action_change": 1.0313228560447611,
+     "torque": 2.725875215960602,
+     "sway": 0.5994359789506104,
+     "track": 0.9731979695735155
+    },
+    "method": {
+     "policy": "legRR0-teacher_RR",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 34.930892496061155,
+       "action_change": 1.0327509649713058,
+       "torque": 2.733922599185664,
+       "sway": 0.5957056874939249,
+       "track": 0.9727548112418832
+      },
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 35.04422574700826,
+       "action_change": 1.0298947471182165,
+       "torque": 2.7178278327355403,
+       "sway": 0.6031662704072959,
+       "track": 0.9736411279051477
+      }
+     ],
+     "falls": 0,
+     "settling": 0,
+     "ret": 34.98755912153471,
+     "action_change": 1.0313228560447611,
+     "torque": 2.725875215960602,
+     "sway": 0.5994359789506104,
+     "track": 0.9731979695735155
+    }
+   },
+   "total_method": 0
+  },
+  "legRL0": {
+   "route": "leg:RL",
+   "policy": "teacher_RL",
+   "outcome": "right",
+   "leg": "RL",
+   "cls_first": "ALL",
+   "c": 0.2,
+   "lo": null,
+   "covered": false,
+   "ident_falls": 2,
+   "ident_settling": 0,
+   "decision_s": 4.66,
+   "walked": {
+    "first": 6,
+    "second": 0,
+    "offset": 0
+   },
+   "arms": {
+    "oracle": {
+     "policy": "legRL0-teacher_RL",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 34.465918162090624,
+       "action_change": 0.9733403633428725,
+       "torque": 2.6593059719598187,
+       "sway": 0.6303547640817241,
+       "track": 0.9746736213777142
+      },
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 34.6106052253405,
+       "action_change": 0.969415333716734,
+       "torque": 2.661707026365071,
+       "sway": 0.5981965099672537,
+       "track": 0.9759131772310986
+      }
+     ],
+     "falls": 0,
+     "settling": 0,
+     "ret": 34.53826169371556,
+     "action_change": 0.9713778485298032,
+     "torque": 2.6605064991624445,
+     "sway": 0.6142756370244888,
+     "track": 0.9752933993044064
+    },
+    "method": {
+     "policy": "legRL0-teacher_RL",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 34.465918162090624,
+       "action_change": 0.9733403633428725,
+       "torque": 2.6593059719598187,
+       "sway": 0.6303547640817241,
+       "track": 0.9746736213777142
+      },
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 34.6106052253405,
+       "action_change": 0.969415333716734,
+       "torque": 2.661707026365071,
+       "sway": 0.5981965099672537,
+       "track": 0.9759131772310986
+      }
+     ],
+     "falls": 0,
+     "settling": 0,
+     "ret": 34.53826169371556,
+     "action_change": 0.9713778485298032,
+     "torque": 2.6605064991624445,
+     "sway": 0.6142756370244888,
+     "track": 0.9752933993044064
+    }
+   },
+   "total_method": 2
+  },
+  "pall35": {
+   "route": "allens",
+   "policy": "d135_all_ens",
+   "outcome": "right",
+   "leg": null,
+   "cls_first": "ALL",
+   "c": 0.36,
+   "lo": null,
+   "covered": true,
+   "ident_falls": 142,
+   "ident_settling": 2782,
+   "decision_s": 238.68,
+   "walked": {
+    "first": 6,
+    "second": 0,
+    "offset": 6
+   },
+   "arms": {
+    "oracle": {
+     "policy": "pall35-d135_all_ens",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 102,
+       "ret": 39.08411505679396,
+       "action_change": 1.6344010276495131,
+       "torque": 2.7295661946725893,
+       "sway": 0.26797847295836735,
+       "track": 0.9713345832709607
+      },
+      {
+       "falls": 0,
+       "settling": 88,
+       "ret": 40.322769317067774,
+       "action_change": 1.6336645932116705,
+       "torque": 2.7269736348562224,
+       "sway": 0.275397332565378,
+       "track": 0.9731166190223974
+      }
+     ],
+     "falls": 0,
+     "settling": 190,
+     "ret": 39.70344218693087,
+     "action_change": 1.634032810430592,
+     "torque": 2.7282699147644056,
+     "sway": 0.2716879027618727,
+     "track": 0.972225601146679
+    },
+    "method": {
+     "policy": "pall35-d135_all_ens",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 102,
+       "ret": 39.08411505679396,
+       "action_change": 1.6344010276495131,
+       "torque": 2.7295661946725893,
+       "sway": 0.26797847295836735,
+       "track": 0.9713345832709607
+      },
+      {
+       "falls": 0,
+       "settling": 88,
+       "ret": 40.322769317067774,
+       "action_change": 1.6336645932116705,
+       "torque": 2.7269736348562224,
+       "sway": 0.275397332565378,
+       "track": 0.9731166190223974
+      }
+     ],
+     "falls": 0,
+     "settling": 190,
+     "ret": 39.70344218693087,
+     "action_change": 1.634032810430592,
+     "torque": 2.7282699147644056,
+     "sway": 0.2716879027618727,
+     "track": 0.972225601146679
+    }
+   },
+   "total_method": 142
+  },
+  "pall50": {
+   "route": "allens",
+   "policy": "d135_all_ens",
+   "outcome": "right",
+   "leg": null,
+   "cls_first": "ALL",
+   "c": 0.36,
+   "lo": null,
+   "covered": false,
+   "ident_falls": 3,
+   "ident_settling": 240,
+   "decision_s": 240.0,
+   "walked": {
+    "first": 6,
+    "second": 0,
+    "offset": 6
+   },
+   "arms": {
+    "oracle": {
+     "policy": "pall50-d135_all_ens",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 47.21221372518888,
+       "action_change": 1.3837543313390548,
+       "torque": 2.8057843799932947,
+       "sway": 0.23744007126279934,
+       "track": 0.983271044373852
+      },
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 47.41080837779979,
+       "action_change": 1.378027985360615,
+       "torque": 2.805187165278184,
+       "sway": 0.2361527538978486,
+       "track": 0.9847105140572262
+      }
+     ],
+     "falls": 0,
+     "settling": 0,
+     "ret": 47.311511051494335,
+     "action_change": 1.380891158349835,
+     "torque": 2.8054857726357394,
+     "sway": 0.23679641258032397,
+     "track": 0.9839907792155391
+    },
+    "method": {
+     "policy": "pall50-d135_all_ens",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 47.21221372518888,
+       "action_change": 1.3837543313390548,
+       "torque": 2.8057843799932947,
+       "sway": 0.23744007126279934,
+       "track": 0.983271044373852
+      },
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 47.41080837779979,
+       "action_change": 1.378027985360615,
+       "torque": 2.805187165278184,
+       "sway": 0.2361527538978486,
+       "track": 0.9847105140572262
+      }
+     ],
+     "falls": 0,
+     "settling": 0,
+     "ret": 47.311511051494335,
+     "action_change": 1.380891158349835,
+     "torque": 2.8054857726357394,
+     "sway": 0.23679641258032397,
+     "track": 0.9839907792155391
+    }
+   },
+   "total_method": 3
+  },
+  "pall75": {
+   "route": "cap",
+   "policy": "d96_k032_ens",
+   "outcome": "wrong",
+   "leg": null,
+   "cls_first": "cap",
+   "c": 0.34,
+   "lo": 0.32,
+   "covered": false,
+   "ident_falls": 0,
+   "ident_settling": 0,
+   "decision_s": 300.0,
+   "walked": {
+    "first": 6,
+    "second": 6,
+    "offset": 6
+   },
+   "arms": {
+    "oracle": {
+     "policy": "pall75-d135_all_ens",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 47.682747040176764,
+       "action_change": 1.1674859585338113,
+       "torque": 2.9625704691558568,
+       "sway": 0.27650402970858723,
+       "track": 0.9833649109168102
+      },
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 47.72850077062807,
+       "action_change": 1.167997119401407,
+       "torque": 2.9613966278879715,
+       "sway": 0.2745631175965253,
+       "track": 0.9844744086870526
+      }
+     ],
+     "falls": 0,
+     "settling": 0,
+     "ret": 47.70562390540242,
+     "action_change": 1.1677415389676091,
+     "torque": 2.961983548521914,
+     "sway": 0.27553357365255626,
+     "track": 0.9839196598019314
+    },
+    "method": {
+     "policy": "pall75-d96_k032_ens",
+     "units": [
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 43.190935448821016,
+       "action_change": 0.8788961822581173,
+       "torque": 2.949569391875867,
+       "sway": 0.44538293877178936,
+       "track": 0.9759346808060113
+      },
+      {
+       "falls": 0,
+       "settling": 0,
+       "ret": 43.3582005398736,
+       "action_change": 0.8830850200792031,
+       "torque": 2.943267646562474,
+       "sway": 0.45329726960794603,
+       "track": 0.9777654185519683
+      }
+     ],
+     "falls": 0,
+     "settling": 0,
+     "ret": 43.27456799434731,
+     "action_change": 0.8809906011686601,
+     "torque": 2.9464185192191703,
+     "sway": 0.4493401041898677,
+     "track": 0.9768500496789898
+    }
+   },
+   "total_method": 0
+  }
+ }
+}

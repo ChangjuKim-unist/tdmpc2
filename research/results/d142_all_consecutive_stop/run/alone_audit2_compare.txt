@@ -1,0 +1,6 @@
+IDENTICAL eval /a/c_t3/eval/1.00/0/pall50-d135_all_ens_n_s142000 (12 rows)
+IDENTICAL eval /a/c_t3/eval/1.00/1/pall75-d135_all_ens_n_s142000 (12 rows)
+IDENTICAL eval /a/c_h3/eval/1.00/1/pall75-d135_all_ens_n_s142000 (12 rows)
+DIFFERS eval /a/c_h3/eval/0.36/1/pcap36-d96_t036_ens3_n_s142000 (12 rows): rows; quality
+ALONE AUDIT MISMATCH: 3 of 4 identical
+There was an error running python

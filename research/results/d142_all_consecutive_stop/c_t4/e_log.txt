@@ -1,0 +1,1 @@
+2027-01-01T12:53:10+09:00 t4: rule E: RULE E applies 3 of 12; evaluation lines 6; CHECK ok evals t4: 32 evaluations
