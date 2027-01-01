@@ -1,0 +1,314 @@
+"""Design 149 (registered): the gated in-log switch G on a scoreboard condition root (stage A: gpu1 td/d149/a/c_X = hard-link copy of
+td/d148/c_X, after d147_run.sh; simdist image, run in the root with D132_VOTE=3, D130_DROP06=/run/drop06.txt, D136_ALL_ENS=1; seed base
+and evaluation offset of the run: stage A D140_SEED_BASE unset = 140000, D149_OFF = 140000).
+G per session:
+  ALL line: the rule-D form of the leg line over the ALL hypotheses (d112_trigger.Series with the ALL hypotheses; model L, replicate L,
+  blocks of 25 scored rows over R's first-set logs in order; first block with rows >= 50, J_ALL / J_none < 0.85 and margin >= 1.02 -- the
+  leg line's own setting, no new number; the design-148 allline code).
+  Switch: the ALL line fires in R's first-set logs 1..3 (KMAX, as TW) before the leg line -> R stops at that block (log j) and W (d143_ka)
+  walks first-set logs j..6 (log j again from its start, same name and seed). W class = decide_first over those logs (vote 3, frozen
+  setting). ALL -> the six W offset logs (known cap 0.36), c = round(read(W logs) - round(read(W offsets) - 0.36, 2), 2), route allens if
+  c > 0.30 else guard (the design-136 ALL rule); not ALL -> E's path plus the W logs' walking falls. No switch -> G = E (rule E' acts only
+  in sessions G does not switch). TW's trigger (single-log ALL vote) is not used.
+  W logs TW already walked (logs_w: first-set logs k+1..6 of a TW switch, the offsets of a TW W-class-ALL session) are shared; the others
+  are walked into logs_w1 and scored with the same W calibration (fcal_w -> scores_w1.npz).
+  Identification-walk falls of a switched session (d140 definition): R's walking falls before the switching block (d140_cell.leg_position)
+  + the W logs j..6 + the W offsets (W walks the whole log j, so the count is conservative); stand-interval falls and walking seconds apart.
+  G's routed policy is evaluated on the same test episodes when it differs from E's (evals_g.txt; G composite by d127_guard).
+Modes:
+  alltrig NAME  gs_trig.json; prints the W first-set jobs TW did not walk ("logs_w1 1 JOB").
+  woffs NAME    after those logs are scored: gs_wclass.json; prints the W offset jobs TW did not walk.
+  plan NAME     gs_plan.json (G per cell without test falls) and evals_g.txt (the evaluation lines G needs).
+  guards NAME   prints "CELL CAP" for G guard routes whose G composite is not in eval/ yet (d127_guard input).
+  cells NAME    checks (logs_w1 registered set, finished, truth, re-stand, PhysX, scored; ALL line = design-148 allline.json when present;
+                G = E where G does not switch) and gs.json (arms E, ET from sb.json and G, with test falls).
+  stagea ROOT   pools ROOT/c_X for X in D149_CONDS (default "0 n h1 h2 d1 d2"): criteria
+     A1: no cap session switched by G;
+     A2: ALL-family identification walking falls, G <= ET + max(2, ceil(0.25 ET));
+     A3: in no cell is G's outcome rank below E's (right 2 > fallback 1 > missed = wrong 0);
+     tables (family falls, outcomes, switched sessions) and a VERDICT line."""
+import json
+import math
+import os
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).parent))
+import d140_lib as L  # noqa: E402
+import d90_lib  # noqa: E402
+from d144_tw import KMAX, LEGSET, PHYSX, RANK, W, falls3, job, read  # noqa: E402
+
+d90_lib.ACCEPT, d90_lib.MARGIN, d90_lib.MIN_NONE = 0.997, 1.05, 1000000000
+OFF = os.environ.get("D149_OFF", "140000")
+FAMS = (("none", "고장 없음"), ("pcap", "상한"), ("leg", "다리 K_p 0"), ("pall", "ALL K_p"))
+
+
+def series():
+    from d110_handover import merged
+    from d112_trigger import Series
+
+    class SeriesAll(Series):  # the leg line's run() over the ALL hypotheses (as d148_devmap.py allline)
+        def __init__(self, Z, rep):
+            super().__init__(Z, rep)
+            self.legidx = np.nonzero(self.fam == "ALL")[0]
+            assert len(self.legidx) > 0
+    Zl = merged("L.npz")
+    return Zl, Series(Zl, "L"), SeriesAll(Zl, "L")
+
+
+def wscores():
+    from d110_handover import merged
+    paths = [p for p in ("scores_w.npz", "scores_w1.npz") if Path(p).is_file()]
+    return merged(",".join(paths)) if paths else None
+
+
+def jload(p, default=None):
+    return json.loads(Path(p).read_text(encoding="utf-8")) if Path(p).is_file() else default
+
+
+def cells_of(name):
+    i, (cname, nui, letter, cset, cal) = L.cond(name)
+    for f, (cell, ipre, true, kp, opre) in enumerate(L.FAULTS):
+        first, second, offs = L.names(i, letter, f)
+        yield i, letter, nui, f, cell, true, kp, first, offs
+
+
+def tw_have(cell, first, offs):
+    """W logs TW walked for this session (design 144: logs k+1..6 on a switch, the six offsets when its W class is ALL)."""
+    trig, wcls = jload("trigger.json", {}), jload("wclass.json", {})
+    k = trig.get(cell, {}).get("k")
+    return (set(first[k:]) if k else set()), (set(offs) if wcls.get(cell) == "ALL" else set())
+
+
+def alltrig(name):
+    from d112_trigger import first as first_block
+    Zl, SL, SA = series()
+    out, jobs = {}, []
+    for i, letter, nui, f, cell, true, kp, first, offs in cells_of(name):
+        stl, sta = SL.run(first), SA.run(first)
+        kl, ka = first_block(stl, *LEGSET), first_block(sta, *LEGSET)
+        j = None
+        if ka is not None and (kl is None or ka < kl) and sta[4][ka][0] < KMAX:
+            j = int(sta[4][ka][0]) + 1
+        out[cell] = dict(j=j, block=ka, pos=[int(sta[4][ka][0]), str(sta[4][ka][1]), int(sta[4][ka][2])] if ka is not None else None, leg_block=kl)
+        if j:
+            hf, ho = tw_have(cell, first, offs)
+            jobs += [job("logs_w1", n, L.cap_of(true, kp), kp, letter) for n in first[j - 1:] if n not in hf]
+    Path("gs_trig.json").write_text(json.dumps(out, indent=1) + "\n")
+    print("\n".join(jobs))
+
+
+def woffs(name):
+    at = jload("gs_trig.json")
+    Zw = wscores()
+    out, jobs = {}, []
+    for i, letter, nui, f, cell, true, kp, first, offs in cells_of(name):
+        j = at[cell]["j"]
+        if not j:
+            continue
+        c = Zw.decide_first(first[j - 1:], L.TI, "A")[0]
+        out[cell] = c
+        hf, ho = tw_have(cell, first, offs)
+        if c == "ALL":
+            jobs += [job("logs_w1", n, L.KNOWN, kp, letter) for n in offs if n not in ho]
+    Path("gs_wclass.json").write_text(json.dumps(out, indent=1) + "\n")
+    print("\n".join(jobs))
+
+
+def policy_of(route, e_route, e_policy):
+    if route == e_route:
+        return e_policy
+    return {"allens": "%s_ens" % L.ALLENS[0], "guard": "d128_g_ens"}[route]
+
+
+def plan(name):
+    os.environ.setdefault("D136_ALL_ENS", "1")
+    from d140_cell import leg_position, outcome
+    i, (cname, nui, letter, cset, cal) = L.cond(name)
+    at, wc = jload("gs_trig.json"), jload("gs_wclass.json", {})
+    sb = jload("sb.json")["cells"]
+    Zl, SL, SA = series()
+    Zw = wscores()
+    out, jobs, ndiff = {}, [], 0
+    keys = ("route", "policy", "c", "ident_falls", "ident_settling", "decision_s", "outcome")
+    for i_, letter_, nui_, f, cell, true, kp, first, offs in cells_of(name):
+        e = sb[cell]["arms"]["E"]
+        a = at[cell]
+        j = a["j"]
+        if not j:
+            g = dict({k: e[k] for k in keys}, src="E")
+        else:
+            sta = SA.run(first)
+            fr = np.array(leg_position(Zl, sta, first, a["block"]), dtype=float)
+            wl = first[j - 1:]
+            if wc[cell] == "ALL":
+                c = round(read(Zw, wl) - round(read(Zw, offs) - L.KNOWN, 2), 2)
+                rt = "allens" if c > 0.30 + 1e-9 else "guard"
+                ft = fr + falls3(Zw, wl) + falls3(Zw, offs)
+                g = dict(src="G", route=rt, policy=policy_of(rt, e["route"], e["policy"]), c=c,
+                         outcome=outcome(cell, true, rt, {"A": {"cls": "ALL", "c": c, "covered": None}}))
+            else:
+                ft = np.array([e["ident_falls"], e["ident_settling"], e["decision_s"]], dtype=float) + falls3(Zw, wl)
+                g = dict({k: e[k] for k in ("route", "policy", "c", "outcome")}, src="E+W")
+            g.update(ident_falls=int(ft[0]), ident_settling=int(ft[1]), decision_s=round(float(ft[2]), 2))
+        g.update(j=j, wcls=wc.get(cell))
+        cap = L.cap_of(true, kp)
+        if g["policy"] != e["policy"]:
+            ndiff += 1
+            if g["route"] == "allens":
+                jobs += L.ev("s", f"{cell}-{g['policy']}", L.members(*L.ALLENS), letter, cap, kp, int(OFF))
+            else:
+                jobs += L.ev("s", f"{cell}-{L.F1[0]}_ens", L.members(*L.F1), letter, cap, kp, int(OFF)) + \
+                    L.ev("s", f"{cell}-{L.LL[0]}_ens", L.members(*L.LL), letter, cap, kp, int(OFF))
+        g["cap"] = "%.2f" % cap
+        out[cell] = g
+    Path("gs_plan.json").write_text(json.dumps(out, indent=1) + "\n")
+    Path("evals_g.txt").write_text("".join(x + "\n" for x in jobs))
+    print(f"G {name}: switched {sum(bool(v['j']) for v in out.values())}, W class ALL {sum(v['src'] == 'G' for v in out.values())}, "
+          f"E+W {sum(v['src'] == 'E+W' for v in out.values())}, policy differs from E {ndiff}; evaluation lines {len(jobs)}")
+
+
+def guards(name):
+    g = jload("gs_plan.json")
+    for cell, v in g.items():
+        if v["route"] == "guard" and not all((Path("eval") / v["cap"] / str(u) / f"{cell}-d128_g_ens_n_s{OFF}" / "planner_eval.json").is_file()
+                                             for u in L.UNITS):
+            print(cell, v["cap"])
+
+
+def checks(name):
+    i, (cname, nui, letter, cset, cal) = L.cond(name)
+    at, wc = jload("gs_trig.json"), jload("gs_wclass.json", {})
+    Zw = wscores()
+    bad, expect = [], {}
+    for i_, letter_, nui_, f, cell, true, kp, first, offs in cells_of(name):
+        j = at[cell]["j"]
+        if not j:
+            continue
+        hf, ho = tw_have(cell, first, offs)
+        for n in first[j - 1:]:
+            if n not in hf:
+                expect[n] = (L.cap_of(true, kp), L.kp_arg(kp))
+        if wc.get(cell) == "ALL":
+            for n in offs:
+                if n not in ho:
+                    expect[n] = (L.KNOWN, L.kp_arg(kp))
+        for n in list(first[j - 1:]) + (list(offs) if wc.get(cell) == "ALL" else []):
+            if Zw is None or f"{n}/s03/tick" not in Zw.z:
+                bad.append(f"W log {n} not scored")
+    got = {d.name for d in Path("logs_w1").iterdir()} if Path("logs_w1").is_dir() else set()
+    if got != set(expect):
+        bad.append(f"logs_w1 differs from the registered set: extra {sorted(got - set(expect))}, missing {sorted(set(expect) - got)}")
+    for n, (cap, kp) in sorted(expect.items()):
+        d = Path("logs_w1") / n
+        if not (d / "finished.txt").is_file():
+            bad.append(f"W log {n} not finished")
+            continue
+        t = (d / "truth.txt").read_text().split()
+        if not (abs(float(t[0]) - cap) < 1e-9 and t[1] == kp and t[2] == (nui or "none") and t[3] == n.split("_")[-1] and t[4] == str(L.TI)
+                and t[5].startswith(W + "/") and "vary" in t and t[-1] == "restand"):
+            bad.append(f"W log truth {n}: {' '.join(t)}")
+        for sp in ("s03", "s06"):
+            if PHYSX.search((d / sp / "run.log").read_text(errors="replace")):
+                bad.append(f"PhysX GPU error in W log {n}/{sp}")
+    al = jload("allline.json")
+    if al is not None:  # stage A: the ALL line must be the design-148 one
+        for cell, a in at.items():
+            r = al[cell]
+            if (a["block"] is not None) != r["fires"] or a["block"] != r["block"] or a["leg_block"] != r["leg_block"]:
+                bad.append(f"ALL line of {cell} differs from design 148 allline.json")
+    return bad, len(expect)
+
+
+def cells(name):
+    from d140_cell import evals
+    from d141_cell import rets
+    from d147_sb import arm_rec
+    i, (cname, nui, letter, cset, cal) = L.cond(name)
+    bad, nexp = checks(name)
+    g = jload("gs_plan.json")
+    sb = jload("sb.json")
+    for cell, v in g.items():
+        e = sb["cells"][cell]["arms"]["E"]
+        if not v["j"] and any(v[k] != e[k] for k in ("route", "policy", "ident_falls", "outcome")):
+            bad.append(f"G differs from E in {cell} without a switch")
+    if bad:
+        print("CHECK FAIL"); print("\n".join("  " + b for b in bad)); sys.exit(1)
+    res = dict(cond=name, set=sb["set"], nuisance=sb["nuisance"], letter=letter, cells={})
+    for f, (cell, ipre, true, kp, opre) in enumerate(L.FAULTS):
+        c = sb["cells"][cell]
+        v = g[cell]
+        arms = {a: c["arms"][a] for a in ("E", "ET") if a in c["arms"]}
+        ga = {k: x for k, x in v.items() if k != "cap"}
+        arms["G"] = arm_rec(ga, evals(f"{cell}-{v['policy']}", v["cap"], letter, OFF), rets(f"{cell}-{v['policy']}", v["cap"], letter, OFF))
+        res["cells"][cell] = dict(true=true, kp=kp, arms=arms, fixed=c["fixed"])
+    Path("gs.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+    print(f"CHECK ok: {nexp} W logs in logs_w1 (registered set, finished, truth, re-stand, no PhysX error, scored); ALL line as design 148"
+          f"{'' if jload('allline.json') is not None else ' (no allline.json)'}; G = E where G does not switch")
+    print(f"gs.json: {name}, arms {', '.join(arms)}")
+
+
+def stagea(root):
+    conds = os.environ.get("D149_CONDS", "0 n h1 h2 d1 d2").split()
+    rows = []
+    for c in conds:
+        d = json.loads((Path(root) / f"c_{c}" / "gs.json").read_text(encoding="utf-8"))
+        rows += [dict(cond=c, cell=k, **v) for k, v in d["cells"].items()]
+    arms = ("E", "ET", "G")
+    lab = {"E": "E (얼린 + 규칙 E′)", "ET": "ET (E + TW)", "G": "G (E + ALL 선 전환)"}
+    fam = lambda cell: next(k for k, _ in FAMS if cell.startswith(k))  # noqa: E731
+    S = lambda rs, a, k: sum(r["arms"][a][k] for r in rs)  # noqa: E731
+    allr = [r for r in rows if fam(r["cell"]) == "pall"]
+    capsw = [r for r in rows if fam(r["cell"]) == "pcap" and r["arms"]["G"]["j"]]
+    gA, tA = S(allr, "G", "ident_falls"), S(allr, "ET", "ident_falls")
+    limA = tA + max(2, math.ceil(0.25 * tA))
+    worse = [f"{r['cell']} · {r['cond']} ({r['arms']['E']['outcome']} -> {r['arms']['G']['outcome']})" for r in rows
+             if RANK[r["arms"]["G"]["outcome"]] < RANK[r["arms"]["E"]["outcome"]]]
+    a1, a2, a3 = not capsw, gA <= limA, not worse
+    print(os.environ.get("D149_TITLE", "# 설계 149 단계 A · ALL 선으로 거르는 로그 안 전환 (G), 설계 140 개발 세션") + "\n")
+    print(f"조건 {' '.join(conds)}, 칸 {len(rows)}. E · ET는 설계 148 출력, G는 이 설계.\n")
+    print("## 고장 무리별 식별 걷기 낙상 (칸 합)")
+    print("|무리|칸|" + "|".join(lab[a] for a in arms) + "|")
+    print("|---|---:|" + "---:|" * len(arms))
+    for p, nm in FAMS + (("", "전체"),):
+        rs = [r for r in rows if r["cell"].startswith(p)]
+        print(f"|{nm}|{len(rs)}|" + "|".join(str(S(rs, a, "ident_falls")) for a in arms) + "|")
+    print("\n## 고장 무리별 총 낙상 (식별 걷기 + 시험 24회, 칸 합; 오라클은 시험만)")
+    print("|무리|칸|" + "|".join(lab[a] for a in arms) + "|오라클|")
+    print("|---|---:|" + "---:|" * (len(arms) + 1))
+    for p, nm in FAMS + (("", "전체"),):
+        rs = [r for r in rows if r["cell"].startswith(p)]
+        print(f"|{nm}|{len(rs)}|" + "|".join(str(S(rs, a, "total")) for a in arms) + f"|{sum(r['fixed']['oracle']['falls'] for r in rs)}|")
+    print("\n## 판정 정확도 (세션 수: 맞음 / 대체 G / 놓침 / 틀림)")
+    print("|팔|" + "|".join(nm for _, nm in FAMS) + "|전체|")
+    print("|---|" + "---|" * (len(FAMS) + 1))
+    for a in arms:
+        cnt = lambda rs: "/".join(str(sum(r["arms"][a]["outcome"] == o for r in rs)) for o in ("right", "fallback", "missed", "wrong"))  # noqa: E731
+        print(f"|{lab[a]}|" + "|".join(cnt([r for r in rows if fam(r["cell"]) == p]) for p, _ in FAMS) + f"|{cnt(rows)}|")
+    print("\n## 정지 구간 낙상 · 판정까지 걷기 (칸 합)")
+    print("|팔|식별 정지 구간 낙상|판정까지 걷기 (초)|")
+    print("|---|---:|---:|")
+    for a in arms:
+        print(f"|{lab[a]}|{S(rows, a, 'ident_settling')}|{S(rows, a, 'decision_s'):.0f}|")
+    print("\n## G가 전환한 세션")
+    print("|교란 · 칸|로그 j|W 종류|c|E 경로 · 결과 · 식별 · 시험|ET 경로 · 결과 · 식별 · 시험|G 경로 · 결과 · 식별 · 시험|")
+    print("|---|---:|---|---:|---|---|---|")
+    fa = lambda x: f"{x['route']} · {x['outcome']} · {x['ident_falls']} · {x['test_falls']}"  # noqa: E731
+    for r in rows:
+        g = r["arms"]["G"]
+        if g["j"]:
+            print(f"|{r['cond']} · {r['cell']}|{g['j']}|{g['wcls']}|{g['c'] if g['c'] is not None else '–'}|{fa(r['arms']['E'])}|{fa(r['arms']['ET'])}|{fa(g)}|")
+    print(f"\nA1 {'met' if a1 else 'not met'}: G가 전환한 상한 세션 {len(capsw)}개" + (f" ({', '.join(r['cell'] + ' · ' + r['cond'] for r in capsw)})" if capsw else ""))
+    print(f"A2 {'met' if a2 else 'not met'}: ALL 무리 식별 걷기 낙상 G {gA} 대 ET {tA} (한도 {limA}; E {S(allr, 'E', 'ident_falls')})")
+    print(f"A3 {'met' if a3 else 'not met'}: 결과 순위가 E보다 낮아진 칸 {len(worse)}개" + (f" ({', '.join(worse)})" if worse else ""))
+    print(f"\nVERDICT A1 {'met' if a1 else 'not met'} · A2 {'met' if a2 else 'not met'} · A3 {'met' if a3 else 'not met'}"
+          f" -> {'PASS' if a1 and a2 and a3 else 'FAIL'}")
+
+
+if __name__ == "__main__":
+    mode, arg = sys.argv[1], sys.argv[2]
+    if mode != "stagea":
+        assert d90_lib.VOTE == 3, "D132_VOTE=3 needed"
+    {"alltrig": alltrig, "woffs": woffs, "plan": plan, "guards": guards, "cells": cells, "stagea": stagea}[mode](arg)
