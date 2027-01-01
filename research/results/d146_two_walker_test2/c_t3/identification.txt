@@ -1,0 +1,60 @@
+class thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000 MIN_FAULT 150
+1.00 n1 class none c 0.56 (raw 0.56 off +0.00 err -0.44) range U(0.54, 0.64) no floor 0.54 covered False | B none c 0.58 covered False | falls 0+0 settling 0 walk 120s
+confirmation walk: thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000
+confirm 1.00 n1: A none (second set None) | B none (second set None) | second-set falls 0 settling 0 walked False
+size 12 logs 1.00 n1: class none c 0.56 (first set 0.56) err -0.44 range U(0.54, 0.64) covered False (no range: not cap)
+class thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000 MIN_FAULT 150
+0.30 n1 class cap c 0.21 (raw 0.29 off +0.08 err -0.09) range U(0.28, 0.38) no floor 0.19 covered True | B cap c 0.20 covered True | falls 0+0 settling 2280 walk 180s
+confirmation walk: thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000
+confirm 0.30 n1: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 88 walked True
+size 12 logs 0.30 n1: class cap c 0.22 (first set 0.21) err -0.08 range U(0.28, 0.38) covered True
+class thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000 MIN_FAULT 150
+0.33 n1 class cap c 0.38 (raw 0.42 off +0.04 err +0.05) range U(0.36, 0.46) no floor 0.36 covered False | B cap c 0.38 covered False | falls 0+2 settling 1762 walk 200s
+confirmation walk: thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000
+confirm 0.33 n1: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 214 walked True
+size 12 logs 0.33 n1: class cap c 0.38 (first set 0.38) err +0.05 range U(0.36, 0.46) covered False
+class thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000 MIN_FAULT 150
+0.36 n1 class cap c 0.38 (raw 0.45 off +0.07 err +0.02) range U(0.36, 0.46) no floor 0.36 covered True | B cap c 0.38 covered True | falls 0+0 settling 3342 walk 180s
+confirmation walk: thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000
+confirm 0.36 n1: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 964 walked True
+size 12 logs 0.36 n1: class cap c 0.36 (first set 0.38) err +0.00 range U(0.34, 0.44) covered True
+class thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000 MIN_FAULT 150
+0.43 n1 class cap c 0.48 (raw 0.55 off +0.07 err +0.05) range U(0.46, 0.56) no floor 0.46 covered False | B cap c 0.48 covered False | falls 0+0 settling 1266 walk 220s
+confirmation walk: thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000
+confirm 0.43 n1: A cap (second set cap) | B cap (second set cap) | second-set falls 0 settling 0 walked True
+size 12 logs 0.43 n1: class cap c 0.45 (first set 0.48) err +0.02 range U(0.43, 0.53) covered True
+class thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000 MIN_FAULT 150
+0.00 n1 class FR c 0.20 (raw 0.20 off +0.00 err +0.20) range U(0.28, 0.38) no floor 0.18 covered False | B FR c 0.20 covered False | falls 14+0 settling 0 walk 120s
+confirmation walk: thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000
+confirm 0.00 n1: A FR (second set None) | B FR (second set None) | second-set falls 0 settling 0 walked False
+size 12 logs 0.00 n1: class FR c 0.20 (first set 0.20) err +0.20 range U(0.28, 0.38) covered False (no range: not cap)
+class thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000 MIN_FAULT 150
+0.00 n1 class ALL c 0.20 (raw 0.20 off +0.00 err +0.20) range U(0.28, 0.38) no floor 0.18 covered False | B FL c 0.20 covered False | falls 18+0 settling 0 walk 120s
+confirmation walk: thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000
+confirm 0.00 n1: A ALL (second set None) | B FL (second set None) | second-set falls 0 settling 0 walked False
+size 12 logs 0.00 n1: class ALL c 0.20 (first set 0.20) err +0.20 range U(0.28, 0.38) covered False (no range: not cap)
+class thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000 MIN_FAULT 150
+0.00 n1 class ALL c 0.20 (raw 0.20 off +0.00 err +0.20) range U(0.28, 0.38) no floor 0.18 covered False | B ALL c 0.20 covered False | falls 30+0 settling 0 walk 120s
+confirmation walk: thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000
+confirm 0.00 n1: A ALL (second set None) | B ALL (second set None) | second-set falls 0 settling 0 walked False
+size 12 logs 0.00 n1: class ALL c 0.20 (first set 0.20) err +0.20 range U(0.28, 0.38) covered False (no range: not cap)
+class thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000 MIN_FAULT 150
+0.00 n1 class RL c 0.20 (raw 0.20 off +0.00 err +0.20) range U(0.28, 0.38) no floor 0.18 covered False | B RL c 0.20 covered False | falls 41+0 settling 0 walk 120s
+confirmation walk: thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000
+confirm 0.00 n1: A RL (second set None) | B RL (second set None) | second-set falls 0 settling 0 walked False
+size 12 logs 0.00 n1: class RL c 0.20 (first set 0.20) err +0.20 range U(0.28, 0.38) covered False (no range: not cap)
+class thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000 MIN_FAULT 150
+0.35 n1 class ALL c 0.36 (raw 0.20 off -0.16 err +0.01) range U(0.34, 0.44) no floor 0.34 covered True | B ALL c 0.36 covered True | falls 79+77 settling 1679 walk 240s
+confirmation walk: thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000
+confirm 0.35 n1: A ALL (second set None) | B ALL (second set None) | second-set falls 0 settling 0 walked False
+size 12 logs 0.35 n1: class ALL c 0.36 (first set 0.36) err +0.01 range U(0.34, 0.44) covered True (no range: not cap)
+class thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000 MIN_FAULT 150
+0.50 n1 class ALL c 0.36 (raw 0.20 off -0.16 err -0.14) range U(0.34, 0.44) no floor 0.34 covered False | B ALL c 0.36 covered False | falls 0+0 settling 72 walk 240s
+confirmation walk: thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000
+confirm 0.50 n1: A ALL (second set None) | B ALL (second set None) | second-set falls 0 settling 0 walked False
+size 12 logs 0.50 n1: class ALL c 0.36 (first set 0.36) err -0.14 range U(0.34, 0.44) covered False (no range: not cap)
+class thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000 MIN_FAULT 150
+0.75 n1 class ALL c 0.38 (raw 0.34 off -0.04 err -0.37) range U(0.36, 0.46) no floor 0.36 covered False | B ALL c 0.40 covered False | falls 0+0 settling 72 walk 240s
+confirmation walk: thresholds ACCEPT 0.997 MARGIN 1.05 MIN_NONE 1000000000
+confirm 0.75 n1: A ALL (second set None) | B ALL (second set None) | second-set falls 0 settling 0 walked False
+size 12 logs 0.75 n1: class ALL c 0.38 (first set 0.38) err -0.37 range U(0.36, 0.46) covered False (no range: not cap)

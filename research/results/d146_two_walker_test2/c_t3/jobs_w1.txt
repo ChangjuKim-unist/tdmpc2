@@ -1,0 +1,15 @@
+logs_w 1 scripts/d107_log_job.sh pall35_n_279362 1.0 279362 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.35
+logs_w 1 scripts/d107_log_job.sh pall35_n_279363 1.0 279363 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.35
+logs_w 1 scripts/d107_log_job.sh pall35_n_279364 1.0 279364 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.35
+logs_w 1 scripts/d107_log_job.sh pall35_n_279365 1.0 279365 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.35
+logs_w 1 scripts/d107_log_job.sh pall35_n_279366 1.0 279366 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.35
+logs_w 1 scripts/d107_log_job.sh pall50_n_279512 1.0 279512 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.50
+logs_w 1 scripts/d107_log_job.sh pall50_n_279513 1.0 279513 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.50
+logs_w 1 scripts/d107_log_job.sh pall50_n_279514 1.0 279514 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.50
+logs_w 1 scripts/d107_log_job.sh pall50_n_279515 1.0 279515 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.50
+logs_w 1 scripts/d107_log_job.sh pall50_n_279516 1.0 279516 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.50
+logs_w 1 scripts/d107_log_job.sh pall75_n_279662 1.0 279662 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.75
+logs_w 1 scripts/d107_log_job.sh pall75_n_279663 1.0 279663 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.75
+logs_w 1 scripts/d107_log_job.sh pall75_n_279664 1.0 279664 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.75
+logs_w 1 scripts/d107_log_job.sh pall75_n_279665 1.0 279665 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.75
+logs_w 1 scripts/d107_log_job.sh pall75_n_279666 1.0 279666 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.75

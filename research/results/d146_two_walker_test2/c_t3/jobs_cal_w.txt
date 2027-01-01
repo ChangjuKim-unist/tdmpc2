@@ -1,0 +1,12 @@
+fcal_w - scripts/d107_log_job.sh vnom_n_293501 1.0 293501 n 70 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:1.0
+fcal_w - scripts/d107_log_job.sh vnom_n_293502 1.0 293502 n 70 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:1.0
+fcal_w - scripts/d107_log_job.sh vnom_n_293503 1.0 293503 n 70 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:1.0
+fcal_w - scripts/d107_log_job.sh vnom_n_293504 1.0 293504 n 70 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:1.0
+fcal_w - scripts/d107_log_job.sh vcap40_n_293511 0.4 293511 n 70 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:1.0
+fcal_w - scripts/d107_log_job.sh vcap40_n_293512 0.4 293512 n 70 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:1.0
+fcal_w - scripts/d107_log_job.sh vcap40_n_293513 0.4 293513 n 70 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:1.0
+fcal_w - scripts/d107_log_job.sh vcap40_n_293514 0.4 293514 n 70 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:1.0
+fcal_w - scripts/d107_log_job.sh vall75_n_293521 1.0 293521 n 70 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.75
+fcal_w - scripts/d107_log_job.sh vall75_n_293522 1.0 293522 n 70 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.75
+fcal_w - scripts/d107_log_job.sh vall75_n_293523 1.0 293523 n 70 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.75
+fcal_w - scripts/d107_log_job.sh vall75_n_293524 1.0 293524 n 70 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.75

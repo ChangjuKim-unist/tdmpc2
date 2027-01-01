@@ -1,0 +1,354 @@
+{
+ "cond": "t2",
+ "nuisance": "friction=0.99,add_mass=-0.6,delay=0",
+ "rows": {
+  "none": {
+   "true": 1.0,
+   "kp": "-",
+   "leg": null,
+   "k": null,
+   "votes": [
+    "none",
+    "none",
+    "none"
+   ],
+   "leg_log": null,
+   "wcls": null,
+   "F": {
+    "route": "none",
+    "outcome": "right",
+    "c": 0.65,
+    "falls": 0,
+    "settling": 0,
+    "walk_s": 120.0
+   },
+   "TW": {
+    "route": "none",
+    "outcome": "right",
+    "c": 0.65,
+    "falls": 0,
+    "settling": 0,
+    "walk_s": 120.0
+   }
+  },
+  "pcap30": {
+   "true": 0.3,
+   "kp": "-",
+   "leg": null,
+   "k": null,
+   "votes": [
+    "cap",
+    "cap",
+    "cap"
+   ],
+   "leg_log": null,
+   "wcls": null,
+   "F": {
+    "route": "cap",
+    "outcome": "wrong",
+    "c": 0.33,
+    "falls": 3,
+    "settling": 422,
+    "walk_s": 300.0
+   },
+   "TW": {
+    "route": "cap",
+    "outcome": "wrong",
+    "c": 0.33,
+    "falls": 3,
+    "settling": 422,
+    "walk_s": 300.0
+   }
+  },
+  "pcap33": {
+   "true": 0.33,
+   "kp": "-",
+   "leg": null,
+   "k": null,
+   "votes": [
+    "cap",
+    "cap",
+    "cap"
+   ],
+   "leg_log": null,
+   "wcls": null,
+   "F": {
+    "route": "cap",
+    "outcome": "right",
+    "c": 0.32,
+    "falls": 1,
+    "settling": 0,
+    "walk_s": 300.0
+   },
+   "TW": {
+    "route": "cap",
+    "outcome": "right",
+    "c": 0.32,
+    "falls": 1,
+    "settling": 0,
+    "walk_s": 300.0
+   }
+  },
+  "pcap36": {
+   "true": 0.36,
+   "kp": "-",
+   "leg": null,
+   "k": null,
+   "votes": [
+    "cap",
+    "cap",
+    "cap"
+   ],
+   "leg_log": null,
+   "wcls": null,
+   "F": {
+    "route": "cap",
+    "outcome": "right",
+    "c": 0.33,
+    "falls": 0,
+    "settling": 0,
+    "walk_s": 300.0
+   },
+   "TW": {
+    "route": "cap",
+    "outcome": "right",
+    "c": 0.33,
+    "falls": 0,
+    "settling": 0,
+    "walk_s": 300.0
+   }
+  },
+  "pcap43": {
+   "true": 0.43,
+   "kp": "-",
+   "leg": null,
+   "k": null,
+   "votes": [
+    "none",
+    "cap",
+    "none"
+   ],
+   "leg_log": null,
+   "wcls": null,
+   "F": {
+    "route": "cap",
+    "outcome": "right",
+    "c": 0.43,
+    "falls": 2,
+    "settling": 0,
+    "walk_s": 300.0
+   },
+   "TW": {
+    "route": "cap",
+    "outcome": "right",
+    "c": 0.43,
+    "falls": 2,
+    "settling": 0,
+    "walk_s": 300.0
+   }
+  },
+  "legFR0": {
+   "true": 0.0,
+   "kp": "FR:0",
+   "leg": "FR",
+   "k": null,
+   "votes": [
+    "FR",
+    "FR",
+    "FR"
+   ],
+   "leg_log": 1,
+   "wcls": null,
+   "F": {
+    "route": "leg:FR",
+    "outcome": "right",
+    "c": null,
+    "falls": 0,
+    "settling": 0,
+    "walk_s": 1.54
+   },
+   "TW": {
+    "route": "leg:FR",
+    "outcome": "right",
+    "c": null,
+    "falls": 0,
+    "settling": 0,
+    "walk_s": 1.54
+   }
+  },
+  "legFL0": {
+   "true": 0.0,
+   "kp": "FL:0",
+   "leg": "FL",
+   "k": null,
+   "votes": [
+    "FL",
+    "FL",
+    "FL"
+   ],
+   "leg_log": 1,
+   "wcls": null,
+   "F": {
+    "route": "leg:FL",
+    "outcome": "right",
+    "c": null,
+    "falls": 0,
+    "settling": 0,
+    "walk_s": 1.04
+   },
+   "TW": {
+    "route": "leg:FL",
+    "outcome": "right",
+    "c": null,
+    "falls": 0,
+    "settling": 0,
+    "walk_s": 1.04
+   }
+  },
+  "legRR0": {
+   "true": 0.0,
+   "kp": "RR:0",
+   "leg": "RR",
+   "k": null,
+   "votes": [
+    "RR",
+    "ALL",
+    "RR"
+   ],
+   "leg_log": 1,
+   "wcls": null,
+   "F": {
+    "route": "leg:RR",
+    "outcome": "right",
+    "c": null,
+    "falls": 0,
+    "settling": 0,
+    "walk_s": 1.04
+   },
+   "TW": {
+    "route": "leg:RR",
+    "outcome": "right",
+    "c": null,
+    "falls": 0,
+    "settling": 0,
+    "walk_s": 1.04
+   }
+  },
+  "legRL0": {
+   "true": 0.0,
+   "kp": "RL:0",
+   "leg": "RL",
+   "k": null,
+   "votes": [
+    "ALL",
+    "RL",
+    "RL"
+   ],
+   "leg_log": 1,
+   "wcls": null,
+   "F": {
+    "route": "leg:RL",
+    "outcome": "right",
+    "c": null,
+    "falls": 0,
+    "settling": 0,
+    "walk_s": 1.04
+   },
+   "TW": {
+    "route": "leg:RL",
+    "outcome": "right",
+    "c": null,
+    "falls": 0,
+    "settling": 0,
+    "walk_s": 1.04
+   }
+  },
+  "pall35": {
+   "true": 0.35,
+   "kp": "ALL:0.35",
+   "leg": null,
+   "k": 1,
+   "votes": [
+    "ALL",
+    "ALL",
+    "ALL"
+   ],
+   "leg_log": null,
+   "wcls": "ALL",
+   "F": {
+    "route": "allens",
+    "outcome": "right",
+    "c": 0.36,
+    "falls": 187,
+    "settling": 1623,
+    "walk_s": 240.0
+   },
+   "TW": {
+    "route": "allens",
+    "outcome": "right",
+    "c": 0.37,
+    "falls": 35,
+    "settling": 408,
+    "walk_s": 240.0
+   }
+  },
+  "pall50": {
+   "true": 0.5,
+   "kp": "ALL:0.50",
+   "leg": null,
+   "k": 1,
+   "votes": [
+    "ALL",
+    "ALL",
+    "ALL"
+   ],
+   "leg_log": null,
+   "wcls": "ALL",
+   "F": {
+    "route": "allens",
+    "outcome": "right",
+    "c": 0.36,
+    "falls": 16,
+    "settling": 50,
+    "walk_s": 240.0
+   },
+   "TW": {
+    "route": "allens",
+    "outcome": "right",
+    "c": 0.4,
+    "falls": 2,
+    "settling": 24,
+    "walk_s": 240.0
+   }
+  },
+  "pall75": {
+   "true": 0.75,
+   "kp": "ALL:0.75",
+   "leg": null,
+   "k": 3,
+   "votes": [
+    "cap",
+    "none",
+    "ALL"
+   ],
+   "leg_log": null,
+   "wcls": "ALL",
+   "F": {
+    "route": "guard",
+    "outcome": "fallback",
+    "c": 0.1,
+    "falls": 0,
+    "settling": 0,
+    "walk_s": 180.0
+   },
+   "TW": {
+    "route": "allens",
+    "outcome": "right",
+    "c": 0.62,
+    "falls": 0,
+    "settling": 0,
+    "walk_s": 240.0
+   }
+  }
+ }
+}

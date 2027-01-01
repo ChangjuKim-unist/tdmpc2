@@ -1,0 +1,11 @@
+|칸|뒤 리셋 정지 구간|R 맞음|첫 정지 끝 기울기 중앙값 (도)|뒤 정지 끝 기울기 중앙값 (도)|
+|---|---:|---:|---:|---:|
+|pall35_n|0|-|18|-|
+|pall35o36_n|46|100%|17|18|
+|pall50_n|0|-|17|-|
+|pall50o36_n|7|100%|19|20|
+|pall75_n|0|-|1|-|
+|pall75o36_n|4|100%|20|19|
+|pcap30_n|15|100%|13|15|
+
+R ok (72 of 72 later post-reset holds start from the slot's first joint state)

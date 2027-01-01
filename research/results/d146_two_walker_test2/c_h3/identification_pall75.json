@@ -1,0 +1,72 @@
+{
+ "n1": {
+  "cond": "n",
+  "true": 0.75,
+  "known": 0.36,
+  "read": "lb0.002",
+  "ident_logs": [
+   "pall75_n_283661",
+   "pall75_n_283662",
+   "pall75_n_283663",
+   "pall75_n_283664",
+   "pall75_n_283665",
+   "pall75_n_283666"
+  ],
+  "offset_logs": [
+   "pall75o36_n_283761",
+   "pall75o36_n_283762",
+   "pall75o36_n_283763",
+   "pall75o36_n_283764",
+   "pall75o36_n_283765",
+   "pall75o36_n_283766"
+  ],
+  "A": {
+   "c": 0.38,
+   "raw": 0.36,
+   "offset": -0.02,
+   "err": -0.37,
+   "cls": "ALL",
+   "ticks": 150,
+   "undecided": false,
+   "lo": 0.36,
+   "lo_nofloor": 0.36,
+   "covered": false,
+   "faults": 6,
+   "confirm_missing": true,
+   "confirm": null,
+   "unconfirmed": false
+  },
+  "B": {
+   "c": 0.42,
+   "raw": 0.41,
+   "offset": -0.01,
+   "err": -0.33,
+   "cls": "ALL",
+   "ticks": 5964,
+   "undecided": true,
+   "lo": 0.4,
+   "lo_nofloor": 0.4,
+   "covered": false,
+   "faults": 6,
+   "confirm_missing": true,
+   "confirm": null,
+   "unconfirmed": false
+  },
+  "falls_ident": 0,
+  "falls_offset": 0,
+  "settling": 192,
+  "walk_s": 240.0,
+  "confirm_logs": [
+   "pall75_n_283711",
+   "pall75_n_283712",
+   "pall75_n_283713",
+   "pall75_n_283714",
+   "pall75_n_283715",
+   "pall75_n_283716"
+  ],
+  "falls_confirm_all": 0,
+  "settling_confirm_all": 0,
+  "falls_confirm": 0,
+  "settling_confirm": 0
+ }
+}

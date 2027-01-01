@@ -1,0 +1,29 @@
+# 설계 146 · 두 걷기 정책 식별, 시험 교란 (t2 t3 h3), 새 시드, 로컬
+
+## 고장 무리별 식별 걷기 낙상 (세션 합)
+|무리|세션|F 걷기 낙상|TW 걷기 낙상|F 정지 구간 낙상|TW 정지 구간 낙상|F 판정까지 걷기 (초)|TW 판정까지 걷기 (초)|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|고장 없음|3|0|0|0|0|360|360|
+|상한|12|30|45|11536|11680|3340|3440|
+|다리 K_p 0|12|1|1|0|0|15|15|
+|ALL K_p|9|618|153|6124|2588|2100|2160|
+
+## 전환된 세션
+|칸 · 조건|전환 k|W 종류|F 경로 · 결과|TW 경로 · 결과|F c|TW c|F 낙상|TW 낙상|
+|---|---:|---|---|---|---:|---:|---:|---:|
+|pall35 · t2|1|ALL|allens · right|allens · right|0.36|0.37|187|35|
+|pall50 · t2|1|ALL|allens · right|allens · right|0.36|0.40|16|2|
+|pall75 · t2|3|ALL|guard · fallback|allens · right|0.10|0.62|0|0|
+|pall35 · t3|1|ALL|allens · right|allens · right|0.36|0.36|156|32|
+|pall50 · t3|1|ALL|allens · right|allens · right|0.36|0.45|0|1|
+|pall75 · t3|1|ALL|allens · right|allens · right|0.38|0.39|0|0|
+|pcap30 · h3|1|cap|guard · fallback|guard · fallback|0.06|0.06|9|24|
+|pall35 · h3|1|ALL|allens · right|allens · right|0.36|0.39|138|61|
+|pall50 · h3|1|ALL|allens · right|allens · right|0.36|0.47|121|18|
+|pall75 · h3|1|ALL|allens · right|allens · right|0.38|0.41|0|4|
+
+T1 met: ALL 무리 식별 걷기 낙상 TW 153 대 F 618 (허용 309.0)
+T2 met: 결과가 나빠진 세션 0개
+T3 not met: ALL이 아닌 세션 식별 걷기 낙상 TW 46 대 F 31 (허용 39)
+
+VERDICT T1 met · T2 met · T3 not met -> FAIL
