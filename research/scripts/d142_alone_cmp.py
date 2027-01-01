@@ -1,8 +1,13 @@
 """Design 142 alone-rerun audit (infrastructure check for two jobs per GPU; d142_alone_audit.sh): compare an original output with its
 rerun alone on a GPU. log ORIG RERUN: the slots s03 and s06 (every .npz array exactly equal, every other file byte-equal except run.log,
 image-id.txt, lock) and truth.txt. eval ORIG RERUN: planner_eval.json rows and quality exactly equal. Prints one line per item
-("IDENTICAL ..." or "DIFFERS ..."); exit 1 if any differs. Usage: d142_alone_cmp.py log|eval ORIG RERUN [log|eval ORIG RERUN ...]"""
+("IDENTICAL ..." or "DIFFERS ..."); exit 1 if any differs. Usage: d142_alone_cmp.py log|eval ORIG RERUN [log|eval ORIG RERUN ...]
+Design 147 option D142_TOL (main-session tolerance of 2027-01-01; unset = exact comparison as design 142): an evaluation whose rows differ
+only within tolerance passes as "WITHIN TOL": per row the falls (active_falls, total_falls) and the planner seeds are identical and the
+returns (first_return, first_controlled_return, active_return) differ by at most D142_TOL; quality is not judged.
+Log jobs must still be identical at array level."""
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -39,21 +44,41 @@ def log_diff(a, b):
     return bad, len(files)
 
 
+TOL = float(os.environ["D142_TOL"]) if os.environ.get("D142_TOL") else None  # design 147
+RET = ("first_return", "first_controlled_return", "active_return")
+EXACT = ("active_falls", "total_falls", "planner_seed", "speed")
+
+
 def eval_diff(a, b):
     da, db = (json.loads((p / "planner_eval.json").read_text()) for p in (a, b))
     bad = [k for k, x, y in (("rows", da["rows"], db["rows"]), ("quality", da["protocol"]["quality"], db["protocol"]["quality"])) if x != y]
-    return bad, len(da["rows"])
+    if TOL is None or not bad:
+        return bad, len(da["rows"])
+    ra, rb = da["rows"], db["rows"]  # design 147: tolerance
+    if len(ra) != len(rb) or any(x.get(k) != y.get(k) for x, y in zip(ra, rb) for k in EXACT):
+        return ["falls or seeds differ"], len(ra)
+    md = max(abs(float(x[k]) - float(y[k])) for x, y in zip(ra, rb) for k in RET)
+    if md > TOL + 1e-12:
+        return [f"return differs by {md:.3f} > {TOL}"], len(ra)
+    return [f"WITHIN TOL: falls and seeds equal, max return difference {md:.3f}"], len(ra)
 
 
 def main():
-    args, n_bad, n = sys.argv[1:], 0, 0
+    args, n_bad, n, n_tol = sys.argv[1:], 0, 0, 0
     for i in range(0, len(args), 3):
         mode, a, b = args[i], Path(args[i + 1]), Path(args[i + 2])
         bad, m = (log_diff if mode == "log" else eval_diff)(a, b)
+        tol = len(bad) == 1 and bad[0].startswith("WITHIN TOL")  # design 147
         n += 1
-        n_bad += bool(bad)
-        print(("DIFFERS " if bad else "IDENTICAL ") + f"{mode} {a} ({m} {'files' if mode == 'log' else 'rows'})" + (": " + "; ".join(bad[:5]) if bad else ""))
-    print(f"ALONE AUDIT {'identical' if not n_bad else 'MISMATCH'}: {n - n_bad} of {n} identical")
+        n_bad += bool(bad) and not tol
+        n_tol += tol
+        print(("WITHIN TOL " if tol else "DIFFERS " if bad else "IDENTICAL ") + f"{mode} {a} ({m} {'files' if mode == 'log' else 'rows'})"
+              + (": " + "; ".join(bad[:5]) if bad else ""))
+    if TOL is None:
+        print(f"ALONE AUDIT {'identical' if not n_bad else 'MISMATCH'}: {n - n_bad} of {n} identical")
+    else:
+        print(f"ALONE AUDIT {'within tolerance' if not n_bad else 'MISMATCH'} (tolerance {TOL}): {n - n_bad - n_tol} identical, {n_tol} within "
+              f"tolerance, {n_bad} outside, of {n}")
     sys.exit(1 if n_bad else 0)
 
 

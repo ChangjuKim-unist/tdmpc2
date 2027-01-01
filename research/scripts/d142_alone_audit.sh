@@ -7,6 +7,8 @@
 # It also counts PhysX GPU errors: errored slot runs / all slot runs (current, renamed *.physx*, *.incomplete*) and errored evaluation
 # runs / all evaluation runs (run*.log), and the reruns (physx_retry.txt resubmissions and renames, failures.txt attempts).
 # Writes RUN/alone_audit/{sample.txt, compare.txt, physx.txt}; exit 1 on any mismatch.
+# Design 147 options (unset = design 142): D142_CMP_DIR = folder of d142_alone_cmp.py (default DESIGN_DIR/run/scripts); D142_TOL = the
+# evaluation tolerance of d142_alone_cmp.py (passed to it).
 # Usage (gpu1 host, in the design run dir): d142_alone_audit.sh DESIGN_DIR OFF [NLOGJOBS NEVALS RNGSEED]
 set -uo pipefail
 D=$1; OFF=$2; NL=${3:-4}; NE=${4:-8}; SEED=${5:-142}
@@ -76,7 +78,7 @@ while read -r kind name line; do
     if [[ $kind == log ]]; then args+=(log "/d/c_$name/logs/$2" "/a/c_$name/logs/$2")
     else args+=(eval "/d/c_$name/eval/$6/$8/$3_$5_s$9" "/a/c_$name/eval/$6/$8/$3_$5_s$9"); fi
 done < "$A/sample.txt"
-docker run --rm -v "$D:/d:ro" -v "$A:/a:ro" -v "$D/run/scripts:/s:ro" simdist:latest python /s/d142_alone_cmp.py "${args[@]}" > "$A/compare.txt" 2>&1
+docker run --rm -e "D142_TOL=${D142_TOL:-}" -v "$D:/d:ro" -v "$A:/a:ro" -v "${D142_CMP_DIR:-$D/run/scripts}:/s:ro" simdist:latest python /s/d142_alone_cmp.py "${args[@]}" > "$A/compare.txt" 2>&1
 st=$?
 tail -1 "$A/compare.txt"
 exit $st
