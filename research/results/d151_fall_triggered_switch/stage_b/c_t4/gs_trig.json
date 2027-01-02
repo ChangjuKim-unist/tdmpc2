@@ -1,0 +1,78 @@
+{
+ "none": {
+  "j": null,
+  "block": null,
+  "pos": null,
+  "leg_block": null
+ },
+ "pcap30": {
+  "j": null,
+  "block": null,
+  "pos": null,
+  "leg_block": null
+ },
+ "pcap33": {
+  "j": null,
+  "block": null,
+  "pos": null,
+  "leg_block": null
+ },
+ "pcap36": {
+  "j": null,
+  "block": null,
+  "pos": null,
+  "leg_block": null
+ },
+ "pcap43": {
+  "j": null,
+  "block": null,
+  "pos": null,
+  "leg_block": null
+ },
+ "legFR0": {
+  "j": null,
+  "block": null,
+  "pos": null,
+  "leg_block": 1
+ },
+ "legFL0": {
+  "j": null,
+  "block": null,
+  "pos": null,
+  "leg_block": 1
+ },
+ "legRR0": {
+  "j": null,
+  "block": null,
+  "pos": null,
+  "leg_block": 1
+ },
+ "legRL0": {
+  "j": null,
+  "block": null,
+  "pos": null,
+  "leg_block": 1
+ },
+ "pall35": {
+  "j": 1,
+  "block": 1,
+  "pos": [
+   0,
+   "s03",
+   399
+  ],
+  "leg_block": null
+ },
+ "pall50": {
+  "j": null,
+  "block": null,
+  "pos": null,
+  "leg_block": null
+ },
+ "pall75": {
+  "j": null,
+  "block": null,
+  "pos": null,
+  "leg_block": null
+ }
+}

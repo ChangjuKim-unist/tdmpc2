@@ -1,0 +1,26 @@
+model F_V n A: ['vnom_n_347301', 'vnom_n_347302', 'vcap40_n_347311', 'vcap40_n_347312', 'vall75_n_347321', 'vall75_n_347322']
+model F_V n B: ['vnom_n_347303', 'vnom_n_347304', 'vcap40_n_347313', 'vcap40_n_347314', 'vall75_n_347323', 'vall75_n_347324']
+model F_V 0 A: ['vnom_0_347001', 'vnom_0_347002', 'vcap40_0_347011', 'vcap40_0_347012', 'vall75_0_347021', 'vall75_0_347022']
+model F_V 0 B: ['vnom_0_347003', 'vnom_0_347004', 'vcap40_0_347013', 'vcap40_0_347014', 'vall75_0_347023', 'vall75_0_347024']
+pall35_n_367362 done
+pall35_n_367363 done
+pall35_n_367364 done
+pall35_n_367365 done
+pall35_n_367366 done
+pall35o36_n_367461 done
+pall35o36_n_367462 done
+pall35o36_n_367463 done
+pall35o36_n_367464 done
+pall35o36_n_367465 done
+pall35o36_n_367466 done
+pall50_n_367512 done
+pall50_n_367513 done
+pall50_n_367514 done
+pall50_n_367515 done
+pall50_n_367516 done
+pall50o36_n_367611 done
+pall50o36_n_367612 done
+pall50o36_n_367613 done
+pall50o36_n_367614 done
+pall50o36_n_367615 done
+pall50o36_n_367616 done

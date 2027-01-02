@@ -1,0 +1,4 @@
+Error: No such object: c2c28cdac386
+Error: No such object: e98938d763e9
+missing method evaluations (27 of 28)
+2027-01-02T20:30:23+09:00 t4: test: routes allens 3 cap 1 guard 6 none 2; CHECK ok evals t4: 40 evaluations

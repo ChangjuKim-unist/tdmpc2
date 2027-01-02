@@ -1,0 +1,11 @@
+2027-01-02T11:46:40+09:00 t4: ident starting (index 9, letter n, set test, calibration new, nuisance friction=0.47,add_mass=-0.6,delay=1, eval offset 151000)
+PhysX GPU error in /mnt/newssd/cjkim/td/d151/c_t4/logs/legFL00_n_370913/s06
+PhysX GPU error in /mnt/newssd/cjkim/td/d151/c_t4/logs/legFL00_n_370913/s06
+Error: No such object: b326a308090c
+Error: No such object: b0441d49ae92
+Error: No such object: cf5d4ddfcba8
+2027-01-02T14:40:35+09:00 t4: finished calibration and first-set logs (72), fixed arms 24 of 24
+Error: No such object: ce2fdbd8042a
+Error: No such object: 255551473e11
+2027-01-02T15:52:31+09:00 t4: identification: 54 phase-2 lines; SESSIONS fired 4 of 12
+2027-01-02T15:52:43+09:00 t4: checks: CHECK ok logs t4: 126 logs · SEEDS distinct (21 cells) · R ok (227 of 227 later post-reset holds start from the slot's first joint state); ranges used d96_k032 

@@ -1,0 +1,11 @@
+2027-01-02T11:46:40+09:00 h3: ident starting (index 10, letter n, set test, calibration new, nuisance friction=1.0,add_mass=1.0,delay=0, eval offset 151000)
+PhysX GPU error in /mnt/newssd/cjkim/td/d151/c_h3/logs/pcap33_n_372316/s06
+PhysX GPU error in /mnt/newssd/cjkim/td/d151/c_h3/logs/pcap33_n_372316/s06
+Error: No such object: 72c29a495a0c
+PhysX GPU error in /mnt/newssd/cjkim/td/d151/c_h3/logs/legFR00_n_372763/s03
+PhysX GPU error in /mnt/newssd/cjkim/td/d151/c_h3/logs/legFR00_n_372763/s03
+missing first-set logs (71 of 72)
+2027-01-02T15:55:02+09:00 h3: ident starting (index 10, letter n, set test, calibration new, nuisance friction=1.0,add_mass=1.0,delay=0, eval offset 151000)
+2027-01-02T15:55:02+09:00 h3: finished calibration and first-set logs (72), fixed arms 24 of 24
+2027-01-02T18:43:33+09:00 h3: identification: 60 phase-2 lines; SESSIONS fired 4 of 12
+2027-01-02T18:43:45+09:00 h3: checks: CHECK ok logs h3: 132 logs · SEEDS distinct (20 cells) · R ok (388 of 388 later post-reset holds start from the slot's first joint state); ranges used d95_k031 d96_k032 

@@ -1,0 +1,50 @@
+2027-01-02T12:06:47+09:00 renamed c_t3/logs/pcap30_n_368166/s06 -> s06.physx1798859207 (PhysX GPU error)
+2027-01-02T12:06:47+09:00   scheduler for pcap30_n_368166 still alive (its next attempt recollects)
+2027-01-02T12:19:55+09:00 renamed c_t3/logs/pcap30_n_368166/s06 -> s06.physx1798859995 (PhysX GPU error)
+2027-01-02T12:19:55+09:00 resubmitted in t3: scripts/d107_log_job.sh pcap30_n_368166 0.3 368166 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 ALL:1.0
+2027-01-02T13:04:30+09:00 renamed c_t4/logs/legFL00_n_370913/s06 -> s06.physx1798862670 (PhysX GPU error)
+2027-01-02T13:04:30+09:00 resubmitted in t4: scripts/d107_log_job.sh legFL00_n_370913 1.0 370913 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 FL:0
+2027-01-02T13:10:40+09:00 renamed c_t1/logs/legFR00_n_364765/s06 -> s06.physx1798863040 (PhysX GPU error)
+2027-01-02T13:10:40+09:00 resubmitted in t1: scripts/d107_log_job.sh legFR00_n_364765 1.0 364765 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 FR:0
+2027-01-02T13:18:53+09:00 renamed c_t1/logs/legFL00_n_364915/s06 -> s06.physx1798863533 (PhysX GPU error)
+2027-01-02T13:18:53+09:00 resubmitted in t1: scripts/d107_log_job.sh legFL00_n_364915 1.0 364915 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 FL:0
+2027-01-02T13:23:01+09:00 renamed c_t2/logs/legRR00_n_367065/s03 -> s03.physx1798863781 (PhysX GPU error)
+2027-01-02T13:23:01+09:00   scheduler for legRR00_n_367065 still alive (its next attempt recollects)
+2027-01-02T13:33:17+09:00 renamed c_t4/logs/legFR00_n_370762/s03 -> s03.physx1798864397 (PhysX GPU error)
+2027-01-02T13:33:17+09:00 resubmitted in t4: scripts/d107_log_job.sh legFR00_n_370762 1.0 370762 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 FR:0
+2027-01-02T14:51:04+09:00 renamed c_h3/logs/pcap33_n_372316/s06 -> s06.physx1798869064 (PhysX GPU error)
+2027-01-02T14:51:04+09:00 resubmitted in h3: scripts/d107_log_job.sh pcap33_n_372316 0.33 372316 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 ALL:1.0
+2027-01-02T15:03:13+09:00 renamed c_h3/logs/pcap30_n_372164/s03 -> s03.physx1798869793 (PhysX GPU error)
+2027-01-02T15:03:13+09:00   scheduler for pcap30_n_372164 still alive (its next attempt recollects)
+2027-01-02T15:04:22+09:00 renamed c_h3/logs/legFR00_n_372763/s03 -> s03.physx1798869862 (PhysX GPU error)
+2027-01-02T15:04:22+09:00 resubmitted in h3: scripts/d107_log_job.sh legFR00_n_372763 1.0 372763 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 FR:0
+2027-01-02T15:27:32+09:00 renamed c_t2/eval/1.00/0/pall35-d135_all_ens_n_s151000 -> pall35-d135_all_ens_n_s151000.physx1798871252 (PhysX GPU error)
+2027-01-02T15:27:32+09:00 resubmitted in t2: scripts/d140_ev_job.sh s pall35-d135_all_ens d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4 n 1.00 ALL:0.35 0 151000
+2027-01-02T15:52:43+09:00 solo rerun in t2: scripts/d107_log_job.sh legRR00_n_367065 1.0 367065 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 RR:0
+2027-01-02T18:52:10+09:00 renamed c_h3/eval/0.30/1/pcap30-d122_t030_ens_n_s151000 -> pcap30-d122_t030_ens_n_s151000.physx1798883530 (PhysX GPU error)
+2027-01-02T18:52:10+09:00 resubmitted in h3: scripts/d140_ev_job.sh s pcap30-d122_t030_ens d122_t030_p4,d122_t030_p5,d122_t030_p6,d122_t030_p7 n 0.30 - 1 151000
+2027-01-02T19:38:14+09:00 renamed c_t4/eval/0.36/0/pcap36-d96_k032_ens_n_s151000 -> pcap36-d96_k032_ens_n_s151000.physx1798886294 (PhysX GPU error)
+2027-01-02T19:38:14+09:00 resubmitted in t4: scripts/d140_ev_job.sh s pcap36-d96_k032_ens d96_k032_p1,d96_k032_p2,d96_k032_p3,d96_k032_p4 n 0.36 - 0 151000
+2027-01-02T19:39:23+09:00 renamed c_h3/eval/0.33/1/pcap33-d122_t030_ens_n_s151000 -> pcap33-d122_t030_ens_n_s151000.physx1798886362 (PhysX GPU error)
+2027-01-02T19:39:23+09:00 resubmitted in h3: scripts/d140_ev_job.sh s pcap33-d122_t030_ens d122_t030_p4,d122_t030_p5,d122_t030_p6,d122_t030_p7 n 0.33 - 1 151000
+2027-01-02T19:40:45+09:00 renamed c_h3/eval/0.30/0/pcap30-d122_t030_ens_n_s151000 -> pcap30-d122_t030_ens_n_s151000.physx1798886445 (PhysX GPU error)
+2027-01-02T19:40:46+09:00 resubmitted in h3: scripts/d140_ev_job.sh s pcap30-d122_t030_ens d122_t030_p4,d122_t030_p5,d122_t030_p6,d122_t030_p7 n 0.30 - 0 151000
+2027-01-02T19:40:57+09:00 renamed c_t2/eval/0.43/0/pcap43-d119_k099_ens_n_s151000 -> pcap43-d119_k099_ens_n_s151000.physx1798886457 (PhysX GPU error)
+2027-01-02T19:40:57+09:00 resubmitted in t2: scripts/d140_ev_job.sh s pcap43-d119_k099_ens d119_k099_p1,d119_k099_p2,d119_k099_p3,d119_k099_p4 n 0.43 - 0 151000
+2027-01-02T19:45:58+09:00 renamed c_t2/eval/0.30/1/pcap30-d122_t030_ens_n_s151000 -> pcap30-d122_t030_ens_n_s151000.physx1798886758 (PhysX GPU error)
+2027-01-02T19:45:58+09:00 resubmitted in t2: scripts/d140_ev_job.sh s pcap30-d122_t030_ens d122_t030_p4,d122_t030_p5,d122_t030_p6,d122_t030_p7 n 0.30 - 1 151000
+2027-01-02T19:50:49+09:00 renamed c_t1/eval/0.43/0/pcap43-d119_k099_ens_n_s151000 -> pcap43-d119_k099_ens_n_s151000.physx1798887049 (PhysX GPU error)
+2027-01-02T19:50:49+09:00 resubmitted in t1: scripts/d140_ev_job.sh s pcap43-d119_k099_ens d119_k099_p1,d119_k099_p2,d119_k099_p3,d119_k099_p4 n 0.43 - 0 151000
+2027-01-02T19:52:02+09:00 renamed c_t1/eval/0.43/1/pcap43-d119_k099_ens_n_s151000 -> pcap43-d119_k099_ens_n_s151000.physx1798887122 (PhysX GPU error)
+2027-01-02T19:52:02+09:00 resubmitted in t1: scripts/d140_ev_job.sh s pcap43-d119_k099_ens d119_k099_p1,d119_k099_p2,d119_k099_p3,d119_k099_p4 n 0.43 - 1 151000
+2027-01-02T20:08:55+09:00 renamed c_t3/eval/0.30/1/pcap30-d95_k031_ens_n_s151000 -> pcap30-d95_k031_ens_n_s151000.physx1798888135 (PhysX GPU error)
+2027-01-02T20:08:55+09:00 resubmitted in t3: scripts/d140_ev_job.sh s pcap30-d95_k031_ens d95_k031_p1,d95_k031_p2,d95_k031_p3,d95_k031_p4 n 0.30 - 1 151000
+2027-01-02T20:28:28+09:00 renamed c_t3/eval/0.30/0/pcap30-d95_k031_ens_n_s151000 -> pcap30-d95_k031_ens_n_s151000.physxTS1798889308 (PhysX GPU error)
+2027-01-02T20:28:28+09:00 solo rerun in t3: scripts/d140_ev_job.sh s pcap30-d95_k031_ens d95_k031_p1,d95_k031_p2,d95_k031_p3,d95_k031_p4 n 0.30 - 0 151000
+2027-01-02T21:09:22+09:00 /mnt/newssd/cjkim/td/d151/c_t4: renamed logs_w/pall35o36_n_371461/s06 -> s06.physxTS1798891762 (PhysX GPU error)
+2027-01-02T21:09:22+09:00 /mnt/newssd/cjkim/td/d151/c_t4: solo retry scripts/d107_log_job.sh pall35o36_n_371461 0.36 371461 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.35
+2027-01-02T21:09:22+09:00 /mnt/newssd/cjkim/td/d151/c_t4: renamed logs_w/pall35o36_n_371462/s06 -> s06.physxTS1798891762 (PhysX GPU error)
+2027-01-02T21:09:22+09:00 /mnt/newssd/cjkim/td/d151/c_t4: solo retry scripts/d107_log_job.sh pall35o36_n_371462 0.36 371462 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.35
+2027-01-02T21:45:49+09:00 /mnt/newssd/cjkim/td/d151/c_h3: renamed logs_w/pall50o36_n_373612/s06 -> s06.physxTS1798893949 (PhysX GPU error)
+2027-01-02T21:45:49+09:00 /mnt/newssd/cjkim/td/d151/c_h3: solo retry scripts/d107_log_job.sh pall50o36_n_373612 0.36 373612 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.50
+2027-01-02T22:19:57+09:00 physx retry loop ends

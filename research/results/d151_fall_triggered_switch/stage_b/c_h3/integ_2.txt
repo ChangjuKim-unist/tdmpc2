@@ -1,0 +1,55 @@
+check: fast rule equals d90_lib decide_first in 200 of 200 random sets
+
+leg decision T 50 · a 0.85 · m 1.02 (model L); cap line ACCEPT 0.997 · MARGIN 1.05, walk 10 s per slot, vote 3, second set slots s03; random 6-log sets 2000
+
+|무리 · 조건|로그|로그당 걷기 낙상|로그당 정지 구간 낙상|로그당 걷는 시간 (초)|
+|---|---:|---:|---:|---:|
+|legFL00 · n|6|2.83|0.00|20|
+|legFR00 · n|6|5.17|0.00|20|
+|legRL00 · n|6|4.67|0.00|20|
+|legRR00 · n|6|4.33|0.00|20|
+|none100 · n|6|0.00|0.00|20|
+|pall35 · n|6|14.17|147.67|20|
+|pall35o36 · n|6|7.67|253.83|20|
+|pall50 · n|6|6.33|0.00|20|
+|pall50o36 · n|6|13.17|123.00|20|
+|pall75 · n|6|0.00|0.00|20|
+|pcap30 · n|12|1.33|24.92|15|
+|pcap33 · n|12|0.75|30.75|15|
+|pcap36 · n|36|0.19|26.94|18|
+|pcap43 · n|12|0.00|0.00|15|
+skip ('legFL00', 'n'): 6 logs (< 12)
+skip ('legFR00', 'n'): 6 logs (< 12)
+skip ('legRL00', 'n'): 6 logs (< 12)
+skip ('legRR00', 'n'): 6 logs (< 12)
+skip ('none100', 'n'): 6 logs (< 12)
+skip ('pall35', 'n'): 6 logs (< 12)
+skip ('pall35o36', 'n'): 6 logs (< 12)
+skip ('pall50', 'n'): 6 logs (< 12)
+skip ('pall50o36', 'n'): 6 logs (< 12)
+skip ('pall75', 'n'): 6 logs (< 12)
+
+|무리 · 조건|경로 none|경로 cap|경로 guard (G)|경로 다리 선생 (맞는 다리 · 틀린 다리)|
+|---|---:|---:|---:|---:|
+|pcap30 · n|0.0%|67.5%|24.2%|8.2% (0.0% · 8.2%)|
+|pcap33 · n|0.0%|100.0%|0.0%|0.0% (0.0% · 0.0%)|
+|pcap36 · n|0.0%|100.0%|0.0%|0.0% (0.0% · 0.0%)|
+|pcap43 · n|0.0%|100.0%|0.0%|0.0% (0.0% · 0.0%)|
+L3 not met (다리가 아닌 묶음의 다리 판정: pcap30·n 8.2%, pcap33·n 0.0%, pcap36·n 0.0%, pcap43·n 0.0%, 한도 1%)
+
+|파일 · 세션|조건|다리 판정 (첫 묶음)|
+|---|---|---|
+|identification_legFL0 · n1|n|FL (로그 1, s03, 틱 104)|
+|identification_legFR0 · n1|n|FR (로그 1, s03, 틱 154)|
+|identification_legRL0 · n1|n|RL (로그 1, s03, 틱 76)|
+|identification_legRR0 · n1|n|RR (로그 1, s03, 틱 76)|
+|identification_none · n1|n|없음|
+|identification_pall35 · n1|n|없음|
+|identification_pall50 · n1|n|없음|
+|identification_pall75 · n1|n|없음|
+|identification_pcap30 · n1|n|없음|
+|identification_pcap33 · n1|n|없음|
+|identification_pcap36 · n1|n|없음|
+|identification_pcap43 · n1|n|없음|
+
+SESSIONS fired 4 of 12

@@ -1,0 +1,13 @@
+IDENTICAL log /d/c_t3/logs_w/pall75_n_369665 (11 files)
+IDENTICAL log /d/c_t4/fcal_w/vall75_n_347523 (11 files)
+IDENTICAL log /d/c_t1/fcal_w/vall75_0_347022 (11 files)
+IDENTICAL log /d/c_t2/logs_w/pall35o36_n_367461 (11 files)
+IDENTICAL eval /d/c_t3/eval/1.00/0/pall50-d135_all_ens_n_s151000 (12 rows)
+IDENTICAL eval /d/c_t4/eval/1.00/1/pall35-d135_all_ens_n_s151000 (12 rows)
+WITHIN TOL eval /d/c_t4/eval/1.00/1/pall75-d135_all_ens_n_s151000 (12 rows): WITHIN TOL: falls and seeds equal, max return difference 0.001
+IDENTICAL eval /d/c_t1/eval/1.00/1/pall35-d135_all_ens_n_s151000 (12 rows)
+IDENTICAL eval /d/c_t2/eval/1.00/1/pall35-d135_all_ens_n_s151000 (12 rows)
+IDENTICAL eval /d/c_t3/eval/1.00/1/pall35-d135_all_ens_n_s151000 (12 rows)
+WITHIN TOL eval /d/c_t4/eval/1.00/1/pall50-d135_all_ens_n_s151000 (12 rows): WITHIN TOL: falls and seeds equal, max return difference 0.002
+WITHIN TOL eval /d/c_h3/eval/1.00/1/pall50-d135_all_ens_n_s151000 (12 rows): WITHIN TOL: falls and seeds equal, max return difference 0.198
+ALONE AUDIT within tolerance (tolerance 1.0): 9 identical, 3 within tolerance, 0 outside, of 12

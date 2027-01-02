@@ -1,0 +1,1 @@
+G h3: switched 3, W class ALL 3, E+W 0, policy differs from E 0; evaluation lines 0

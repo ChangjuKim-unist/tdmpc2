@@ -1,0 +1,6 @@
+d1 friction=0.80,add_mass=1.5,delay=0
+d2 friction=0.53,add_mass=1.4,delay=0
+t1 friction=0.68,add_mass=-0.1,delay=1
+t2 friction=0.99,add_mass=-0.6,delay=0
+t3 friction=0.42,add_mass=0.6,delay=0
+t4 friction=0.47,add_mass=-0.6,delay=1

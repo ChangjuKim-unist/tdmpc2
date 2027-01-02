@@ -1,0 +1,5 @@
+IDENTICAL log /d/c_h3/logs_w2/pcap36_n_372264 (11 files)
+IDENTICAL log /d/c_h3/logs_w2/pcap36_n_372261 (11 files)
+IDENTICAL log /d/c_h3/logs_w2/pcap30_n_372163 (11 files)
+IDENTICAL log /d/c_h3/logs_w2/pcap36_n_372266 (11 files)
+ALONE AUDIT within tolerance (tolerance 1.0): 4 identical, 0 within tolerance, 0 outside, of 4

@@ -1,0 +1,13 @@
+log t3 logs_w 1 scripts/d107_log_job.sh pall75_n_369665 1.0 369665 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.75
+log t4 fcal_w - scripts/d107_log_job.sh vall75_n_347523 1.0 347523 n 70 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.75
+log t1 fcal_w - scripts/d107_log_job.sh vall75_0_347022 1.0 347022 0 70 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.75
+log t2 logs_w 1 scripts/d107_log_job.sh pall35o36_n_367461 0.36 367461 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.35
+eval t3 scripts/d140_ev_job.sh s pall50-d135_all_ens d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4 n 1.00 ALL:0.50 0 151000
+eval t4 scripts/d140_ev_job.sh s pall35-d135_all_ens d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4 n 1.00 ALL:0.35 1 151000
+eval t4 scripts/d140_ev_job.sh s pall75-d135_all_ens d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4 n 1.00 ALL:0.75 1 151000
+eval t1 scripts/d140_ev_job.sh s pall35-d135_all_ens d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4 n 1.00 ALL:0.35 1 151000
+eval t2 scripts/d140_ev_job.sh s pall35-d135_all_ens d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4 n 1.00 ALL:0.35 1 151000
+eval t3 scripts/d140_ev_job.sh s pall35-d135_all_ens d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4 n 1.00 ALL:0.35 1 151000
+eval t4 scripts/d140_ev_job.sh s pall50-d135_all_ens d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4 n 1.00 ALL:0.50 1 151000
+eval h3 scripts/d140_ev_job.sh s pall50-d135_all_ens d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4 n 1.00 ALL:0.50 1 151000
+# drawn with random.Random(147) from 207 log jobs and 24 new evaluations of this design

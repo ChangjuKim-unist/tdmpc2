@@ -1,0 +1,12 @@
+2027-01-02T11:46:40+09:00 t1: ident starting (index 6, letter n, set test, calibration new, nuisance friction=0.68,add_mass=-0.1,delay=1, eval offset 151000)
+PhysX GPU error in /mnt/newssd/cjkim/td/d151/c_t1/logs/legFR00_n_364765/s06
+PhysX GPU error in /mnt/newssd/cjkim/td/d151/c_t1/logs/legFR00_n_364765/s06
+PhysX GPU error in /mnt/newssd/cjkim/td/d151/c_t1/logs/legFL00_n_364915/s06
+Error: No such object: 2e746893d87b
+PhysX GPU error in /mnt/newssd/cjkim/td/d151/c_t1/logs/legFL00_n_364915/s06
+Error response from daemon: No such container: 1b5e880c5303
+missing first-set logs (71 of 72)
+2027-01-02T15:55:02+09:00 t1: ident starting (index 6, letter n, set test, calibration new, nuisance friction=0.68,add_mass=-0.1,delay=1, eval offset 151000)
+2027-01-02T15:55:02+09:00 t1: finished calibration and first-set logs (72), fixed arms 24 of 24
+2027-01-02T17:46:49+09:00 t1: identification: 60 phase-2 lines; SESSIONS fired 4 of 12
+2027-01-02T17:47:01+09:00 t1: checks: CHECK ok logs t1: 132 logs · SEEDS distinct (21 cells) · R ok (225 of 225 later post-reset holds start from the slot's first joint state); ranges used d95_k029 d96_k032 d95_k033 

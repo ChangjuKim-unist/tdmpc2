@@ -1,0 +1,6 @@
+logs_w2 1 scripts/d107_log_job.sh pcap36_n_372261 0.36 372261 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:1.0
+logs_w2 1 scripts/d107_log_job.sh pcap36_n_372262 0.36 372262 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:1.0
+logs_w2 1 scripts/d107_log_job.sh pcap36_n_372263 0.36 372263 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:1.0
+logs_w2 1 scripts/d107_log_job.sh pcap36_n_372264 0.36 372264 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:1.0
+logs_w2 1 scripts/d107_log_job.sh pcap36_n_372265 0.36 372265 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:1.0
+logs_w2 1 scripts/d107_log_job.sh pcap36_n_372266 0.36 372266 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:1.0

@@ -1,0 +1,73 @@
+{
+ "n1": {
+  "cond": "n",
+  "true": 0.43,
+  "known": 0.36,
+  "read": "lb0.002",
+  "ident_logs": [
+   "pcap43_n_364611",
+   "pcap43_n_364612",
+   "pcap43_n_364613",
+   "pcap43_n_364614",
+   "pcap43_n_364615",
+   "pcap43_n_364616"
+  ],
+  "offset_logs": [
+   "pcap36_n_364711",
+   "pcap36_n_364712",
+   "pcap36_n_364713",
+   "pcap36_n_364714",
+   "pcap36_n_364715",
+   "pcap36_n_364716"
+  ],
+  "offset_missing": true,
+  "A": {
+   "c": 0.6,
+   "raw": 0.6,
+   "offset": 0.0,
+   "err": 0.17,
+   "cls": "none",
+   "ticks": 5964,
+   "undecided": true,
+   "lo": 0.58,
+   "lo_nofloor": 0.58,
+   "covered": false,
+   "faults": 2,
+   "confirm_missing": true,
+   "confirm": null,
+   "unconfirmed": false
+  },
+  "B": {
+   "c": 0.6,
+   "raw": 0.6,
+   "offset": 0.0,
+   "err": 0.17,
+   "cls": "none",
+   "ticks": 5964,
+   "undecided": true,
+   "lo": 0.58,
+   "lo_nofloor": 0.58,
+   "covered": false,
+   "faults": 1,
+   "confirm_missing": true,
+   "confirm": null,
+   "unconfirmed": false
+  },
+  "falls_ident": 0,
+  "falls_offset": 0,
+  "settling": 0,
+  "walk_s": 120.0,
+  "confirm_logs": [
+   "pcap43_n_364661",
+   "pcap43_n_364662",
+   "pcap43_n_364663",
+   "pcap43_n_364664",
+   "pcap43_n_364665",
+   "pcap43_n_364666"
+  ],
+  "falls_confirm_all": 0,
+  "settling_confirm_all": 0,
+  "falls_confirm": 0,
+  "settling_confirm": 0
+ }
+}

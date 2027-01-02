@@ -1,0 +1,10 @@
+2027-01-02T11:46:40+09:00 t2: ident starting (index 7, letter n, set test, calibration new, nuisance friction=0.99,add_mass=-0.6,delay=0, eval offset 151000)
+Error: No such object: c7e9cef2fedd
+Error: No such object: e35dd28f1ef2
+Error: No such object: a1b220a0642b
+Error: No such object: 7ea337367207
+missing first-set logs (71 of 72)
+2027-01-02T15:55:02+09:00 t2: ident starting (index 7, letter n, set test, calibration new, nuisance friction=0.99,add_mass=-0.6,delay=0, eval offset 151000)
+2027-01-02T15:55:02+09:00 t2: finished calibration and first-set logs (72), fixed arms 24 of 24
+2027-01-02T16:47:15+09:00 t2: identification: 60 phase-2 lines; SESSIONS fired 4 of 12
+2027-01-02T16:47:27+09:00 t2: checks: CHECK ok logs t2: 132 logs · SEEDS distinct (21 cells) · R ok (286 of 286 later post-reset holds start from the slot's first joint state); ranges used d95_k031 d95_k033 

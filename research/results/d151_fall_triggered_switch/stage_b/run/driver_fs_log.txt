@@ -1,0 +1,5 @@
+2027-01-02T22:06:00+09:00 d151 FS stageb starting (repo fdde3ce5c55f58d139205f956265aae3d986dcad, conditions t1 t2 t3 t4 h3, two jobs per GPU)
+2027-01-02T22:14:45+09:00 W logs done: t1 0+0; t2 0+0; t3 0+0; t4 0+0; h3 3+6; 
+2027-01-02T22:16:03+09:00 FS done: t1 G t1: switched 1, W class ALL 1, E+W 0, policy differs from E 0; evaluation lines 0; t2 G t2: switched 1, W class ALL 1, E+W 0, policy differs from E 0; evaluation lines 0; t3 G t3: switched 2, W class ALL 2, E+W 0, policy differs from E 0; evaluation lines 0; t4 G t4: switched 1, W class ALL 1, E+W 0, policy differs from E 0; evaluation lines 0; h3 G h3: switched 3, W class ALL 3, E+W 0, policy differs from E 0; evaluation lines 0; 
+2027-01-02T22:19:17+09:00 alone audit: ALONE AUDIT within tolerance (tolerance 1.0): 4 identical, 0 within tolerance, 0 outside, of 4
+2027-01-02T22:19:22+09:00 stageb finished: VERDICT B1 not met · B2 met · B3 met · B4 met -> FAIL

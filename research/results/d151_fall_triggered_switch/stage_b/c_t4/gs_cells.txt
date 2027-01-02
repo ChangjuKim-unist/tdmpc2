@@ -1,0 +1,2 @@
+CHECK ok: 1 W logs in logs_w1 (registered set, finished, truth, re-stand, no PhysX error, scored); ALL line as design 148 (no allline.json); G = E where G does not switch
+gs.json: t4, arms E, ET, G

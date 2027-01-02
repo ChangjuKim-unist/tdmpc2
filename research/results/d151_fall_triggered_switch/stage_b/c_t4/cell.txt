@@ -1,0 +1,15 @@
+## 조건 t4 (test, friction=0.47,add_mass=-0.6,delay=1)
+|칸|경로|결과|판정까지 걷기 (초)|식별 걷기 낙상|정책|방법 시험 낙상|공칭|넓은 범위|오라클|방법 return|오라클 return|
+|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
+|none|none|right|120|0|d119_k099_ens|0|–|–|0|48.47|48.47|
+|pcap30|guard|fallback|270|0|d128_g_ens|0|–|–|0|6.50|4.14|
+|pcap33|guard|fallback|300|2|d128_g_ens|0|–|–|0|40.90|39.88|
+|pcap36|cap|right|300|0|d96_k032_ens|1|–|–|0|42.37|44.98|
+|pcap43|none|missed|120|0|d119_k099_ens|1|–|–|0|45.71|46.77|
+|legFR0|leg:FR|right|1|1|teacher_FR|0|–|–|0|36.30|36.30|
+|legFL0|leg:FL|right|1|1|teacher_FL|0|–|–|0|35.86|35.86|
+|legRR0|leg:RR|right|1|0|teacher_RR|0|–|–|0|35.39|35.39|
+|legRL0|leg:RL|right|1|0|teacher_RL|2|–|–|2|32.08|32.08|
+|pall35|allens|right|239|130|d135_all_ens|0|–|–|0|29.10|29.10|
+|pall50|allens|right|240|0|d135_all_ens|0|–|–|0|47.70|47.70|
+|pall75|allens|right|240|0|d135_all_ens|0|–|–|0|47.86|47.86|

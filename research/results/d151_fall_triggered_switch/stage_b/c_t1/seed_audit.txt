@@ -1,0 +1,24 @@
+|설계 · 폴더|칸|로그|서로 다른 궤적|walker|단위 수|같은 단위끼리 같은 로그|
+|---|---|---:|---:|---|---:|---|
+|run · logs|legFL00_n|6|6|student|6|해당 없음|
+|run · logs|legFR00_n|6|6|student|6|해당 없음|
+|run · logs|legRL00_n|6|6|student|6|해당 없음|
+|run · logs|legRR00_n|6|6|student|6|해당 없음|
+|run · logs|none100_n|6|6|student|6|해당 없음|
+|run · logs|pall35_n|6|6|student|6|해당 없음|
+|run · logs|pall35o36_n|6|6|student|6|해당 없음|
+|run · logs|pall50_n|6|6|student|6|해당 없음|
+|run · logs|pall50o36_n|6|6|student|6|해당 없음|
+|run · logs|pall75_n|12|12|student|6|아니오|
+|run · logs|pall75o36_n|6|6|student|6|해당 없음|
+|run · logs|pcap30_n|12|12|student|6|아니오|
+|run · logs|pcap33_n|12|12|student|6|아니오|
+|run · logs|pcap36_n|30|30|student|6|아니오|
+|run · logs|pcap43_n|6|6|student|6|해당 없음|
+|run · calib|all75_0|1|1|student|1|해당 없음|
+|run · calib|all75_n|1|1|student|1|해당 없음|
+|run · calib|cap40_0|1|1|student|1|해당 없음|
+|run · calib|cap40_n|1|1|student|1|해당 없음|
+|run · calib|nom_0|1|1|student|1|해당 없음|
+|run · calib|nom_n|1|1|student|1|해당 없음|
+partial slots counted (incomplete.json): 2 pall35o36_n_365462/s03 pall35o36_n_365462/s06

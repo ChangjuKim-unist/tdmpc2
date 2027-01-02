@@ -1,0 +1,9 @@
+2027-01-02T11:46:34+09:00 d151 stage B starting (repo fdde3ce5c55f58d139205f956265aae3d986dcad, conditions t1 t2 t3 t4 h3, seed base 350000, offset 151000)
+2027-01-02T15:52:43+09:00 ident stage round 1 failed: t1 t2 t3 h3 -> unfinished jobs rerun alone, then ident again
+2027-01-02T18:43:45+09:00 finished ident stages
+2027-01-02T18:43:45+09:00 finished retraining (0 jobs: )
+2027-01-02T20:28:27+09:00 test stage round 1 failed: t1 t2 t3 t4 h3 -> unfinished jobs rerun alone, then test again
+2027-01-02T20:30:28+09:00 finished test stages (frozen method)
+2027-01-02T21:57:59+09:00 rule E', TW, ET done: stage 2 rule E' done|stage 3 TW done: t1 CHECK ok: 22 W logs (registered set, fin; t2 CHECK ok: 22 W logs (registered set, fin; t3 CHEC|stage 4 ET done (0 ET evaluation lines)|stage 5 alone audit: ALONE AUDIT within tolerance (tolerance 1.0): 9 identical, 3 within tolerance, 0 outside, of |ready for the report (after the design-146 verdict): PHYSX log slot runs with the error (W calibration and W logs)|
+2027-01-02T22:06:00+09:00 G done: VERDICT B1 met · B2 met · B3 met -> PASS
+2027-01-02T22:19:22+09:00 finished stage B: VERDICT B1 not met · B2 met · B3 met · B4 met -> FAIL

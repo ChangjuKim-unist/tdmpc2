@@ -1,0 +1,1 @@
+no log folder under /mnt/newssd/cjkim/td uses a seed in 364000-373999 (outside this stage)
