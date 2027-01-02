@@ -32,7 +32,12 @@ Modes:
      B2: in no session is G's outcome rank below E's;
      B3: non-ALL total falls (identification + test), G <= E + max(2, ceil(0.25 E));
      B4 (only with D149_TW=1, design 146 passed): total falls of all sessions G <= ET and wrong outcomes G <= ET;
-     the same tables and a VERDICT line."""
+     the same tables and a VERDICT line.
+Design-151 options (unset = design 149 unchanged): D149_FALLS=m adds the fall trigger (the first block of R's first-set logs 1..KMAX at
+whose end R's cumulative walking falls of the session reach m; the switch block is the earlier of it and the ALL line, before the leg
+line); D149_PFX (file prefix, default gs: PFX_trig.json, PFX_wclass.json, PFX_plan.json, PFX.json), D149_EVALS (default evals_g.txt),
+D149_WDIR / D149_WSC (W log folder and its scores, default logs_w1 / scores_w1.npz), D149_WHAVE (space-separated W log folders whose
+finished logs are reused like TW's, e.g. logs_w1 of G; their scores must be in scores_w1.npz)."""
 import json
 import math
 import os
@@ -48,6 +53,12 @@ from d144_tw import KMAX, LEGSET, PHYSX, RANK, W, falls3, job, read  # noqa: E40
 
 d90_lib.ACCEPT, d90_lib.MARGIN, d90_lib.MIN_NONE = 0.997, 1.05, 1000000000
 OFF = os.environ.get("D149_OFF", "140000")
+FALLS = int(os.environ.get("D149_FALLS", "") or 0)  # design 151 (0 = no fall trigger, design 149)
+PFX = os.environ.get("D149_PFX", "") or "gs"
+EVALS = os.environ.get("D149_EVALS", "") or "evals_g.txt"
+WDIR = os.environ.get("D149_WDIR", "") or "logs_w1"
+WSC = os.environ.get("D149_WSC", "") or "scores_w1.npz"
+WHAVE = os.environ.get("D149_WHAVE", "").split()
 FAMS = (("none", "고장 없음"), ("pcap", "상한"), ("leg", "다리 K_p 0"), ("pall", "ALL K_p"))
 
 
@@ -66,7 +77,7 @@ def series():
 
 def wscores():
     from d110_handover import merged
-    paths = [p for p in ("scores_w.npz", "scores_w1.npz") if Path(p).is_file()]
+    paths = [p for p in dict.fromkeys(("scores_w.npz", "scores_w1.npz", WSC)) if Path(p).is_file()]
     return merged(",".join(paths)) if paths else None
 
 
@@ -85,7 +96,11 @@ def tw_have(cell, first, offs):
     """W logs TW walked for this session (design 144: logs k+1..6 on a switch, the six offsets when its W class is ALL)."""
     trig, wcls = jload("trigger.json", {}), jload("wclass.json", {})
     k = trig.get(cell, {}).get("k")
-    return (set(first[k:]) if k else set()), (set(offs) if wcls.get(cell) == "ALL" else set())
+    hf, ho = (set(first[k:]) if k else set()), (set(offs) if wcls.get(cell) == "ALL" else set())
+    for d in WHAVE:  # design 151: finished W logs of another folder (G's logs_w1) are reused
+        hf |= {n for n in first if (Path(d) / n / "finished.txt").is_file()}
+        ho |= {n for n in offs if (Path(d) / n / "finished.txt").is_file()}
+    return hf, ho
 
 
 def alltrig(name):
@@ -95,20 +110,29 @@ def alltrig(name):
     for i, letter, nui, f, cell, true, kp, first, offs in cells_of(name):
         stl, sta = SL.run(first), SA.run(first)
         kl, ka = first_block(stl, *LEGSET), first_block(sta, *LEGSET)
+        kt = ka
+        if FALLS:  # design 151: fall trigger (cumulative R walking falls >= FALLS at a block end in logs 1..KMAX)
+            from d140_cell import leg_position
+            kf = next((k for k in range(len(sta[4])) if sta[4][k][0] < KMAX and leg_position(Zl, sta, first, k)[0] >= FALLS), None)
+            kt = min([k for k in (ka, kf) if k is not None], default=None)
         j = None
-        if ka is not None and (kl is None or ka < kl) and sta[4][ka][0] < KMAX:
-            j = int(sta[4][ka][0]) + 1
-        out[cell] = dict(j=j, block=ka, pos=[int(sta[4][ka][0]), str(sta[4][ka][1]), int(sta[4][ka][2])] if ka is not None else None, leg_block=kl)
+        if kt is not None and (kl is None or kt < kl) and sta[4][kt][0] < KMAX:
+            j = int(sta[4][kt][0]) + 1
+        if FALLS:
+            out[cell] = dict(j=j, block=kt, pos=[int(sta[4][kt][0]), str(sta[4][kt][1]), int(sta[4][kt][2])] if kt is not None else None,
+                             leg_block=kl, all_block=ka, fall_block=kf, by=("ALL" if kt == ka else "falls") if j else None)
+        else:
+            out[cell] = dict(j=j, block=ka, pos=[int(sta[4][ka][0]), str(sta[4][ka][1]), int(sta[4][ka][2])] if ka is not None else None, leg_block=kl)
         if j:
             hf, ho = tw_have(cell, first, offs)
-            jobs += [job("logs_w1", n, L.cap_of(true, kp), kp, letter) for n in first[j - 1:] if n not in hf]
-    Path("gs_trig.json").write_text(json.dumps(out, indent=1) + "\n")
+            jobs += [job(WDIR, n, L.cap_of(true, kp), kp, letter) for n in first[j - 1:] if n not in hf]
+    Path(f"{PFX}_trig.json").write_text(json.dumps(out, indent=1) + "\n")
     if jobs:
         print("\n".join(jobs))
 
 
 def woffs(name):
-    at = jload("gs_trig.json")
+    at = jload(f"{PFX}_trig.json")
     Zw = wscores()
     out, jobs = {}, []
     for i, letter, nui, f, cell, true, kp, first, offs in cells_of(name):
@@ -119,8 +143,8 @@ def woffs(name):
         out[cell] = c
         hf, ho = tw_have(cell, first, offs)
         if c == "ALL":
-            jobs += [job("logs_w1", n, L.KNOWN, kp, letter) for n in offs if n not in ho]
-    Path("gs_wclass.json").write_text(json.dumps(out, indent=1) + "\n")
+            jobs += [job(WDIR, n, L.KNOWN, kp, letter) for n in offs if n not in ho]
+    Path(f"{PFX}_wclass.json").write_text(json.dumps(out, indent=1) + "\n")
     if jobs:
         print("\n".join(jobs))
 
@@ -135,7 +159,7 @@ def plan(name):
     os.environ.setdefault("D136_ALL_ENS", "1")
     from d140_cell import leg_position, outcome
     i, (cname, nui, letter, cset, cal) = L.cond(name)
-    at, wc = jload("gs_trig.json"), jload("gs_wclass.json", {})
+    at, wc = jload(f"{PFX}_trig.json"), jload(f"{PFX}_wclass.json", {})
     sb = jload("sb.json")["cells"]
     Zl, SL, SA = series()
     Zw = wscores()
@@ -172,14 +196,14 @@ def plan(name):
                     L.ev("s", f"{cell}-{L.LL[0]}_ens", L.members(*L.LL), letter, cap, kp, int(OFF))
         g["cap"] = "%.2f" % cap
         out[cell] = g
-    Path("gs_plan.json").write_text(json.dumps(out, indent=1) + "\n")
-    Path("evals_g.txt").write_text("".join(x + "\n" for x in jobs))
+    Path(f"{PFX}_plan.json").write_text(json.dumps(out, indent=1) + "\n")
+    Path(EVALS).write_text("".join(x + "\n" for x in jobs))
     print(f"G {name}: switched {sum(bool(v['j']) for v in out.values())}, W class ALL {sum(v['src'] == 'G' for v in out.values())}, "
           f"E+W {sum(v['src'] == 'E+W' for v in out.values())}, policy differs from E {ndiff}; evaluation lines {len(jobs)}")
 
 
 def guards(name):
-    g = jload("gs_plan.json")
+    g = jload(f"{PFX}_plan.json")
     for cell, v in g.items():
         if v["route"] == "guard" and not all((Path("eval") / v["cap"] / str(u) / f"{cell}-d128_g_ens_n_s{OFF}" / "planner_eval.json").is_file()
                                              for u in L.UNITS):
@@ -188,7 +212,7 @@ def guards(name):
 
 def checks(name):
     i, (cname, nui, letter, cset, cal) = L.cond(name)
-    at, wc = jload("gs_trig.json"), jload("gs_wclass.json", {})
+    at, wc = jload(f"{PFX}_trig.json"), jload(f"{PFX}_wclass.json", {})
     Zw = wscores()
     bad, expect = [], {}
     for i_, letter_, nui_, f, cell, true, kp, first, offs in cells_of(name):
@@ -206,11 +230,11 @@ def checks(name):
         for n in list(first[j - 1:]) + (list(offs) if wc.get(cell) == "ALL" else []):
             if Zw is None or f"{n}/s03/tick" not in Zw.z:
                 bad.append(f"W log {n} not scored")
-    got = {d.name for d in Path("logs_w1").iterdir()} if Path("logs_w1").is_dir() else set()
+    got = {d.name for d in Path(WDIR).iterdir()} if Path(WDIR).is_dir() else set()
     if got != set(expect):
-        bad.append(f"logs_w1 differs from the registered set: extra {sorted(got - set(expect))}, missing {sorted(set(expect) - got)}")
+        bad.append(f"{WDIR} differs from the registered set: extra {sorted(got - set(expect))}, missing {sorted(set(expect) - got)}")
     for n, (cap, kp) in sorted(expect.items()):
-        d = Path("logs_w1") / n
+        d = Path(WDIR) / n
         if not (d / "finished.txt").is_file():
             bad.append(f"W log {n} not finished")
             continue
@@ -221,7 +245,12 @@ def checks(name):
         for sp in ("s03", "s06"):
             if PHYSX.search((d / sp / "run.log").read_text(errors="replace")):
                 bad.append(f"PhysX GPU error in W log {n}/{sp}")
-    al = jload("allline.json")
+    gt = jload("gs_trig.json") if FALLS else None
+    if gt is not None:  # design 151: the ALL line and the leg line must be G's
+        for cell, a in at.items():
+            if a["all_block"] != gt[cell]["block"] or a["leg_block"] != gt[cell]["leg_block"]:
+                bad.append(f"ALL line or leg line of {cell} differs from G (gs_trig.json)")
+    al = jload("allline.json") if not FALLS else None
     if al is not None:  # stage A: the ALL line must be the design-148 one
         for cell, a in at.items():
             r = al[cell]
@@ -236,7 +265,7 @@ def cells(name):
     from d147_sb import arm_rec
     i, (cname, nui, letter, cset, cal) = L.cond(name)
     bad, nexp = checks(name)
-    g = jload("gs_plan.json")
+    g = jload(f"{PFX}_plan.json")
     sb = jload("sb.json")
     for cell, v in g.items():
         e = sb["cells"][cell]["arms"]["E"]
@@ -252,10 +281,14 @@ def cells(name):
         ga = {k: x for k, x in v.items() if k != "cap"}
         arms["G"] = arm_rec(ga, evals(f"{cell}-{v['policy']}", v["cap"], letter, OFF), rets(f"{cell}-{v['policy']}", v["cap"], letter, OFF))
         res["cells"][cell] = dict(true=true, kp=kp, arms=arms, fixed=c["fixed"])
-    Path("gs.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
-    print(f"CHECK ok: {nexp} W logs in logs_w1 (registered set, finished, truth, re-stand, no PhysX error, scored); ALL line as design 148"
-          f"{'' if jload('allline.json') is not None else ' (no allline.json)'}; G = E where G does not switch")
-    print(f"gs.json: {name}, arms {', '.join(arms)}")
+    Path(f"{PFX}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+    if FALLS:
+        print(f"CHECK ok: {nexp} W logs in {WDIR} (registered set, finished, truth, re-stand, no PhysX error, scored); ALL and leg lines as G;"
+              f" fall trigger m = {FALLS}; G = E where there is no switch")
+    else:
+        print(f"CHECK ok: {nexp} W logs in logs_w1 (registered set, finished, truth, re-stand, no PhysX error, scored); ALL line as design 148"
+              f"{'' if jload('allline.json') is not None else ' (no allline.json)'}; G = E where G does not switch")
+    print(f"{PFX}.json: {name}, arms {', '.join(arms)}")
 
 
 ARMS = ("E", "ET", "G")
