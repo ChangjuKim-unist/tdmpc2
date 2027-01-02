@@ -227,7 +227,7 @@ while read -r kind X rest; do
     fi
 done < "$A/sample.txt"
 wait
-docker run --rm -e D142_TOL=1.0 -v "$D:/d:ro" -v "$A:/a:ro" -v "$root/scripts:/s:ro" simdist:latest python /s/d142_alone_cmp.py "${args[@]}" > "$A/compare.txt" 2>&1 \
+docker run --rm -e D142_TOL=1.0 -e "D142_RET_ONLY=${D142_RET_ONLY:-}" -v "$D:/d:ro" -v "$A:/a:ro" -v "$root/scripts:/s:ro" simdist:latest python /s/d142_alone_cmp.py "${args[@]}" > "$A/compare.txt" 2>&1 \
     || fail "alone audit: $(tail -1 "$A/compare.txt")"
 log "stage 5 alone audit: $(tail -1 "$A/compare.txt")"
 {

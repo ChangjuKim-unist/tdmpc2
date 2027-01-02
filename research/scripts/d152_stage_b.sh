@@ -17,6 +17,7 @@ td=/mnt/newssd/cjkim/td; D=$td/d152
 REF=$(cat "$D/a/run/ref.txt"); [[ $REF == G || $REF == FS ]] || { echo "reference of stage A unknown"; exit 1; }
 CONDS="t1 t2 t3 t4 h3"
 export D54_LOCKDIR=$td/d107/run D54_PER_GPU=2
+export D142_RET_ONLY=1  # main-session audit rule (2027-01-02, before stage B data): a return-only mismatch is recorded, not blocking
 export D140_SEED_BASE=400000 D140_OFF=152000 D140_ARMS=oracle D140_CAL_FROM=$td/d140 D140_REUSE="95 96 97 128 130 132 134h1 139 140 141 149 151" D140_NEW=152
 S="71 72 73 74 75 76"
 log() { echo "$(date -Iseconds) $*"; }

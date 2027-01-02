@@ -1,0 +1,108 @@
+{
+ "none": {
+  "event": "end",
+  "fam": "none",
+  "block": null,
+  "k": null,
+  "t": null
+ },
+ "pcap30": {
+  "event": "S",
+  "fam": "cap",
+  "block": 38,
+  "k": 0,
+  "t": 19.54,
+  "stop_block": 38,
+  "stop_fam": "cap"
+ },
+ "pcap33": {
+  "event": "S",
+  "fam": "cap",
+  "block": 38,
+  "k": 0,
+  "t": 19.54,
+  "stop_block": 38,
+  "stop_fam": "cap"
+ },
+ "pcap36": {
+  "event": "S",
+  "fam": "cap",
+  "block": 38,
+  "k": 0,
+  "t": 19.54,
+  "stop_block": 38,
+  "stop_fam": "cap"
+ },
+ "pcap43": {
+  "event": "S",
+  "fam": "cap",
+  "block": 38,
+  "k": 0,
+  "t": 19.54,
+  "stop_block": 38,
+  "stop_fam": "cap"
+ },
+ "legFR0": {
+  "event": "leg",
+  "fam": null,
+  "block": 3,
+  "k": 0,
+  "t": 2.1,
+  "stop_block": null,
+  "stop_fam": null
+ },
+ "legFL0": {
+  "event": "leg",
+  "fam": null,
+  "block": 1,
+  "k": 0,
+  "t": 1.04,
+  "stop_block": 38,
+  "stop_fam": "ALL"
+ },
+ "legRR0": {
+  "event": "leg",
+  "fam": null,
+  "block": 1,
+  "k": 0,
+  "t": 1.04,
+  "stop_block": 38,
+  "stop_fam": "ALL"
+ },
+ "legRL0": {
+  "event": "leg",
+  "fam": null,
+  "block": 1,
+  "k": 0,
+  "t": 1.04,
+  "stop_block": null,
+  "stop_fam": null
+ },
+ "pall35": {
+  "event": "W",
+  "fam": null,
+  "block": 2,
+  "k": 0,
+  "t": 1.6,
+  "stop_block": 37,
+  "stop_fam": "ALL"
+ },
+ "pall50": {
+  "event": "S",
+  "fam": "ALL",
+  "block": 38,
+  "k": 0,
+  "t": 19.54,
+  "stop_block": 38,
+  "stop_fam": "ALL"
+ },
+ "pall75": {
+  "event": "S",
+  "fam": "ALL",
+  "block": 38,
+  "k": 0,
+  "t": 19.54,
+  "stop_block": 38,
+  "stop_fam": "ALL"
+ }
+}

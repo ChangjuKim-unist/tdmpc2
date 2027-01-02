@@ -1,0 +1,2 @@
+scripts/d140_ev_job.sh s pcap43-d96_k034_ens d96_k034_p1,d96_k034_p2,d96_k034_p3,d96_k034_p4 n 0.43 - 0 140000
+scripts/d140_ev_job.sh s pcap43-d96_k034_ens d96_k034_p1,d96_k034_p2,d96_k034_p3,d96_k034_p4 n 0.43 - 1 140000

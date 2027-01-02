@@ -1,0 +1,9 @@
+eval n scripts/d140_ev_job.sh s pall75-d122_t030_ens d122_t030_p4,d122_t030_p5,d122_t030_p6,d122_t030_p7 n 1.00 ALL:0.75 0 140000
+eval h1 scripts/d140_ev_job.sh s pall75-d95_k028_ens d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 n 1.00 ALL:0.75 0 140000
+eval n scripts/d140_ev_job.sh s pall75-d95_k028_ens d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 n 1.00 ALL:0.75 1 140000
+eval h1 scripts/d140_ev_job.sh s pall75-d122_t030_ens d122_t030_p4,d122_t030_p5,d122_t030_p6,d122_t030_p7 n 1.00 ALL:0.75 1 140000
+eval h1 scripts/d140_ev_job.sh s pall75-d122_t030_ens d122_t030_p4,d122_t030_p5,d122_t030_p6,d122_t030_p7 n 1.00 ALL:0.75 0 140000
+eval h2 scripts/d140_ev_job.sh s pcap43-d96_k034_ens d96_k034_p1,d96_k034_p2,d96_k034_p3,d96_k034_p4 n 0.43 - 0 140000
+eval h2 scripts/d140_ev_job.sh s pcap43-d96_k034_ens d96_k034_p1,d96_k034_p2,d96_k034_p3,d96_k034_p4 n 0.43 - 1 140000
+eval h1 scripts/d140_ev_job.sh s pall75-d95_k028_ens d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 n 1.00 ALL:0.75 1 140000
+# drawn with random.Random(152) from 0 log jobs and 10 new evaluations of this stage

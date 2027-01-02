@@ -1,0 +1,1 @@
+S h2: end 1, leg line 4, stop rule 5, walker 2; policy differs from G 1; evaluation lines 2

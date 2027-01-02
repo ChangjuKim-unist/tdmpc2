@@ -1,0 +1,1 @@
+REPRO ok: none100_0_142011 scored again equals scores.npz (16 arrays; integers equal, floats within rtol 1e-6, max abs diff 0)

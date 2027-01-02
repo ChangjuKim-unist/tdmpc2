@@ -1,0 +1,1 @@
+S n: end 2, leg line 4, stop rule 5, walker 1; policy differs from G 1; evaluation lines 4

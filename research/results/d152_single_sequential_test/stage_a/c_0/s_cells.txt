@@ -1,0 +1,2 @@
+CHECK ok: 0 R logs in logs_s (registered set, finished, truth, re-stand, no PhysX error, scored); S blocks = leg-line blocks; S cap reads reproduce the frozen reads; reference G
+s.json: 0, arms REF (G), S

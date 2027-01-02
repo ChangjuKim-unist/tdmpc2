@@ -1,0 +1,1 @@
+S d1: end 1, leg line 4, stop rule 6, walker 1; policy differs from G 0; evaluation lines 0

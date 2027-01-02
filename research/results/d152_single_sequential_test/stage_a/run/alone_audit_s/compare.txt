@@ -1,0 +1,10 @@
+IDENTICAL eval /d/c_n/eval/1.00/0/pall75-d122_t030_ens_n_s140000 (12 rows)
+IDENTICAL eval /d/c_h1/eval/1.00/0/pall75-d95_k028_ens_n_s140000 (12 rows)
+IDENTICAL eval /d/c_n/eval/1.00/1/pall75-d95_k028_ens_n_s140000 (12 rows)
+IDENTICAL eval /d/c_h1/eval/1.00/1/pall75-d122_t030_ens_n_s140000 (12 rows)
+WITHIN TOL eval /d/c_h1/eval/1.00/0/pall75-d122_t030_ens_n_s140000 (12 rows): WITHIN TOL: falls and seeds equal, max return difference 0.068
+IDENTICAL eval /d/c_h2/eval/0.43/0/pcap43-d96_k034_ens_n_s140000 (12 rows)
+WITHIN TOL eval /d/c_h2/eval/0.43/1/pcap43-d96_k034_ens_n_s140000 (12 rows): WITHIN TOL: falls and seeds equal, max return difference 0.011
+DIFFERS eval /d/c_h1/eval/1.00/1/pall75-d95_k028_ens_n_s140000 (12 rows): return differs by 22.852 > 1.0
+ALONE AUDIT MISMATCH (tolerance 1.0): 5 identical, 2 within tolerance, 1 outside, of 8
+There was an error running python
