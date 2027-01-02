@@ -1,0 +1,18 @@
+  pcap30 0  : S cap   at  19.5 s -> cap    wrong    ident falls  0 | v3 cap    wrong    ident falls  0
+  pcap30 n  : S ALL   at  20.0 s -> guard  fallback ident falls  0 | v3 guard  fallback ident falls  2
+  pcap30 h1 : S ALL   at  20.0 s -> guard  fallback ident falls  1 | v3 guard  fallback ident falls  7
+  pcap30 h2 : S cap   at  19.5 s -> guard  fallback ident falls  0 | v3 guard  fallback ident falls  0
+  pcap30 d1 : S ALL   at  20.0 s -> guard  fallback ident falls  0 | v3 guard  fallback ident falls 10
+  pcap30 d2 : S cap   at  19.5 s -> guard  fallback ident falls  4 | v3 guard  fallback ident falls  4
+== reference v3: ranked lower []; higher ['pcap43/h2:fallback->right', 'pall75/n:wrong->fallback', 'pall75/h1:wrong->fallback']
+   outcomes S {'right': 36, 'wrong': 3, 'fallback': 9} | ref {'right': 35, 'wrong': 5, 'fallback': 8}
+   non-leg total falls S 136 vs ref 197
+   none: ident falls S   0 ref   0 | test falls S   0 ref   0 | ident walking s (sum over 6 conditions) S    720 ref    720
+   cap : ident falls S  35 ref  53 | test falls S  10 ref  10 | ident walking s (sum over 6 conditions) S   6440 ref   6539
+   ALL : ident falls S  91 ref 134 | test falls S   0 ref   0 | ident walking s (sum over 6 conditions) S   2329 ref   3229
+== reference v4 (v3 + FS): ranked lower []; higher ['pcap43/h2:fallback->right', 'pall75/n:wrong->fallback', 'pall75/h1:wrong->fallback']
+   outcomes S {'right': 36, 'wrong': 3, 'fallback': 9} | ref {'right': 35, 'wrong': 5, 'fallback': 8}
+   non-leg total falls S 127 vs ref 147
+   none: ident falls S   0 ref   0 | test falls S   0 ref   0 | ident walking s (sum over 6 conditions) S    720 ref    720
+   cap : ident falls S  35 ref  53 | test falls S  10 ref  10 | ident walking s (sum over 6 conditions) S   6440 ref   6539
+   ALL : ident falls S  82 ref  84 | test falls S   0 ref   0 | ident walking s (sum over 6 conditions) S   2720 ref   3500

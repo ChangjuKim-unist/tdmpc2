@@ -1,0 +1,37 @@
+등록 안 함: design-152 candidate (walker unchanged) on dev, non-leg sessions: A (margin), N (walking s before a decision)
+A=1.01 N=9.5 walker v3: total falls 146 vs ref 197 | ranked lower [] | higher 2
+A=1.01 N=9.5 walker v4: total falls 137 vs ref 147 | ranked lower [] | higher 2
+A=1.01 N=19.5 walker v3: total falls 136 vs ref 197 | ranked lower [] | higher 2
+A=1.01 N=19.5 walker v4: total falls 127 vs ref 147 | ranked lower [] | higher 2
+A=1.01 N=29.5 walker v3: total falls 153 vs ref 197 | ranked lower [] | higher 2
+A=1.01 N=29.5 walker v4: total falls 131 vs ref 147 | ranked lower [] | higher 2
+A=1.015 N=9.5 walker v3: total falls 146 vs ref 197 | ranked lower [] | higher 3
+A=1.015 N=9.5 walker v4: total falls 137 vs ref 147 | ranked lower [] | higher 3
+A=1.015 N=19.5 walker v3: total falls 136 vs ref 197 | ranked lower [] | higher 3
+A=1.015 N=19.5 walker v4: total falls 127 vs ref 147 | ranked lower [] | higher 3
+A=1.015 N=29.5 walker v3: total falls 153 vs ref 197 | ranked lower [] | higher 3
+A=1.015 N=29.5 walker v4: total falls 131 vs ref 147 | ranked lower [] | higher 3
+A=1.02 N=9.5 walker v3: total falls 146 vs ref 197 | ranked lower [] | higher 3
+A=1.02 N=9.5 walker v4: total falls 137 vs ref 147 | ranked lower [] | higher 3
+A=1.02 N=19.5 walker v3: total falls 136 vs ref 197 | ranked lower [] | higher 3
+A=1.02 N=19.5 walker v4: total falls 127 vs ref 147 | ranked lower [] | higher 3
+A=1.02 N=29.5 walker v3: total falls 153 vs ref 197 | ranked lower [] | higher 3
+A=1.02 N=29.5 walker v4: total falls 131 vs ref 147 | ranked lower [] | higher 3
+A=1.025 N=9.5 walker v3: total falls 146 vs ref 197 | ranked lower [] | higher 3
+A=1.025 N=9.5 walker v4: total falls 137 vs ref 147 | ranked lower [] | higher 3
+A=1.025 N=19.5 walker v3: total falls 136 vs ref 197 | ranked lower ['pcap43/n'] | higher 3
+A=1.025 N=19.5 walker v4: total falls 127 vs ref 147 | ranked lower ['pcap43/n'] | higher 3
+A=1.025 N=29.5 walker v3: total falls 153 vs ref 197 | ranked lower ['pcap43/n'] | higher 3
+A=1.025 N=29.5 walker v4: total falls 131 vs ref 147 | ranked lower ['pcap43/n'] | higher 3
+A=1.03 N=9.5 walker v3: total falls 146 vs ref 197 | ranked lower [] | higher 3
+A=1.03 N=9.5 walker v4: total falls 137 vs ref 147 | ranked lower [] | higher 3
+A=1.03 N=19.5 walker v3: total falls 138 vs ref 197 | ranked lower ['pcap43/n'] | higher 3
+A=1.03 N=19.5 walker v4: total falls 129 vs ref 147 | ranked lower ['pcap43/n'] | higher 3
+A=1.03 N=29.5 walker v3: total falls 153 vs ref 197 | ranked lower ['pcap36/h2', 'pcap43/n'] | higher 3
+A=1.03 N=29.5 walker v4: total falls 131 vs ref 147 | ranked lower ['pcap36/h2', 'pcap43/n'] | higher 3
+A=1.04 N=9.5 walker v3: total falls 146 vs ref 197 | ranked lower ['pcap43/h2'] | higher 2
+A=1.04 N=9.5 walker v4: total falls 137 vs ref 147 | ranked lower ['pcap43/h2'] | higher 2
+A=1.04 N=19.5 walker v3: total falls 138 vs ref 197 | ranked lower ['pcap36/h2', 'pcap43/n', 'pcap43/h2'] | higher 2
+A=1.04 N=19.5 walker v4: total falls 129 vs ref 147 | ranked lower ['pcap36/h2', 'pcap43/n', 'pcap43/h2'] | higher 2
+A=1.04 N=29.5 walker v3: total falls 153 vs ref 197 | ranked lower ['pcap36/h2', 'pcap43/n', 'pcap43/h2'] | higher 2
+A=1.04 N=29.5 walker v4: total falls 131 vs ref 147 | ranked lower ['pcap36/h2', 'pcap43/n', 'pcap43/h2'] | higher 2
