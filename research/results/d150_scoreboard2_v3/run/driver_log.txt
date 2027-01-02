@@ -1,0 +1,3 @@
+2027-01-02T09:58:26+09:00 design 150 starting (repo edc04489c2db7074e52116326ef3a3bb5adbc929)
+2027-01-02T10:11:23+09:00 G stage done: 2027-01-02T10:11:18+09:00 alone audit: ALONE AUDIT within tolerance (tolerance 1.0): 4 identical, 0 within tolerance, 0 outside, of 4|
+2027-01-02T10:11:29+09:00 finished: SCOREBOARD S1 met · S2 met · S3 met (final arm G = v3) · files under td/d147 modified after setup start: 0 committed design-147 result files equal to td/d147: 106 of 106 

@@ -1,0 +1,5 @@
+model F_V n A: ['vnom_n_347201', 'vnom_n_347202', 'vcap40_n_347211', 'vcap40_n_347212', 'vall75_n_347221', 'vall75_n_347222']
+model F_V n B: ['vnom_n_347203', 'vnom_n_347204', 'vcap40_n_347213', 'vcap40_n_347214', 'vall75_n_347223', 'vall75_n_347224']
+model F_V 0 A: ['vnom_0_347001', 'vnom_0_347002', 'vcap40_0_347011', 'vcap40_0_347012', 'vall75_0_347021', 'vall75_0_347022']
+model F_V 0 B: ['vnom_0_347003', 'vnom_0_347004', 'vcap40_0_347013', 'vcap40_0_347014', 'vall75_0_347023', 'vall75_0_347024']
+pall35_n_155361 done

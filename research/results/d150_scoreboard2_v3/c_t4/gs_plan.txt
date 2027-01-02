@@ -1,0 +1,1 @@
+G t4: switched 2, W class ALL 2, E+W 0, policy differs from E 0; evaluation lines 0
