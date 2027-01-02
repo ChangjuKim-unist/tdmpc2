@@ -1,0 +1,5 @@
+2027-01-02T10:14:57+09:00 d151 FS stagea starting (repo fdde3ce5c55f58d139205f956265aae3d986dcad, conditions 0 n h1 h2 d1 d2, two jobs per GPU)
+2027-01-02T10:18:02+09:00 W logs done: 0 0+0; n 0+0; h1 1+0; h2 0+0; d1 1+0; d2 0+0; 
+2027-01-02T10:19:37+09:00 FS done: 0 G 0: switched 1, W class ALL 1, E+W 0, policy differs from E 0; evaluation lines 0; n G n: switched 1, W class ALL 1, E+W 0, policy differs from E 0; evaluation lines 0; h1 G h1: switched 2, W class ALL 2, E+W 0, policy differs from E 0; evaluation lines 0; h2 G h2: switched 2, W class ALL 2, E+W 0, policy differs from E 0; evaluation lines 0; d1 G d1: switched 2, W class ALL 2, E+W 0, policy differs from E 0; evaluation lines 0; d2 G d2: switched 1, W class ALL 1, E+W 0, policy differs from E 0; evaluation lines 0; 
+2027-01-02T10:22:06+09:00 alone audit: ALONE AUDIT within tolerance (tolerance 1.0): 2 identical, 0 within tolerance, 0 outside, of 2
+2027-01-02T10:22:10+09:00 stagea finished: VERDICT A1 met · A2 met · A3 met -> PASS
