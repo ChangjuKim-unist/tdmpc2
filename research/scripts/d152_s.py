@@ -28,7 +28,8 @@ S per session, over R's first-set logs in order (s03 then s06 of each log; block
 Modes:
   need NAME     s_dec.json (S's event per cell); prints "logs_s 1 JOB" for the R logs S needs that are not finished in logs/ or logs_s/.
   los NAME      after those logs are scored: prints the lo of every S cap route.
-  plan NAME     s_plan.json (S per cell without test falls) and evals_s.txt (the evaluation lines S needs; ranges from ranges_s.txt).
+  plan NAME     s_plan.json (S per cell without test falls) and evals_s.txt (the evaluation lines of S's policies that differ from the
+                reference's, finished or not; ranges from ranges_s.txt).
   guards NAME   "CELL CAP" for S guard routes whose composite is not in eval/ yet (d127_guard input).
   cells NAME    checks and s.json (arms REF and S with test falls).
   repro NAME LOG  scores_s_repro.npz (LOG scored again with fcal) equals scores.npz on LOG (integers exactly, floats rtol 1e-6).
@@ -217,13 +218,10 @@ def plan(name):
             p = spath(Z, d, cell, true, first, second, offs)
             pol = ("%s_ens" % rng["%.2f" % p["lo"]]) if p["route"] == "cap" else POL[p["route"]]
             s = dict(p, policy=pol, src="stop rule" if d["event"] == "S" else "end")
-            have = all((Path("eval") / ("%.2f" % cap) / str(u) / f"{cell}-{pol}_{letter}_s{OFF}" / "planner_eval.json").is_file() for u in L.UNITS)
-            if not have:
+            if pol != r["policy"]:  # the evaluation lines of S's policy (evrun skips finished ones; same lines on a rerun)
                 if p["route"] == "guard":
-                    for pp, spec in ((L.F1, L.members(*L.F1)), (L.LL, L.members(*L.LL))):
-                        nm = f"{cell}-{pp[0]}_ens"
-                        if not all((Path("eval") / ("%.2f" % cap) / str(u) / f"{nm}_{letter}_s{OFF}" / "planner_eval.json").is_file() for u in L.UNITS):
-                            jobs += L.ev("s", nm, spec, letter, cap, kp, int(OFF))
+                    jobs += L.ev("s", f"{cell}-{L.F1[0]}_ens", L.members(*L.F1), letter, cap, kp, int(OFF)) + \
+                        L.ev("s", f"{cell}-{L.LL[0]}_ens", L.members(*L.LL), letter, cap, kp, int(OFF))
                 elif p["route"] == "cap":
                     jobs += L.ev("s", f"{cell}-{pol}", L.members(rng["%.2f" % p["lo"]], 4, 1), letter, cap, kp, int(OFF))
                 elif p["route"] == "allens":

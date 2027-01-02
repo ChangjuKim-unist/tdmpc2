@@ -28,7 +28,7 @@ PAT='fail to launch|Cuda context manager error'
 log() { echo "$(date -Iseconds) $*"; }
 fail() { echo "$(date -Iseconds) FAILED: $*"; exit 1; }
 dk() { docker run --rm --user "$(id -u):$(id -g)" -e D132_VOTE=3 -e D130_DROP06=/run/drop06.txt -e D136_ALL_ENS=1 -e "D140_SEED_BASE=${D140_SEED_BASE:-}" -e "D152_OFF=$OFF" -e "D152_REF=$REF" -v "$PWD:/run" -w /run simdist:latest "$@"; }
-cond() { read -r I C SET CALSRC NUI <<< "$(python3 scripts/d140_lib.py cond "$1")"; [[ $NUI == - ]] && NUI=; }
+cond() { read -r I C SET CALSRC NUI <<< "$(python3 scripts/d140_lib.py cond "$1")"; [[ $NUI == - ]] && NUI=; return 0; }  # 0: the audit uses "cond X && echo"
 fin() { local n=0 lr rs job; while read -r lr rs job; do [[ -n ${lr:-} ]] || continue; set -- $job; [[ -s $lr/$2/finished.txt ]] && n=$((n + 1)); done < "$1"; echo $n; }
 runlines() {  # FILE NUI (in a condition root): "ROOT RS JOB..." log lines; pass 1 two per GPU, pass 2 one solo retry of unfinished jobs
     local f=$1 nui=$2 pass lr rs job s t
