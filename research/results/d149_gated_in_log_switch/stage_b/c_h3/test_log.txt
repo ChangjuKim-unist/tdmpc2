@@ -1,0 +1,25 @@
+Error: No such object: 95878af2901a
+Error: No such object: 87ba11f8ffb2
+Error: No such object: 393904f6f867
+Error: No such object: 95878af2901a
+Error: No such object: 95878af2901a
+Error: No such object: 573b4802e4a0
+Error: No such object: 87ba11f8ffb2
+Error: No such object: 87ba11f8ffb2
+Error: No such object: 393904f6f867
+Error: No such object: 393904f6f867
+Error: No such object: 573b4802e4a0
+Error: No such object: 573b4802e4a0
+Error response from daemon: No such container: 1ff268209467
+Error response from daemon: No such container: 11cbb8097b42
+missing method evaluations (27 of 30)
+CHECK FAIL evals h3: 3 problems
+  PhysX GPU error in eval/0.30/0/pcap30-d122_t030_ens_n_s149000/run.1798840338.log
+  PhysX GPU error in eval/0.30/0/pcap30-d95_k028_ens_n_s149000/run.1798840338.log
+  PhysX GPU error in eval/0.33/0/pcap33-d122_t030_ens_n_s149000/run.1798840662.log
+CHECK FAIL evals h3: 3 problems
+  PhysX GPU error in eval/0.30/0/pcap30-d122_t030_ens_n_s149000/run.1798840338.log
+  PhysX GPU error in eval/0.30/0/pcap30-d95_k028_ens_n_s149000/run.1798840338.log
+  PhysX GPU error in eval/0.33/0/pcap33-d122_t030_ens_n_s149000/run.1798840662.log
+guard failed pcap30
+2027-01-02T07:59:07+09:00 h3: test: routes allens 2 cap 2 guard 7 none 1; CHECK ok evals h3: 46 evaluations

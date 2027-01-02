@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# waits for the hand-restarted ident stages (t2 t4 h3) to end, then restarts the stage-B driver with the fixed script (commit 6e852a4+)
+cd /mnt/newssd/cjkim/td/d149/run || exit 1
+while pgrep -f "d140_cond.sh (t2|t4|h3) ident" > /dev/null; do sleep 60; done
+cp ~/tdmpc2/research/scripts/d149_stage_b.sh scripts/d149_stage_b.sh
+git -C ~/tdmpc2 rev-parse HEAD > repo_commit_restart.txt
+t=$(date +%s); mv driver.log driver_attempt1_$t.log; mv driver.err driver_attempt1_$t.err
+echo "$(date -Iseconds) relaunch (repo $(cat repo_commit_restart.txt))" >> conds.log
+exec bash scripts/d149_stage_b.sh > driver.log 2> driver.err < /dev/null

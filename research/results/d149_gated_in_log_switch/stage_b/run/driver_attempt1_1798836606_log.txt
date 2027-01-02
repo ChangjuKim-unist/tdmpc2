@@ -1,0 +1,2 @@
+2027-01-01T22:47:35+09:00 d149 stage B starting (repo 78e932aed805da2927a678444c8183362a5b95d5, conditions t1 t2 t3 t4 h3, seed base 300000, offset 149000, design-146 flag pending)
+2027-01-02T03:58:51+09:00 FAILED: ident stage: t2 t4 h3

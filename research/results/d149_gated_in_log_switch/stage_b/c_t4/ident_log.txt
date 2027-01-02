@@ -1,0 +1,13 @@
+2027-01-01T22:47:40+09:00 t4: ident starting (index 9, letter n, set test, calibration new, nuisance friction=0.47,add_mass=-0.6,delay=1, eval offset 149000)
+Error: No such object: bad503a32d2b
+Error: No such object: 90259729a60a
+scripts/d107_log_job.sh: line 40: /mnt/newssd/cjkim/td/d149/c_t4/logs/legFR00_n_320761/s06/run.log: No such file or directory
+scripts/d107_log_job.sh: line 50: /mnt/newssd/cjkim/td/d149/c_t4/logs/legFR00_n_320761/s06/run.log: No such file or directory
+Error: No such object: d8b9f7d53832
+Error: No such object: 5aa4c3eb4590
+Error: No such object: e7f8215181a0
+missing first-set logs (71 of 72)
+2027-01-02T03:51:35+09:00 t4: ident starting (index 9, letter n, set test, calibration new, nuisance friction=0.47,add_mass=-0.6,delay=1, eval offset 149000)
+2027-01-02T03:51:35+09:00 t4: finished calibration and first-set logs (72), fixed arms 24 of 24
+2027-01-02T05:49:03+09:00 t4: identification: 66 phase-2 lines; SESSIONS fired 4 of 12
+2027-01-02T05:49:14+09:00 t4: checks: CHECK ok logs t4: 138 logs · SEEDS distinct (21 cells) · R ok (228 of 228 later post-reset holds start from the slot's first joint state); ranges used d95_k030 d95_k033 d96_k037 

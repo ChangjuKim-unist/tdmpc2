@@ -1,0 +1,9 @@
+CHECK FAIL evals t1: 1 problems
+  PhysX GPU error in eval/0.43/1/pcap43-d119_k099_ens_n_s149000/run.1798841263.log
+CHECK FAIL evals t1: 1 problems
+  PhysX GPU error in eval/0.43/1/pcap43-d119_k099_ens_n_s149000/run.1798841263.log
+CHECK FAIL evals t1: 1 problems
+  PhysX GPU error in eval/0.43/1/pcap43-d119_k099_ens_n_s149000/run.1798841263.log
+CHECK FAIL evals t1: 1 problems
+  PhysX GPU error in eval/0.43/1/pcap43-d119_k099_ens_n_s149000/run.1798841263.log
+2027-01-02T07:58:53+09:00 t1: test: routes allens 2 cap 4 guard 4 none 2; CHECK ok evals t1: 34 evaluations

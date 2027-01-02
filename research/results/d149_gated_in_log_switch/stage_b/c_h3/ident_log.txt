@@ -1,0 +1,8 @@
+2027-01-01T22:47:41+09:00 h3: ident starting (index 10, letter n, set test, calibration new, nuisance friction=1.0,add_mass=1.0,delay=0, eval offset 149000)
+PhysX GPU error in /mnt/newssd/cjkim/td/d149/c_h3/logs/pall50_n_323514/s03
+PhysX GPU error in /mnt/newssd/cjkim/td/d149/c_h3/logs/pall50_n_323514/s03
+missing first-set logs (71 of 72)
+2027-01-02T03:51:35+09:00 h3: ident starting (index 10, letter n, set test, calibration new, nuisance friction=1.0,add_mass=1.0,delay=0, eval offset 149000)
+2027-01-02T03:51:35+09:00 h3: finished calibration and first-set logs (72), fixed arms 24 of 24
+2027-01-02T04:59:12+09:00 h3: identification: 60 phase-2 lines; SESSIONS fired 4 of 12
+2027-01-02T04:59:24+09:00 h3: checks: CHECK ok logs h3: 132 logs · SEEDS distinct (20 cells) · R ok (401 of 401 later post-reset holds start from the slot's first joint state); ranges used d96_k034 

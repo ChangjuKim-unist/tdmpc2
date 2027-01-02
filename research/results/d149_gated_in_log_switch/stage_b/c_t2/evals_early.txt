@@ -1,0 +1,4 @@
+scripts/d140_ev_job.sh s pall35-d135_all_ens d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4 n 1.00 ALL:0.35 0 149000
+scripts/d140_ev_job.sh s pall35-d135_all_ens d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4 n 1.00 ALL:0.35 1 149000
+scripts/d140_ev_job.sh s pall50-d135_all_ens d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4 n 1.00 ALL:0.50 0 149000
+scripts/d140_ev_job.sh s pall50-d135_all_ens d135_all_p1,d135_all_p2,d135_all_p3,d135_all_p4 n 1.00 ALL:0.50 1 149000

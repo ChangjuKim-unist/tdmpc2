@@ -1,0 +1,1 @@
+2027-01-02T07:59:26+09:00 h3: rule E: RULE E applies 2 of 12; evaluation lines 4; CHECK ok evals h3: 46 evaluations

@@ -1,0 +1,5 @@
+2027-01-02T01:15:30+09:00 attempt 1 FAILED (status 1, limit 25m): scripts/d107_log_job.sh legFL00_n_316911 1.0 316911 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 FL:0
+2027-01-02T01:15:34+09:00 attempt 2 FAILED (status 1, limit 25m): scripts/d107_log_job.sh legFL00_n_316911 1.0 316911 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 FL:0
+2027-01-02T01:35:19+09:00 attempt 1 FAILED (status 124, limit 25m): scripts/d107_log_job.sh legFR00_n_316765 1.0 316765 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 FR:0
+2027-01-02T01:53:56+09:00 attempt 1 FAILED (status 124, limit 25m): scripts/d107_log_job.sh legRR00_n_317066 1.0 317066 n 10 d95_k028_p1,d95_k028_p2,d95_k028_p3,d95_k028_p4 RR:0
+2027-01-02T07:17:22+09:00 attempt 1 FAILED (status 124, limit 25m): scripts/d140_ev_job.sh s pcap30-d122_t030_ens d122_t030_p4,d122_t030_p5,d122_t030_p6,d122_t030_p7 n 0.30 - 0 149000

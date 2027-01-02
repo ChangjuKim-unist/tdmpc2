@@ -1,0 +1,5 @@
+log h3 logs_w1 1 scripts/d107_log_job.sh pall35_n_323361 1.0 323361 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.35
+log t4 logs_w1 1 scripts/d107_log_job.sh pall50_n_321511 1.0 321511 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.50
+log t2 logs_w1 1 scripts/d107_log_job.sh pall35_n_317361 1.0 317361 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.35
+log t3 logs_w1 1 scripts/d107_log_job.sh pall35_n_319361 1.0 319361 n 10 d143_ka_p1,d143_ka_p2,d143_ka_p3,d143_ka_p4 ALL:0.35
+# drawn with random.Random(149) from 7 log jobs and 0 new evaluations of this stage

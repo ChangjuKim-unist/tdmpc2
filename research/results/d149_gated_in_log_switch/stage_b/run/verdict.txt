@@ -1,0 +1,1 @@
+VERDICT B1 met · B2 met · B3 met -> PASS

@@ -1,0 +1,18 @@
+Error: No such object: 95878af2901a
+Error: No such object: 87ba11f8ffb2
+Error: No such object: 393904f6f867
+Error: No such object: 573b4802e4a0
+CHECK FAIL evals t2: 3 problems
+  PhysX GPU error in eval/0.30/0/pcap30-d122_t030_ens_n_s149000/run.1798840338.log
+  PhysX GPU error in eval/0.43/0/pcap43-d119_k099_ens_n_s149000/run.1798840577.log
+  PhysX GPU error in eval/0.43/1/pcap43-d119_k099_ens_n_s149000/run.1798840573.log
+CHECK FAIL evals t2: 3 problems
+  PhysX GPU error in eval/0.30/0/pcap30-d122_t030_ens_n_s149000/run.1798840338.log
+  PhysX GPU error in eval/0.43/0/pcap43-d119_k099_ens_n_s149000/run.1798840577.log
+  PhysX GPU error in eval/0.43/1/pcap43-d119_k099_ens_n_s149000/run.1798840573.log
+CHECK FAIL evals t2: 3 problems
+  PhysX GPU error in eval/0.30/0/pcap30-d122_t030_ens_n_s149000/run.1798840338.log
+  PhysX GPU error in eval/0.43/0/pcap43-d119_k099_ens_n_s149000/run.1798840577.log
+  PhysX GPU error in eval/0.43/1/pcap43-d119_k099_ens_n_s149000/run.1798840573.log
+guard failed pcap30
+2027-01-02T07:59:03+09:00 t2: test: routes allens 2 cap 2 guard 6 none 2; CHECK ok evals t2: 42 evaluations

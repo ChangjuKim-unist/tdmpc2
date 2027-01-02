@@ -1,0 +1,10 @@
+2027-01-01T22:47:40+09:00 t2: ident starting (index 7, letter n, set test, calibration new, nuisance friction=0.99,add_mass=-0.6,delay=0, eval offset 149000)
+PhysX GPU error in /mnt/newssd/cjkim/td/d149/c_t2/logs/legFL00_n_316911/s06
+PhysX GPU error in /mnt/newssd/cjkim/td/d149/c_t2/logs/legFL00_n_316911/s06
+Error: No such object: c8c5ba58d31a
+Error: No such object: 4619420fccff
+missing first-set logs (71 of 72)
+2027-01-02T03:51:35+09:00 t2: ident starting (index 7, letter n, set test, calibration new, nuisance friction=0.99,add_mass=-0.6,delay=0, eval offset 149000)
+2027-01-02T03:51:35+09:00 t2: finished calibration and first-set logs (72), fixed arms 24 of 24
+2027-01-02T04:45:43+09:00 t2: identification: 60 phase-2 lines; SESSIONS fired 4 of 12
+2027-01-02T04:45:54+09:00 t2: checks: CHECK ok logs t2: 132 logs · SEEDS distinct (21 cells) · R ok (274 of 274 later post-reset holds start from the slot's first joint state); ranges used d95_k031 d96_k032 

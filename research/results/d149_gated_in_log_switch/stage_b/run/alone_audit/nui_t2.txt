@@ -1,0 +1,1 @@
+friction=0.99,add_mass=-0.6,delay=0

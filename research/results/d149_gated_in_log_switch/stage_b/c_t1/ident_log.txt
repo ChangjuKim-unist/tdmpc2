@@ -1,0 +1,9 @@
+2027-01-01T22:47:40+09:00 t1: ident starting (index 6, letter n, set test, calibration new, nuisance friction=0.68,add_mass=-0.1,delay=1, eval offset 149000)
+PhysX GPU error in /mnt/newssd/cjkim/td/d149/c_t1/logs/legFR00_n_314763/s03
+Error: No such object: de271eedc5cd
+Error: No such object: c783125c2516
+Error: No such object: bf609dfe079d
+Error: No such object: bad503a32d2b
+2027-01-02T02:20:39+09:00 t1: finished calibration and first-set logs (72), fixed arms 24 of 24
+2027-01-02T03:32:27+09:00 t1: identification: 60 phase-2 lines; SESSIONS fired 4 of 12
+2027-01-02T03:32:39+09:00 t1: checks: CHECK ok logs t1: 132 logs · SEEDS distinct (21 cells) · R ok (228 of 228 later post-reset holds start from the slot's first joint state); ranges used d95_k029 d95_k031 d96_k032 
